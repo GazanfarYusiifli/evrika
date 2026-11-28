@@ -95,6 +95,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const rawId = urlParams.get('id') || urlParams.get('code') || '';
     const dbId = parseInt(rawId.replace(/\D/g, ''), 10);
 
+    const GUARD_PIN = '2027';
+
     async function verifyTicket() {
         if(!dbId || isNaN(dbId)) {
             showError("Keçərsiz QR Kod", "Bu QR kodun tərkibində düzgün məlumat tapılmadı.");
@@ -102,8 +104,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
 
         try {
-            // First check public verification without exposing PII
-            const res = await fetch(`${VERIFY_API_URL}?id=${dbId}&action=confirm`, { cache: 'no-store' });
+            // Check status without consuming the ticket
+            const res = await fetch(`${VERIFY_API_URL}?id=${dbId}`, { cache: 'no-store' });
             if(!res.ok) {
                 if (res.status === 404) {
                     showError("Tapılmadı", "Sistemdə belə bir imtahan iştirakçısı qeydiyyatı tapılmadı.");
@@ -121,24 +123,58 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 return;
             }
 
-            if (d.is_used && localStorage.getItem('scanned_' + dbId)) {
-                showError("İSTİFADƏ EDİLİB", `<b>${d.coupon_code}</b> kodlu kupon artıq nəzarətçi tərəfindən oxudulub.`);
+            if (d.is_used) {
+                showError("İSTİFADƏ EDİLİB", `<b>${d.coupon_code}</b> kodlu kupon artıq istifadə edilib. 2-ci girişə icazə verilmir!`);
                 return;
             }
 
-            localStorage.setItem('scanned_' + dbId, 'true');
-
-            showSuccess("GİRİŞƏ İCAZƏ VERİLDİ", `
+            showSuccess("ÖDƏNİLİB · GİRİŞƏ HAZIR", `
                 <div style="text-align:left; margin-top:15px; font-size:0.92rem; line-height:1.8; background:rgba(255,255,255,0.05); padding:16px; border-radius:12px;">
                     <div><b>Kupon:</b> <span style="color:#38bdf8;">${d.coupon_code}</span></div>
                     <div><b>İştirakçı:</b> ${d.student_name}</div>
                     <div><b>Filial / Sinif:</b> ${d.branch} ${d.grade ? '(' + d.grade + ')' : ''}</div>
                     <div><b>Status:</b> <span style="color:#10b981; font-weight:700;"><i class="fas fa-check-circle"></i> ${d.payment_status || 'ÖDƏNİLİB'}</span></div>
                 </div>
+                <button id="guard-confirm-btn" onclick="confirmEntry()" style="margin-top:18px; width:100%; padding:14px 18px; border:none; border-radius:12px; background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; font-weight:800; font-size:1rem; cursor:pointer; box-shadow:0 8px 20px rgba(37,99,235,0.35);">
+                    <i class="fas fa-shield-alt"></i> Nəzarətçi: Girişi Təsdiqlə
+                </button>
             `);
 
         } catch(e) {
             showError("Xəta", "Sistemdə problem yarandı: " + e.message);
+        }
+    }
+
+    async function confirmEntry() {
+        let savedPin = localStorage.getItem('evrika_guard_pin');
+        if (savedPin !== GUARD_PIN) {
+            const entered = prompt('Nəzarətçi PIN kodunu daxil edin:');
+            if (!entered) return;
+            if (entered.trim() !== GUARD_PIN) {
+                alert('PIN kod yanlışdır! Yalnız nəzarətçi girişi təsdiqləyə bilər.');
+                return;
+            }
+            localStorage.setItem('evrika_guard_pin', GUARD_PIN);
+        }
+        const btn = document.getElementById('guard-confirm-btn');
+        if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Təsdiqlənir...'; }
+        try {
+            const res = await fetch(`${VERIFY_API_URL}?id=${dbId}&action=confirm`, { cache: 'no-store' });
+            const resJson = await res.json();
+            const d = resJson.data || {};
+            if (d.is_used && !resJson.just_confirmed && btn) {
+                // If already used before confirm
+            }
+            showSuccess("GİRİŞƏ İCAZƏ VERİLDİ", `
+                <div style="text-align:left; margin-top:15px; font-size:0.92rem; line-height:1.8; background:rgba(255,255,255,0.05); padding:16px; border-radius:12px;">
+                    <div><b>Kupon:</b> <span style="color:#38bdf8;">${d.coupon_code || ''}</span></div>
+                    <div><b>İştirakçı:</b> ${d.student_name || ''}</div>
+                    <div><b>Status:</b> <span style="color:#10b981; font-weight:700;"><i class="fas fa-check-double"></i> İSTİFADƏ EDİLDİ (Giriş Təsdiqləndi)</span></div>
+                </div>
+            `);
+        } catch(e) {
+            alert('Xəta baş verdi: ' + e.message);
+            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-shield-alt"></i> Nəzarətçi: Girişi Təsdiqlə'; }
         }
     }
 
