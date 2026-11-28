@@ -252,7 +252,9 @@ export default async function handler(req, res) {
                       <div style="font-size:13px;color:#475569;">Ödənilən məbləğ: <strong>${paidAmount} AZN</strong></div>
                     </div>
                     <div style="text-align:center;margin:20px 0;">
-                      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(verifyLink)}" alt="QR Kod" width="180" height="180" style="display:block;margin:0 auto;border:1px solid #e2e8f0;border-radius:10px;padding:8px;background:#ffffff;" />
+                      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(verifyLink)}" alt="QR Kod" width="180" height="180" style="display:block;margin:0 auto 12px;border:1px solid #e2e8f0;border-radius:10px;padding:8px;background:#ffffff;" />
+                      <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:4px;">Rəsmi Yoxlanış QR Kodu</div>
+                      <div style="font-size:12px;color:#64748b;line-height:1.5;max-width:360px;margin:0 auto;">İmtahan günü bu QR kodu nəzarətçiyə təqdim edin. QR kod skan edildikdə iştirakçı statusu avtomatik təsdiqlənəcəkdir.</div>
                     </div>
                     <p style="color:#64748b;font-size:12px;margin-top:20px;border-top:1px solid #e2e8f0;padding-top:12px;">Evrika Liseyi • https://evrikaliseyi.edu.az</p>
                   </div>
