@@ -164,7 +164,7 @@ export default async function handler(req, res) {
             try {
               const allRes = await fetch(`${CF_BASE_URL}/api/registrations`);
               const allRegs = allRes.ok ? await allRes.json() : [];
-              let maxFestNum = 20;
+              let maxFestNum = 0;
               if (Array.isArray(allRegs)) {
                 for (const r of allRegs) {
                   const m = String(r.coupon_code || "").match(/^FEST-(\d+)$/i);
@@ -176,7 +176,7 @@ export default async function handler(req, res) {
               }
               couponCode = `FEST-${String(maxFestNum + 1).padStart(4, "0")}`;
             } catch (_) {
-              couponCode = `FEST-${String(Math.max(21, dbId)).padStart(4, "0")}`;
+              couponCode = `FEST-${String(dbId).padStart(4, "0")}`;
             }
           }
           const paidAt = existingReg?.paid_at || new Date().toISOString();
