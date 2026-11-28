@@ -607,7 +607,10 @@
       const dateStr = data.paid_at ? new Date(data.paid_at).toLocaleString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : new Date().toLocaleString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
       document.getElementById('ticket-date').innerText = dateStr;
 
-      const verifyUrl = `https://evrikaliseyi.edu.az/verify.html?id=${dbId}`;
+      const ticketCoupon = (data.coupon_code || document.getElementById('ticket-coupon')?.innerText || '').trim();
+      const verifyUrl = ticketCoupon.startsWith('FEST-')
+        ? `https://evrikaliseyi.edu.az/verify?code=${encodeURIComponent(ticketCoupon)}&id=${encodeURIComponent(dbId)}`
+        : `https://evrikaliseyi.edu.az/verify?id=${dbId}`;
       document.getElementById('ticket-qr').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(verifyUrl)}`;
     }
 
