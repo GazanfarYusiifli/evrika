@@ -211,22 +211,11 @@ export default async function handler(req, res) {
               const mailPass = isFestPayment && process.env.FEST_EMAIL_PASS
                 ? process.env.FEST_EMAIL_PASS
                 : (process.env.EMAIL_PASS || 'rpgxzocjbyrefdlj');
-              const transporter = nodemailer.createTransport({
-                service: 'gmail',
-                auth: { user: mailUser, pass: mailPass }
-              });
               const verifyLink = `https://evrikaliseyi.edu.az/verify?id=${dbId}`;
               const fullName = existingReg.full_name || existingReg.student_name || existingReg.parent_name || 'Hörmətli iştirakçı';
               const paidAmount = amount ? String(amount) : (existingReg?.amount || '35');
-              const fromHeader = isFestPayment
-                ? '"EVRIKA FEST 2027" <evrikafest@evrikaliseyi.edu.az>'
-                : `"Evrika Liseyi" <${mailUser}>`;
-              await transporter.sendMail({
-                from: fromHeader,
-                replyTo: isFestPayment ? 'evrikafest@evrikaliseyi.edu.az' : undefined,
-                to: existingReg.email,
-                subject: `Ödəniş Təsdiqi — ${couponCode} | ${isFestPayment ? 'EVRIKA FEST 2027' : 'Evrika Liseyi'}`,
-                html: `
+              const emailSubject = `Ödəniş Təsdiqi — ${couponCode} | ${isFestPayment ? 'EVRIKA FEST 2027' : 'Evrika Liseyi'}`;
+              const emailHtml = `
                   <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;">
                     <h2 style="color:#16a34a;margin:0 0 12px;">Ödənişiniz uğurla tamamlandı!</h2>
                     <p style="color:#334155;font-size:15px;line-height:1.5;">Salam, <strong>${fullName}</strong>!</p>
@@ -241,8 +230,54 @@ export default async function handler(req, res) {
                     </div>
                     <p style="color:#64748b;font-size:12px;margin-top:20px;border-top:1px solid #e2e8f0;padding-top:12px;">Evrika Liseyi • https://evrikaliseyi.edu.az</p>
                   </div>
-                `
-              });
+                `;
+
+              let sentViaResend = false;
+              const resendApiKey = process.env.RESEND_API_KEY;
+              if (resendApiKey) {
+                try {
+                  const resendRes = await fetch('https://api.resend.com/emails', {
+                    method: 'POST',
+                    headers: {
+                      'Authorization': `Bearer ${resendApiKey}`,
+                      'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                      from: isFestPayment
+                        ? 'EVRIKA FEST 2027 <evrikafest@evrikaliseyi.edu.az>'
+                        : 'Evrika Liseyi <evrikafest@evrikaliseyi.edu.az>',
+                      reply_to: 'evrikafest@evrikaliseyi.edu.az',
+                      to: [existingReg.email],
+                      subject: emailSubject,
+                      html: emailHtml
+                    })
+                  });
+                  if (resendRes.ok) {
+                    sentViaResend = true;
+                  } else {
+                    console.error("Resend email error:", await resendRes.text());
+                  }
+                } catch (resendErr) {
+                  console.error("Resend fetch error:", resendErr);
+                }
+              }
+
+              if (!sentViaResend) {
+                const transporter = nodemailer.createTransport({
+                  service: 'gmail',
+                  auth: { user: mailUser, pass: mailPass }
+                });
+                const fromHeader = isFestPayment
+                  ? '"EVRIKA FEST 2027" <evrikafest@evrikaliseyi.edu.az>'
+                  : `"Evrika Liseyi" <${mailUser}>`;
+                await transporter.sendMail({
+                  from: fromHeader,
+                  replyTo: isFestPayment ? 'evrikafest@evrikaliseyi.edu.az' : undefined,
+                  to: existingReg.email,
+                  subject: emailSubject,
+                  html: emailHtml
+                });
+              }
             } catch (emailErr) {
               console.error("Payment email notification error:", emailErr);
             }
