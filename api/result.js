@@ -154,7 +154,29 @@ export default async function handler(req, res) {
         const existingReg = Array.isArray(regList) && regList.length > 0 ? regList[0] : null;
 
         if (isSuccess) {
-          const couponCode = existingReg?.coupon_code || `EV-${String(dbId).padStart(4, "0")}`;
+          const isFestPayment =
+            String(order_id || "").startsWith("FEST") ||
+            /fest|event|tədbir/i.test(
+              String(existingReg?.source || "") + " " + String(existingReg?.event_name || "")
+            );
+          let couponCode = existingReg?.coupon_code || `EV-${String(dbId).padStart(4, "0")}`;
+          if (isFestPayment && (!existingReg?.coupon_code || !String(existingReg.coupon_code).startsWith("FEST-"))) {
+            try {
+              const allRes = await fetch(`${CF_BASE_URL}/api/registrations`);
+              const allRegs = allRes.ok ? await allRes.json() : [];
+              const festPaidCount = Array.isArray(allRegs)
+                ? allRegs.filter(r =>
+                    r.id !== dbId &&
+                    (String(r.coupon_code || "").startsWith("FEST-") ||
+                      (r.payment_status === "Ödənilib" &&
+                        /fest|event|tədbir/i.test(String(r.source || "") + " " + String(r.event_name || "") + " " + String(r.last_order_id || ""))))
+                  ).length
+                : 0;
+              couponCode = `FEST-${String(festPaidCount + 1).padStart(4, "0")}`;
+            } catch (_) {
+              couponCode = `FEST-${String(dbId).padStart(4, "0")}`;
+            }
+          }
           const paidAt = existingReg?.paid_at || new Date().toISOString();
 
           await fetch(`${CF_BASE_URL}/api/registrations?id=${dbId}`, {
