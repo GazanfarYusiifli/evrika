@@ -233,7 +233,9 @@ export default async function handler(req, res) {
               const mailPass = isFestPayment && process.env.FEST_EMAIL_PASS
                 ? process.env.FEST_EMAIL_PASS
                 : (process.env.EMAIL_PASS || 'rpgxzocjbyrefdlj');
-              const verifyLink = `https://evrikaliseyi.edu.az/verify?id=${dbId}`;
+              const verifyLink = isFestPayment
+                ? `https://evrikaliseyi.edu.az/verify?code=${encodeURIComponent(couponCode)}&id=${encodeURIComponent(dbId)}`
+                : `https://evrikaliseyi.edu.az/verify?id=${dbId}`;
               const fullName = existingReg.full_name || existingReg.student_name || existingReg.parent_name || 'Hörmətli iştirakçı';
               const paidAmount = amount ? String(amount) : (existingReg?.amount || '35');
               const emailSubject = `Ödəniş Təsdiqi — ${couponCode} | ${isFestPayment ? 'EVRIKA FEST 2027' : 'Evrika Liseyi'}`;
