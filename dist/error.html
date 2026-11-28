@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="format-detection" content="telephone=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ödəniş Tamamlanmadı | EVRİKA</title>
+  <link rel="icon" href="./assets/loqoYeni-BW1Euzrg.PNG" type="image/png" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-dark: #070913;
+      --card-bg: rgba(15, 23, 42, 0.75);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --error: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .aurora-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.25;
+    }
+    .orb-1 { width: 450px; height: 450px; background: radial-gradient(circle, #ef4444 0%, #7f1d1d 70%); top: -100px; right: -100px; }
+    .orb-2 { width: 500px; height: 500px; background: radial-gradient(circle, #8b1a2b 0%, #4c0519 70%); bottom: -120px; left: -120px; }
+
+    .laser-grid {
+      position: fixed; inset: 0; pointer-events: none; z-index: 1;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .main-wrap {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand-crest {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 24px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 100px;
+      backdrop-filter: blur(20px);
+    }
+    .brand-crest img {
+      width: 32px; height: 32px; object-fit: contain;
+    }
+    .brand-crest span {
+      font-size: 0.85rem; font-weight: 800; letter-spacing: 2px; color: #cbd5e1; text-transform: uppercase;
+    }
+
+    .error-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 32px;
+      padding: 40px 32px;
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.7), 0 0 50px rgba(239, 68, 68, 0.1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+    }
+
+    .error-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #ef4444, #f59e0b, #ef4444);
+    }
+
+    .error-icon-box {
+      width: 76px;
+      height: 76px;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.25) 0%, rgba(239, 68, 68, 0.05) 70%);
+      border: 2px solid #ef4444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      color: #ef4444;
+      box-shadow: 0 0 30px rgba(239, 68, 68, 0.35);
+    }
+
+    .error-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+    .error-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .info-box {
+      width: 100%;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: left;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .actions-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .btn-retry {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.3s;
+      box-shadow: 0 10px 25px rgba(239, 68, 68, 0.35);
+      text-decoration: none;
+    }
+    .btn-retry:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(239, 68, 68, 0.5);
+    }
+
+    .btn-wa {
+      width: 100%;
+      padding: 14px;
+      background: rgba(37, 211, 102, 0.15);
+      color: #25d366;
+      border: 1px solid rgba(37, 211, 102, 0.3);
+      border-radius: 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-wa:hover {
+      background: rgba(37, 211, 102, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="aurora-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div class="laser-grid"></div>
+
+  <div class="main-wrap">
+    <div class="brand-crest">
+      <img decoding="async" src="./assets/loqoYeni-BW1Euzrg.PNG" alt="Evrika" />
+      <span>Evrika Təhsil Ekosistemi</span>
+    </div>
+
+    <div class="error-card">
+      <div class="error-icon-box">
+        <i class="fas fa-times"></i>
+      </div>
+      <h1 class="error-title">Ödəniş Tamamlanmadı</h1>
+      <p class="error-sub">Əməliyyat ləğv edildi və ya bank tərəfindən rədd edildi. Kartınızdan heç bir vəsait çıxılmamışdır.</p>
+
+      <div id="error-reason-banner" style="display:none; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.35); border-radius:14px; padding:12px 16px; margin-bottom:18px; color:#fca5a5; font-size:0.88rem; font-weight:600; text-align:left; line-height:1.5;"></div>
+
+      <div class="info-box">
+        <p><i class="fas fa-info-circle" style="color: #f59e0b; margin-right: 6px;"></i> <b>Mümkün Səbəblər:</b></p>
+        <ul style="padding-left: 20px; margin-top: 6px;">
+          <li>3D Secure şifrəsi daxil edilmədi və ya vaxt bitdi</li>
+          <li>Kartda kifayət qədər vəsait yoxdur</li>
+          <li>İnternet bankçılıq əməliyyatlarına limit qoyulub</li>
+        </ul>
+      </div>
+
+      <div class="actions-wrap">
+        <a id="retry-link" href="/schools" class="btn-retry">
+          <i class="fas fa-redo"></i> Yenidən Cəhd Et
+        </a>
+        <a href="https://wa.me/994502445500" target="_blank" class="btn-wa">
+          <i class="fab fa-whatsapp"></i> Qaynar Xətt / Dəstək (+994 50 244 55 00)
+        </a>
+        <a href="/" style="color: var(--text-muted); font-size: 0.85rem; text-decoration: none; margin-top: 5px;">
+          Ana Səhifəyə Qayıt
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'https://evrika-api.yusifliqezenfer90.workers.dev';
+    const urlParams = new URLSearchParams(window.location.search);
+    const rawRegId = urlParams.get('regId') || urlParams.get('id') || localStorage.getItem('last_regId') || '';
+    const orderId = urlParams.get('order_id') || localStorage.getItem('last_order_id') || '';
+    const txId = urlParams.get('transaction') || localStorage.getItem('last_epoint_transaction') || '';
+    const email = urlParams.get('email') || localStorage.getItem('last_email') || '';
+    const name = urlParams.get('name') || localStorage.getItem('last_name') || '';
+    const amount = urlParams.get('amount') || localStorage.getItem('last_amount') || '';
+
+    let cleanRegId = rawRegId ? parseInt(String(rawRegId).replace(/\D/g, ''), 10) : null;
+    if ((!cleanRegId || isNaN(cleanRegId)) && orderId) {
+      const m = String(orderId).match(/EVR-(\d+)/i) || String(orderId).match(/EV-0*(\d+)/i) || String(orderId).match(/^(\d+)/);
+      if (m) cleanRegId = parseInt(m[1], 10);
+    }
+
+    function showBankFailReason(reason) {
+      const banner = document.getElementById('error-reason-banner');
+      if (!banner || !reason) return;
+      banner.innerHTML = `<i class="fas fa-exclamation-triangle" style="margin-right:6px;"></i> <b>Bank / Epoint Cavabı:</b> ${String(reason).replace(/[<>&]/g, '')}`;
+      banner.style.display = 'block';
+    }
+
+    if (cleanRegId) {
+      const retryQs = new URLSearchParams({
+        id: String(cleanRegId),
+        retry: '1'
+      });
+      if (name) retryQs.set('name', name);
+      if (email) retryQs.set('email', email);
+      if (amount) retryQs.set('amount', amount);
+      document.getElementById('retry-link').href = `/payment.html?${retryQs.toString()}`;
+
+      // Epoint üzərindən əməliyyatın əsl statusunu yoxlayırıq; əgər uğursuzdursa real bank səbəbini qeydə alırıq
+      (async function syncFailedStatus() {
+        try {
+          const qs = new URLSearchParams({
+            id: String(cleanRegId),
+            markFailed: '1'
+          });
+          if (orderId) qs.append('order_id', orderId);
+          if (txId) qs.append('transaction', txId);
+
+          const res = await fetch(`/api/check-epoint-status?${qs.toString()}`, { cache: 'no-store' });
+          if (res.ok) {
+            const json = await res.json();
+            const d = json?.data;
+            if (d?.isPaid) {
+              // Əgər əslində ödəniş uğurla keçibsə, dərhal kupon səhifəsinə yönləndir
+              window.location.href = `/success?regId=${cleanRegId}`;
+              return;
+            }
+            if (d?.fail_reason) {
+              showBankFailReason(d.fail_reason);
+            }
+            if (d?.student_name && !name) {
+              retryQs.set('name', d.student_name);
+            }
+            if (d?.amount && !amount) {
+              retryQs.set('amount', String(d.amount));
+            }
+            document.getElementById('retry-link').href = `/payment.html?${retryQs.toString()}`;
+          }
+        } catch (err) {
+          console.warn('Reconcile on error page warning:', err);
+          try {
+            const checkRes = await fetch(`${API_BASE}/api/registrations?id=${cleanRegId}`);
+            const list = checkRes.ok ? await checkRes.json() : [];
+            const existing = Array.isArray(list) && list.length > 0 ? list[0] : null;
+            if (existing && existing.payment_status !== 'Ödənilib') {
+              const reasonText = existing.payment_fail_reason || 'Ödəniş tamamlanmadı və ya ləğv edildi';
+              showBankFailReason(reasonText);
+              await fetch(`${API_BASE}/api/registrations?id=${cleanRegId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  payment_status: 'Uğursuz',
+                  payment_fail_reason: reasonText
+                })
+              });
+            }
+          } catch (e2) {}
+        }
+      })();
+    } else {
+      document.getElementById('retry-link').href = '/payment.html';
+    }
+  </script>
+</body>
+</html>

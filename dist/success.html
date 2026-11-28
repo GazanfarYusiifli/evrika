@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="format-detection" content="telephone=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ödəniş Təsdiqləndi & İmtahana Giriş Kuponu | EVRİKA</title>
+  <link rel="icon" href="./assets/loqoYeni-BW1Euzrg.PNG" type="image/png" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #070913;
+      --card-bg: rgba(15, 23, 42, 0.75);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --primary: #10b981;
+      --primary-glow: rgba(16, 185, 129, 0.4);
+      --burgundy: #8b1a2b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .aurora-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.28;
+    }
+    .orb-1 { width: 450px; height: 450px; background: radial-gradient(circle, #10b981 0%, #059669 70%); top: -100px; left: -100px; }
+    .orb-2 { width: 500px; height: 500px; background: radial-gradient(circle, #8b1a2b 0%, #4c0519 70%); bottom: -120px; right: -120px; }
+
+    .laser-grid {
+      position: fixed; inset: 0; pointer-events: none; z-index: 1;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .main-wrap {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 620px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand-crest {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 24px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 100px;
+      backdrop-filter: blur(20px);
+    }
+    .brand-crest img {
+      width: 32px; height: 32px; object-fit: contain;
+    }
+    .brand-crest span {
+      font-size: 0.85rem; font-weight: 800; letter-spacing: 2px; color: #cbd5e1; text-transform: uppercase;
+    }
+
+    .ticket-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 32px;
+      padding: 36px 32px;
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.7), 0 0 50px rgba(16, 185, 129, 0.1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .ticket-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #10b981, #3b82f6, #8b1a2b);
+    }
+
+    /* STATES: PAID, PENDING, FAILED, EXPIRED, CANCELLED */
+    .state-section {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .state-section.active {
+      display: flex;
+    }
+
+    .badge-wrap {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-icon-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+    .status-icon-box.paid {
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(16, 185, 129, 0.05) 70%);
+      border: 2px solid #10b981;
+      color: #10b981;
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+      animation: pulseGreen 2.5s infinite;
+    }
+    .status-icon-box.pending {
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, rgba(245, 158, 11, 0.05) 70%);
+      border: 2px solid #f59e0b;
+      color: #f59e0b;
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.4);
+    }
+    .status-icon-box.failed {
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.25) 0%, rgba(239, 68, 68, 0.05) 70%);
+      border: 2px solid #ef4444;
+      color: #ef4444;
+      box-shadow: 0 0 30px rgba(239, 68, 68, 0.4);
+    }
+
+    @keyframes pulseGreen {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(16, 185, 129, 0.35); }
+      50% { transform: scale(1.05); box-shadow: 0 0 45px rgba(16, 185, 129, 0.6); }
+    }
+
+    .state-title {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+    .state-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    .voucher-box {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+    }
+
+    .voucher-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 14px;
+    }
+    .voucher-type {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+    .voucher-order {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #fff;
+      font-family: monospace;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .voucher-details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 480px) {
+      .voucher-details-grid { grid-template-columns: 1fr; }
+    }
+
+    .v-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .v-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+    .v-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    .qr-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 6px;
+    }
+    @media (max-width: 480px) {
+      .qr-container { flex-direction: column; text-align: center; }
+    }
+    .qr-img {
+      width: 130px;
+      height: 130px;
+      border-radius: 12px;
+      background: white;
+      padding: 6px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    .qr-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .qr-info h5 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .qr-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .actions-wrap {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+    }
+    @media (max-width: 480px) {
+      .actions-wrap { flex-direction: column; }
+    }
+
+    .btn-action {
+      flex: 1;
+      padding: 16px 22px;
+      border: none;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+    }
+    .btn-action.green {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+    }
+    .btn-action.green:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(16, 185, 129, 0.5);
+    }
+    .btn-action.red {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+      box-shadow: 0 10px 25px rgba(239, 68, 68, 0.35);
+    }
+    .btn-action.red:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(239, 68, 68, 0.5);
+    }
+    .btn-action.secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .btn-action.secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(245, 158, 11, 0.2);
+      border-top: 4px solid #f59e0b;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div class="aurora-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div class="laser-grid"></div>
+
+  <div class="main-wrap">
+    <div class="brand-crest">
+      <img decoding="async" src="./assets/loqoYeni-BW1Euzrg.PNG" alt="Evrika" />
+      <span>Evrika Təhsil Ekosistemi</span>
+    </div>
+
+    <div class="ticket-card">
+
+      <!-- ================= STATE: PAID ================= -->
+      <div id="state-paid" class="state-section">
+        <div class="badge-wrap">
+          <div class="status-icon-box paid">
+            <i class="fas fa-check"></i>
+          </div>
+          <h1 class="state-title">Ödənişiniz Uğurla Tamamlandı!</h1>
+          <p class="state-sub">Ödənişiniz təsdiqləndi və imtahana giriş kuponunuz hazırdır.</p>
+        </div>
+
+        <div class="voucher-box" id="printable-voucher">
+          <div class="voucher-header">
+            <span class="voucher-type"><i class="fas fa-id-card"></i> İmtahana Giriş Kuponu</span>
+            <span class="voucher-order" id="ticket-order-id">EV-0000</span>
+          </div>
+
+          <div class="voucher-details-grid">
+            <div class="v-field">
+              <span class="v-label">İştirakçı (Şagird)</span>
+              <span class="v-value" id="ticket-student-name">--</span>
+            </div>
+            <div class="v-field">
+              <span class="v-label">Məbləğ & Status</span>
+              <span class="v-value" style="color: #10b981;" id="ticket-amount">-- AZN (ÖDƏNİLİB)</span>
+            </div>
+            <div class="v-field">
+              <span class="v-label">Sinif & Filial</span>
+              <span class="v-value" id="ticket-branch">EVRİKA Liseyi</span>
+            </div>
+            <div class="v-field">
+              <span class="v-label">Tarix & Saat</span>
+              <span class="v-value" id="ticket-date">--</span>
+            </div>
+          </div>
+
+          <div class="qr-container">
+            <img loading="lazy" decoding="async" id="ticket-qr" src="" alt="QR Kod" class="qr-img" />
+            <div class="qr-info">
+              <h5><i class="fas fa-shield-alt" style="color:#10b981;"></i> Rəsmi Yoxlanış QR Kodu</h5>
+              <p>İmtahan günü bu QR kodu nəzarətçiyə təqdim edin. QR kod skan edildikdə iştirakçı statusu avtomatik təsdiqlənəcəkdir.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions-wrap">
+          <button class="btn-action green" id="btnDownloadPdf" onclick="downloadPdfCoupon()">
+            <i class="fas fa-file-pdf"></i> Kuponu yüklə (PDF)
+          </button>
+          <a href="/" class="btn-action secondary">
+            <i class="fas fa-arrow-left"></i> Ana Səhifəyə Qayıt
+          </a>
+        </div>
+      </div>
+
+      <!-- ================= STATE: PENDING ================= -->
+      <div id="state-pending" class="state-section active">
+        <div class="badge-wrap">
+          <div class="spinner"></div>
+          <h1 class="state-title" style="font-size: 1.4rem;">Ödənişiniz yoxlanılır...</h1>
+          <p class="state-sub">Bank və Epoint şlüzündən təsdiq gözlənilir. Zəhmət olmasa səhifəni bağlamayın, avtomatik yenilənəcəkdir.</p>
+        </div>
+        <div style="font-size: 0.82rem; color: #94a3b8; text-align: center;">
+          <i class="fas fa-sync-alt fa-spin"></i> Status yoxlanışı aparılır...
+        </div>
+      </div>
+
+      <!-- ================= STATE: FAILED ================= -->
+      <div id="state-failed" class="state-section">
+        <div class="badge-wrap">
+          <div class="status-icon-box failed">
+            <i class="fas fa-times"></i>
+          </div>
+          <h1 class="state-title">Ödəniş tamamlanmadı</h1>
+          <p class="state-sub">Ödəniş həyata keçirilmədi. Zəhmət olmasa kart məlumatlarını yoxlayın və yenidən cəhd edin.</p>
+          <div id="failed-reason-box" style="display:none; margin-top:12px; padding:10px 14px; border-radius:12px; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.3); color:#fca5a5; font-size:0.85rem; font-weight:600;"></div>
+        </div>
+        <div class="actions-wrap">
+          <a id="retryBtn" href="/payment.html" class="btn-action red">
+            <i class="fas fa-redo"></i> Yenidən ödə
+          </a>
+          <a href="/" class="btn-action secondary">
+            Ana Səhifəyə Qayıt
+          </a>
+        </div>
+      </div>
+
+      <!-- ================= STATE: EXPIRED ================= -->
+      <div id="state-expired" class="state-section">
+        <div class="badge-wrap">
+          <div class="status-icon-box failed" style="border-color:#f59e0b; color:#f59e0b;">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h1 class="state-title">Ödəniş sessiyasının müddəti bitib</h1>
+          <p class="state-sub">Təhlükəsizlik səbəbilə ödəniş sessiyasının vaxtı başa çatıb.</p>
+        </div>
+        <div class="actions-wrap">
+          <a id="newPaymentBtn" href="/schools.html" class="btn-action green">
+            <i class="fas fa-plus"></i> Yeni ödəniş yarat
+          </a>
+          <a href="/" class="btn-action secondary">
+            Ana Səhifəyə Qayıt
+          </a>
+        </div>
+      </div>
+
+      <!-- ================= STATE: CANCELLED ================= -->
+      <div id="state-cancelled" class="state-section">
+        <div class="badge-wrap">
+          <div class="status-icon-box failed">
+            <i class="fas fa-ban"></i>
+          </div>
+          <h1 class="state-title">Ödəniş ləğv edildi</h1>
+          <p class="state-sub">Əməliyyat istifadəçi və ya bank tərəfindən ləğv edilmişdir.</p>
+        </div>
+        <div class="actions-wrap">
+          <a id="cancelRetryBtn" href="/payment.html" class="btn-action red">
+            <i class="fas fa-redo"></i> Yenidən ödə
+          </a>
+          <a href="/" class="btn-action secondary">
+            Ana Səhifəyə Qayıt
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'https://evrika-api.yusifliqezenfer90.workers.dev';
+    const urlParams = new URLSearchParams(window.location.search);
+    let rawRegId = urlParams.get('regId') || urlParams.get('id') || localStorage.getItem('last_regId') || '';
+    let orderIdParam = urlParams.get('order_id') || localStorage.getItem('last_order_id') || '';
+    let txParam = urlParams.get('transaction') || localStorage.getItem('last_epoint_transaction') || '';
+    let emailParam = urlParams.get('email') || localStorage.getItem('last_email') || '';
+    let nameParam = urlParams.get('name') || localStorage.getItem('last_name') || '';
+    let amountParam = urlParams.get('amount') || localStorage.getItem('last_amount') || '';
+
+    let dbId = parseInt(String(rawRegId).replace(/\D/g, ''), 10);
+    if ((!dbId || isNaN(dbId)) && orderIdParam) {
+      const match = String(orderIdParam).match(/EVR-(\d+)/i) || String(orderIdParam).match(/EV-(\d+)/i) || String(orderIdParam).match(/^(\d+)$/);
+      if (match) dbId = parseInt(match[1], 10);
+    }
+
+    let pollInterval = null;
+    let pollCount = 0;
+    const MAX_POLLS = 15; // Poll every 2.5s for up to ~38 seconds
+
+    let loadedTicketData = null;
+
+    function showState(state) {
+      document.querySelectorAll('.state-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('state-' + state.toLowerCase());
+      if (target) target.classList.add('active');
+    }
+
+    async function checkStatus() {
+      if (!dbId || isNaN(dbId)) {
+        showState('failed');
+        return;
+      }
+
+      try {
+        const qs = new URLSearchParams({ id: String(dbId) });
+        if (orderIdParam) qs.append('order_id', orderIdParam);
+        if (txParam) qs.append('transaction', txParam);
+
+        let res = null;
+        try {
+          res = await fetch(`/api/check-epoint-status?${qs.toString()}`, { cache: 'no-store' });
+        } catch (e) {
+          console.warn("Primary check-epoint-status warning:", e);
+        }
+
+        if (!res || !res.ok) {
+          res = await fetch(`${API_BASE}/api/payment-status?${qs.toString()}`, { cache: 'no-store' });
+        }
+
+        if (!res.ok) {
+          throw new Error("HTTP error " + res.status);
+        }
+
+        const json = await res.json();
+        const data = json.data || {};
+
+        if (data.isPaid || data.status === 'PAID') {
+          if (pollInterval) clearInterval(pollInterval);
+          loadedTicketData = data;
+          renderPaidTicket(data);
+          showState('paid');
+          triggerConfetti();
+          sendCouponEmailIfPossible(data);
+        } else if (data.status === 'FAILED') {
+          if (pollInterval) clearInterval(pollInterval);
+          const failBox = document.getElementById('failed-reason-box');
+          if (failBox && data.fail_reason) {
+            failBox.innerText = 'Bank / Epoint cavabı: ' + data.fail_reason;
+            failBox.style.display = 'block';
+          }
+          setupRetryLinks(data);
+          showState('failed');
+        } else if (data.status === 'CANCELLED') {
+          if (pollInterval) clearInterval(pollInterval);
+          setupRetryLinks(data);
+          showState('cancelled');
+        } else if (data.status === 'EXPIRED') {
+          if (pollInterval) clearInterval(pollInterval);
+          setupRetryLinks(data);
+          showState('expired');
+        } else {
+          // Still PENDING
+          showState('pending');
+          pollCount++;
+          if (pollCount >= MAX_POLLS) {
+            clearInterval(pollInterval);
+            // After max polls, don't say failed: keep friendly pending guidance
+            document.querySelector('#state-pending .state-sub').innerText = 
+              "Bankdan cavab bir qədər gecikir. Kartınızdan vəsait çıxılıbsa narahat olmayın, sistem avtomatik təsdiqləyəcəkdir. Zəhmət olmasa bir neçə dəqiqə sonra səhifəni yeniləyin.";
+          }
+        }
+      } catch (err) {
+        console.warn("Status check failed:", err);
+      }
+    }
+
+    function renderPaidTicket(data) {
+      const coupon = data.coupon_code || ("EV-" + String(dbId).padStart(4, '0'));
+      document.getElementById('ticket-order-id').innerText = coupon;
+      document.getElementById('ticket-student-name').innerText = data.student_name || 'Şagird';
+      
+      const amtNum = parseFloat(data.amount) || 35;
+      document.getElementById('ticket-amount').innerText = `${amtNum.toFixed(2)} AZN (ÖDƏNİLİB)`;
+
+      let branch = 'EVRİKA Liseyi';
+      const src = (data.source || '').toLowerCase();
+      if (src.includes('nərimanov') || src.includes('nerimanov')) branch = 'EVRİKA BETL (Nərimanov filialı)';
+      else if (src.includes('gənclik') || src.includes('genclik')) branch = 'EVRİKA BETL (Gənclik filialı)';
+      else if (src.includes('montessori')) branch = 'EVRİKA Montessori Kids';
+      else if (src.includes('zumrud') || src.includes('zümrüd')) branch = 'Zümrüd İdman Kompleksi';
+
+      const grade = data.grade ? ` — ${data.grade}` : '';
+      document.getElementById('ticket-branch').innerText = branch + grade;
+
+      const dateStr = data.paid_at ? new Date(data.paid_at).toLocaleString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : new Date().toLocaleString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      document.getElementById('ticket-date').innerText = dateStr;
+
+      const verifyUrl = `https://evrikaliseyi.edu.az/verify.html?id=${dbId}`;
+      document.getElementById('ticket-qr').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(verifyUrl)}`;
+    }
+
+    function setupRetryLinks(data) {
+      const qs = new URLSearchParams({
+        id: String(dbId),
+        retry: '1'
+      });
+      const targetName = (data && data.student_name) || nameParam;
+      const targetAmount = (data && data.amount) || amountParam;
+      if (targetName) qs.set('name', targetName);
+      if (targetAmount) qs.set('amount', String(targetAmount));
+      if (emailParam) qs.set('email', emailParam);
+
+      const retryUrl = `/payment.html?${qs.toString()}`;
+      if (document.getElementById('retryBtn')) document.getElementById('retryBtn').href = retryUrl;
+      if (document.getElementById('cancelRetryBtn')) document.getElementById('cancelRetryBtn').href = retryUrl;
+      if (document.getElementById('newPaymentBtn')) document.getElementById('newPaymentBtn').href = retryUrl;
+    }
+
+    async function sendCouponEmailIfPossible(data) {
+      try {
+        const key = 'coupon_emailed_' + dbId;
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, '1');
+        await fetch('/api/send-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            dbId: dbId,
+            email: emailParam || undefined,
+            name: (data && data.student_name) || nameParam || undefined
+          })
+        });
+      } catch (e) {
+        console.warn('Coupon email trigger warning:', e);
+      }
+    }
+
+    function triggerConfetti() {
+      try {
+        confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+      } catch(e) {}
+    }
+
+    // Professional PDF Generator
+    async function downloadPdfCoupon() {
+      if (!loadedTicketData) return;
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a5' });
+
+      const coupon = loadedTicketData.coupon_code || ("EV-" + String(dbId).padStart(4, '0'));
+      const student = loadedTicketData.student_name || 'Şagird';
+      const amtNum = (parseFloat(loadedTicketData.amount) || 35).toFixed(2) + ' AZN';
+
+      let branch = 'EVRİKA Liseyi';
+      const src = (loadedTicketData.source || '').toLowerCase();
+      if (src.includes('nərimanov') || src.includes('nerimanov')) branch = 'EVRİKA BETL (Nərimanov filialı)';
+      else if (src.includes('gənclik') || src.includes('genclik')) branch = 'EVRİKA BETL (Gənclik filialı)';
+
+      const dateStr = new Date().toLocaleString('az-AZ');
+
+      // Colors
+      doc.setFillColor(139, 26, 43); // Evrika burgundy
+      doc.rect(0, 0, 148, 30, 'F');
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(16);
+      doc.setFont('helvetica', 'bold');
+      doc.text("EVRIKA LISEYI", 74, 13, { align: 'center' });
+      doc.setFontSize(10);
+      doc.setFont('helvetica', 'normal');
+      doc.text("IMTAHANA GIRIS KUPONU", 74, 22, { align: 'center' });
+
+      // Body Details
+      doc.setTextColor(15, 23, 42);
+      doc.setFontSize(11);
+
+      doc.setDrawColor(226, 232, 240);
+      doc.roundedRect(12, 38, 124, 72, 3, 3);
+
+      doc.setFont('helvetica', 'bold');
+      doc.text("Kupon No:", 18, 48);
+      doc.setFont('helvetica', 'normal');
+      doc.text(coupon, 65, 48);
+
+      doc.setFont('helvetica', 'bold');
+      doc.text("Istirakci (Sagird):", 18, 58);
+      doc.setFont('helvetica', 'normal');
+      doc.text(student, 65, 58);
+
+      doc.setFont('helvetica', 'bold');
+      doc.text("Filial & Sinif:", 18, 68);
+      doc.setFont('helvetica', 'normal');
+      doc.text(branch + (loadedTicketData.grade ? ` (${loadedTicketData.grade})` : ''), 65, 68);
+
+      doc.setFont('helvetica', 'bold');
+      doc.text("Odenis Statusu:", 18, 78);
+      doc.setTextColor(16, 185, 129);
+      doc.setFont('helvetica', 'bold');
+      doc.text(`${amtNum} - ODENILIB`, 65, 78);
+
+      doc.setTextColor(15, 23, 42);
+      doc.setFont('helvetica', 'bold');
+      doc.text("Tarix:", 18, 88);
+      doc.setFont('helvetica', 'normal');
+      doc.text(dateStr, 65, 88);
+
+      doc.setFont('helvetica', 'bold');
+      doc.text("Tesdiq:", 18, 98);
+      doc.setFont('helvetica', 'normal');
+      doc.text("PashaBank / Epoint Elektron Qebz", 65, 98);
+
+      // Add QR Code Image
+      const qrImg = document.getElementById('ticket-qr');
+      if (qrImg && qrImg.src) {
+        try {
+          doc.addImage(qrImg.src, 'PNG', 49, 116, 50, 50);
+        } catch(e) {}
+      }
+
+      doc.setFontSize(8);
+      doc.setTextColor(100, 116, 139);
+      doc.text("Imtahan gunu bu kuponu ve QR kodu nezaretciye teqdim edin.", 74, 174, { align: 'center' });
+      doc.text(`https://evrikaliseyi.edu.az/verify.html?id=${dbId}`, 74, 180, { align: 'center' });
+
+      doc.save(`Evrika_Kupon_${coupon}.pdf`);
+    }
+
+    // Initial check and auto-polling
+    checkStatus();
+    pollInterval = setInterval(checkStatus, 2500);
+  </script>
+</body>
+</html>

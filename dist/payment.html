@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="format-detection" content="telephone=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Təhlükəsiz Ödəniş Portalı | EVRİKA</title>
+  <link rel="icon" href="./assets/loqoYeni-BW1Euzrg.PNG" type="image/png" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-dark: #070913;
+      --card-bg: rgba(15, 23, 42, 0.75);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --primary: #8b1a2b;
+      --primary-glow: rgba(139, 26, 43, 0.4);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .aurora-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.28;
+    }
+    .orb-1 { width: 450px; height: 450px; background: radial-gradient(circle, #8b1a2b 0%, #4c0519 70%); top: -100px; left: -100px; }
+    .orb-2 { width: 500px; height: 500px; background: radial-gradient(circle, #1e3a8a 0%, #0f172a 70%); bottom: -120px; right: -120px; }
+
+    .laser-grid {
+      position: fixed; inset: 0; pointer-events: none; z-index: 1;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .main-wrap {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand-crest {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 24px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 100px;
+      backdrop-filter: blur(20px);
+    }
+    .brand-crest img { width: 32px; height: 32px; object-fit: contain; }
+    .brand-crest span { font-size: 0.85rem; font-weight: 800; letter-spacing: 2px; color: #cbd5e1; text-transform: uppercase; }
+
+    .pay-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 32px;
+      padding: 36px 30px;
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      box-shadow: 0 30px 70px -15px rgba(0,0,0,0.7);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .pay-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #8b1a2b, #e11d48, #3b82f6);
+    }
+
+    .pay-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 16px;
+    }
+
+    .amount-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+    }
+    .amount-box p {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .amount-box h2 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #10b981;
+      letter-spacing: -1px;
+    }
+
+    .input-grp {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .input-grp label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    .custom-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.3s;
+    }
+    .custom-input:focus {
+      border-color: rgba(225, 29, 72, 0.6);
+      box-shadow: 0 0 15px rgba(225, 29, 72, 0.2);
+    }
+
+    .pay-btn {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, #8b1a2b, #b91c1c);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(139, 26, 43, 0.4);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pay-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(139, 26, 43, 0.6);
+    }
+    .pay-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .express-pay-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .express-btn {
+      width: 100%;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .express-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-apple-pay {
+      background: #000000;
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+    }
+    .btn-apple-pay:hover {
+      background: #111111;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+    }
+
+    .btn-google-pay {
+      background: #ffffff;
+      color: #1f1f1f;
+      box-shadow: 0 4px 18px rgba(255, 255, 255, 0.1);
+    }
+    .btn-google-pay:hover {
+      background: #f1f5f9;
+      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+    }
+
+    .divider-text {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin: 8px 0;
+    }
+    .divider-text::before,
+    .divider-text::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .divider-text::before { margin-right: 12px; }
+    .divider-text::after { margin-left: 12px; }
+
+    .security-notice-box {
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      color: #bae6fd;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .security-notice-box i {
+      font-size: 1rem;
+      color: #38bdf8;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="aurora-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div class="laser-grid"></div>
+
+  <div class="main-wrap">
+    <div class="brand-crest">
+      <img decoding="async" src="./assets/loqoYeni-BW1Euzrg.PNG" alt="Evrika" />
+      <span>Evrika Təhsil Ekosistemi</span>
+    </div>
+
+    <div class="pay-card">
+      <div class="pay-header">
+        <h4 style="font-weight: 900; font-size: 1.1rem; color:#fff; display:flex; align-items:center; gap:8px;">
+          <i class="fas fa-lock" style="color:#10b981;"></i> EPOINT SECURE
+        </h4>
+        <div style="display: flex; gap: 8px; align-items:center;">
+          <svg width="36" height="22" viewBox="0 0 36 22" role="img" aria-label="Mastercard" style="display:block;">
+            <circle cx="13" cy="11" r="8.5" fill="#EB001B"/>
+            <circle cx="23" cy="11" r="8.5" fill="#F79E1B" fill-opacity="0.9"/>
+          </svg>
+          <span style="display:inline-flex; align-items:center; justify-content:center; padding:3px 7px; border-radius:6px; background:rgba(255,255,255,0.92); color:#1A1F71; font-weight:900; font-size:0.74rem; letter-spacing:0.6px; font-style:italic; line-height:1;">VISA</span>
+        </div>
+      </div>
+
+      <div class="amount-box">
+        <p id="payment-purpose">İmtahana Giriş Kuponu</p>
+        <h2 id="amount-display">35.00 AZN</h2>
+        <div id="student-info-tag" style="margin-top: 6px; font-size: 0.85rem; color: #38bdf8; font-weight: 700;"></div>
+      </div>
+
+      <div id="retry-notice" style="display: none; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 12px; padding: 12px 14px; font-size: 0.83rem; color: #fde68a; line-height: 1.45;"></div>
+
+      <!-- Fallback fields if no regId is passed -->
+      <div id="extra-fields" style="display: none; flex-direction: column; gap: 14px;">
+        <div class="input-grp">
+          <label>Şagirdin Adı və Soyadı *</label>
+          <input type="text" id="manual_name" class="custom-input" placeholder="Məsələn: Əli Məmmədov">
+        </div>
+        <div class="input-grp">
+          <label>Şagirdin Sinfi *</label>
+          <select id="manual_grade" class="custom-input" style="background: #0f172a; cursor: pointer;" onchange="handleManualGradeChange(this.value)">
+            <option value="Məktəbəqədər">Məktəbəqədər (25 AZN)</option>
+            <option value="I sinif">I sinif (35 AZN)</option>
+            <option value="II sinif">II sinif (35 AZN)</option>
+            <option value="III sinif">III sinif (35 AZN)</option>
+            <option value="IV sinif">IV sinif (35 AZN)</option>
+            <option value="V sinif" selected>V sinif (35 AZN)</option>
+            <option value="VI sinif">VI sinif (35 AZN)</option>
+            <option value="VII sinif">VII sinif (35 AZN)</option>
+            <option value="VIII sinif">VIII sinif (35 AZN)</option>
+            <option value="IX sinif">IX sinif (35 AZN)</option>
+            <option value="X sinif">X sinif (35 AZN)</option>
+            <option value="XI sinif">XI sinif (35 AZN)</option>
+          </select>
+        </div>
+        <div class="input-grp">
+          <label>Əlaqə Nömrəsi *</label>
+          <input type="tel" id="manual_phone" class="custom-input" placeholder="050 123 45 67">
+        </div>
+        <div class="input-grp">
+          <label>Valideyn E-mail (Kuponun göndərilməsi üçün)</label>
+          <input type="email" id="manual_email" class="custom-input" placeholder="valideyn@example.com">
+        </div>
+      </div>
+
+      <button type="button" class="pay-btn" id="paySubmitBtn" onclick="processPayment()">
+        <i class="fas fa-credit-card"></i> Visa / Mastercard ilə Ödə
+      </button>
+
+      <!-- Educational & PCI-DSS Compliance Notice -->
+      <div class="security-notice-box">
+        <i class="fas fa-shield-halved"></i>
+        <div>
+          <b>Təhlükəsizlik və 3D Secure Tələbi:</b><br>
+          Ödənişlər yalnız <b>Visa</b> və <b>Mastercard</b> ilə qəbul olunur. Zəhmət olmasa kartınızın <b>3D Secure (SMS OTP)</b> funksiyasının aktiv olduğundan əmin olun. Kart məlumatlarınız serverimizdə saxlanılmır və birbaşa bank səviyyəsində şifrələnir.
+        </div>
+      </div>
+
+      <p style="text-align:center; font-size: 0.75rem; color: rgba(255,255,255,0.4);">
+        <i class="fas fa-shield-alt"></i> PashaBank & Epoint 3D-Secure ilə tam qorunur
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'https://evrika-api.yusifliqezenfer90.workers.dev';
+    const urlParams = new URLSearchParams(window.location.search);
+    let regId = urlParams.get('id') || urlParams.get('regId') || localStorage.getItem('last_regId') || '';
+    let regName = urlParams.get('name') || localStorage.getItem('last_name') || '';
+    let emailParam = urlParams.get('email') || localStorage.getItem('last_email') || '';
+    const isRetry = urlParams.get('retry') === '1';
+    let autostart = urlParams.get('autostart') === '1' && !isRetry;
+    const rawAmountParam = urlParams.get('amount') || localStorage.getItem('last_amount') || '';
+    const parsedInitAmount = parseFloat(String(rawAmountParam).replace(/[^0-9.]/g, ''));
+    let regAmount = (!isNaN(parsedInitAmount) && parsedInitAmount >= 20) ? parsedInitAmount : 35;
+
+    let isSubmitting = false;
+    document.getElementById('amount-display').innerText = regAmount.toFixed(2) + ' AZN';
+    if (regName) {
+      document.getElementById('student-info-tag').innerText = 'Şagird: ' + regName;
+    }
+
+    function showRetryNotice(reasonText) {
+      const box = document.getElementById('retry-notice');
+      if (!box) return;
+      const reasonHtml = reasonText
+        ? `<div style="margin-top:4px; color:#fecaca;"><b>Son cəhdin səbəbi:</b> ${String(reasonText).replace(/[<>&]/g, '')}</div>`
+        : '';
+      box.innerHTML = `<i class="fas fa-info-circle" style="margin-right:6px;"></i> <b>Yenidən ödəniş:</b> Kartınızın internet ödənişlərinə açıq olduğunu və <b>3D Secure (SMS OTP)</b> təsdiqini vaxtında daxil etdiyinizi yoxlayın.${reasonHtml}`;
+      box.style.display = 'block';
+    }
+
+    function handleManualGradeChange(val) {
+      regAmount = (val === 'Məktəbəqədər' || val === 'Məktəbə qədər') ? 25 : 35;
+      document.getElementById('amount-display').innerText = regAmount.toFixed(2) + ' AZN';
+    }
+
+    async function loadStudentDataIfAvailable() {
+      if (!regId) {
+        document.getElementById('extra-fields').style.display = 'flex';
+        return;
+      }
+
+      const cleanDbId = parseInt(String(regId).replace(/\D/g, ''), 10);
+      if (!cleanDbId) {
+        document.getElementById('extra-fields').style.display = 'flex';
+        return;
+      }
+
+      let hasFailedBefore = isRetry;
+      let lastFailReason = '';
+
+      try {
+        let res = await fetch(`/api/check-epoint-status?id=${cleanDbId}`, { cache: 'no-store' }).catch(() => null);
+        if (!res || !res.ok) {
+          res = await fetch(`${API_BASE}/api/payment-status?id=${cleanDbId}`, { cache: 'no-store' });
+        }
+        if (res && res.ok) {
+          const json = await res.json();
+          if (json && json.data) {
+            const d = json.data;
+            regName = d.student_name || regName;
+            document.getElementById('student-info-tag').innerText = "Şagird: " + regName + (d.grade ? ` (${d.grade})` : '');
+            if (d.amount && !isNaN(parseFloat(d.amount)) && parseFloat(d.amount) >= 20) {
+              regAmount = parseFloat(d.amount);
+            }
+            document.getElementById('amount-display').innerText = regAmount.toFixed(2) + ' AZN';
+
+            if (d.isPaid || d.status === 'PAID') {
+              document.getElementById('student-info-tag').innerHTML = `<span style="color:#10b981; font-weight:800;"><i class="fas fa-check-circle"></i> Bu qeydiyyat üzrə ödəniş artıq təsdiqlənib</span>`;
+              const btn = document.getElementById('paySubmitBtn');
+              btn.innerHTML = '<i class="fas fa-id-card"></i> KUPONA BAX / YÜKLƏ';
+              btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+              btn.onclick = () => window.location.href = `/success?regId=${cleanDbId}`;
+              return;
+            }
+
+            if (d.status === 'FAILED' || d.status === 'CANCELLED' || d.status === 'EXPIRED' || d.payment_status === 'Uğursuz') {
+              hasFailedBefore = true;
+              lastFailReason = d.fail_reason || '';
+            }
+          }
+        }
+      } catch (err) {
+        console.warn("Status check warning:", err);
+      }
+
+      if (hasFailedBefore) {
+        showRetryNotice(lastFailReason);
+        const btn = document.getElementById('paySubmitBtn');
+        if (btn) btn.innerHTML = '<i class="fas fa-redo"></i> Visa / Mastercard ilə Yenidən Ödə';
+        return;
+      }
+
+      if (autostart) {
+        processPayment();
+      }
+    }
+
+    loadStudentDataIfAvailable();
+
+    async function processPayment() {
+      if (isSubmitting) return;
+
+      const btn = document.getElementById('paySubmitBtn');
+      const resetBtn = () => {
+        btn.disabled = false;
+        btn.innerHTML = isRetry
+          ? '<i class="fas fa-redo"></i> Visa / Mastercard ilə Yenidən Ödə'
+          : '<i class="fas fa-credit-card"></i> Visa / Mastercard ilə Ödə';
+        isSubmitting = false;
+      };
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> BAĞLANTI QURULUR...';
+      isSubmitting = true;
+
+      let finalDbId = regId;
+      let finalName = regName;
+      let finalEmail = emailParam;
+
+      if (!finalDbId) {
+        finalName = document.getElementById('manual_name').value.trim();
+        const phoneVal = document.getElementById('manual_phone').value.trim();
+        const gradeVal = document.getElementById('manual_grade').value;
+        finalEmail = document.getElementById('manual_email').value.trim();
+
+        if (!finalName || !phoneVal) {
+          alert('Zəhmət olmasa şagirdin adını və əlaqə nömrəsini daxil edin.');
+          resetBtn();
+          return;
+        }
+
+        try {
+          const createRes = await fetch(`${API_BASE}/api/registrations`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: finalName,
+              fullName: finalName,
+              student_name: finalName,
+              student_grade: gradeVal,
+              phone: phoneVal,
+              email: finalEmail,
+              source: 'Birbaşa Ödəniş Portalı',
+              status: 'Yeni',
+              payment_status: 'Ödəniş gözlənilir',
+              amount: String(regAmount || 35) + ' AZN',
+              date: new Date().toISOString()
+            })
+          });
+
+          if (createRes.ok) {
+            const data = await createRes.json();
+            finalDbId = data?.id || (Array.isArray(data) && data[0]?.id) || null;
+          }
+        } catch(e) {
+          console.error("Auto registration error:", e);
+        }
+      }
+
+      const cleanDbId = finalDbId ? parseInt(String(finalDbId).replace(/\D/g, ''), 10) : null;
+      if (!cleanDbId) {
+        alert('Qeydiyyat ID yaradıla bilmədi. Zəhmət olmasa yenidən cəhd edin.');
+        resetBtn();
+        return;
+      }
+
+      try {
+        btn.innerHTML = '<i class="fas fa-lock"></i> TƏHLÜKƏSİZ ÖDƏNİŞƏ YÖNLƏNDİRİLİRSİNİZ...';
+
+        let response = null;
+        try {
+          response = await fetch(`/api/epoint`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              regId: cleanDbId,
+              name: finalName,
+              email: finalEmail,
+              amount: regAmount || 35,
+              paymentMethod: 'Card'
+            })
+          });
+        } catch (netErr) {
+          console.warn("/api/epoint call failed, trying direct worker:", netErr);
+        }
+
+        if (!response || response.status >= 500) {
+          response = await fetch(`${API_BASE}/api/epoint-pay`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              regId: cleanDbId,
+              name: finalName,
+              email: finalEmail,
+              amount: regAmount || 35,
+              paymentMethod: 'Card'
+            })
+          });
+        }
+
+        const resData = await response.json();
+
+        if (resData.already_paid || resData.error?.code === 'ALREADY_PAID') {
+          window.location.href = `/success?regId=${cleanDbId}`;
+          return;
+        }
+
+        const isSuccess = (resData.success === true || resData.status === 'success') && !!resData.redirect_url;
+        if (isSuccess) {
+          localStorage.setItem('last_regId', cleanDbId);
+          localStorage.setItem('last_email', finalEmail || '');
+          localStorage.setItem('last_name', finalName || '');
+          localStorage.setItem('last_amount', String(resData.amount || regAmount || 35));
+          if (resData.order_number || resData.order_id) {
+            localStorage.setItem('last_order_id', resData.order_number || resData.order_id);
+          }
+          if (resData.transaction) {
+            localStorage.setItem('last_epoint_transaction', resData.transaction);
+          }
+
+          btn.innerHTML = '<i class="fas fa-check"></i> EPOINT ÇEKOUT AÇILIR...';
+          window.location.href = resData.redirect_url;
+        } else {
+          const errMsg = (resData.error && resData.error.message) || resData.message || 'Ödəniş sessiyası yaradıla bilmədi.';
+          alert('Xəta: ' + errMsg);
+          btn.innerHTML = '<i class="fas fa-redo"></i> YENİDƏN CƏHD ET';
+          btn.disabled = false;
+          isSubmitting = false;
+        }
+      } catch (err) {
+        console.error('Payment error:', err);
+        alert('Serverlə əlaqə qurulmadı. İnternet bağlantınızı yoxlayın.');
+        resetBtn();
+      }
+    }
+  </script>
+</body>
+</html>

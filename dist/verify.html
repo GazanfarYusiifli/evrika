@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Kod Yoxlanışı</title>
+    <meta name="description" content="Evrika – gələcəyin liderlərini yetişdirən müasir təhsil ekosistemi.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; background: #070d1f; color: white; display: flex; align-items: center; justify-content: center; height: 100vh; text-align: center; }
+        .card { background: rgba(255,255,255,0.03); padding: 40px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.1); max-width: 400px; width: 90%; box-shadow: 0 20px 40px rgba(0,0,0,0.4); animation: fadeIn 0.5s; }
+        .icon { font-size: 4rem; margin-bottom: 20px; }
+        .success .icon { color: #10b981; }
+        .error .icon { color: #ef4444; }
+        h1 { font-weight: 900; margin-bottom: 10px; font-size: 1.5rem; }
+        p { color: rgba(255,255,255,0.6); font-size: 1rem; line-height: 1.5; margin-bottom: 30px; }
+        .btn { display: inline-block; padding: 12px 25px; border-radius: 12px; background: white; color: #070d1f; font-weight: 800; text-decoration: none; transition: 0.3s; }
+        .btn:hover { transform: scale(1.05); }
+        .loader { border: 4px solid rgba(255,255,255,0.1); border-top: 4px solid white; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 20px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '315832961885795');
+fbq('track', 'PageView');
+</script>
+<noscript><img loading="lazy" decoding="async" height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=315832961885795&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-XXXXXXXX');
+</script>
+
+
+<!-- UTM Tracker -->
+<script>
+(function() {
+    var params = new URLSearchParams(window.location.search);
+    var utms = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+    utms.forEach(function(utm) {
+        if (params.has(utm)) {
+            sessionStorage.setItem(utm, params.get(utm));
+        }
+    });
+})();
+</script>
+<!-- End UTM Tracker -->
+
+</head>
+<body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<div class="card" id="status-card">
+    <div class="loader" id="loader"></div>
+    <h1 id="title">Yoxlanılır...</h1>
+    <p id="message">Zəhmət olmasa gözləyin, sistem yoxlanış edir.</p>
+</div>
+
+<script>
+    const VERIFY_API_URL = 'https://evrika-api.yusifliqezenfer90.workers.dev/api/verify';
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const rawId = urlParams.get('id') || '';
+    const dbId = parseInt(rawId.replace(/\D/g, ''), 10);
+
+    async function verifyTicket() {
+        if(!dbId || isNaN(dbId)) {
+            showError("Keçərsiz QR Kod", "Bu QR kodun tərkibində düzgün məlumat tapılmadı.");
+            return;
+        }
+
+        try {
+            // First check public verification without exposing PII
+            const res = await fetch(`${VERIFY_API_URL}?id=${dbId}&action=confirm`, { cache: 'no-store' });
+            if(!res.ok) {
+                if (res.status === 404) {
+                    showError("Tapılmadı", "Sistemdə belə bir imtahan iştirakçısı qeydiyyatı tapılmadı.");
+                } else {
+                    throw new Error("Məlumatı yükləmək mümkün olmadı");
+                }
+                return;
+            }
+
+            const resJson = await res.json();
+            const d = resJson.data || {};
+
+            if(!resJson.verified) {
+                showError("ÖDƏNİŞ TƏSDİQLƏNMƏYİB", `<b>${d.student_name || 'İştirakçı'}</b> üçün ödəniş tamamlanmamışdır. Kupon aktiv deyil.`);
+                return;
+            }
+
+            if (d.is_used && localStorage.getItem('scanned_' + dbId)) {
+                showError("İSTİFADƏ EDİLİB", `<b>${d.coupon_code}</b> kodlu kupon artıq nəzarətçi tərəfindən oxudulub.`);
+                return;
+            }
+
+            localStorage.setItem('scanned_' + dbId, 'true');
+
+            showSuccess("GİRİŞƏ İCAZƏ VERİLDİ", `
+                <div style="text-align:left; margin-top:15px; font-size:0.92rem; line-height:1.8; background:rgba(255,255,255,0.05); padding:16px; border-radius:12px;">
+                    <div><b>Kupon:</b> <span style="color:#38bdf8;">${d.coupon_code}</span></div>
+                    <div><b>İştirakçı:</b> ${d.student_name}</div>
+                    <div><b>Filial / Sinif:</b> ${d.branch} ${d.grade ? '(' + d.grade + ')' : ''}</div>
+                    <div><b>Status:</b> <span style="color:#10b981; font-weight:700;"><i class="fas fa-check-circle"></i> ${d.payment_status || 'ÖDƏNİLİB'}</span></div>
+                </div>
+            `);
+
+        } catch(e) {
+            showError("Xəta", "Sistemdə problem yarandı: " + e.message);
+        }
+    }
+
+    function showError(title, message) {
+        const card = document.getElementById('status-card');
+        card.className = "card error";
+        card.innerHTML = `
+            <div class="icon"><i class="fas fa-times-circle"></i></div>
+            <h1>${title}</h1>
+            <p>${message}</p>
+        `;
+    }
+
+    function showSuccess(title, message) {
+        const card = document.getElementById('status-card');
+        card.className = "card success";
+        card.innerHTML = `
+            <div class="icon"><i class="fas fa-check-circle"></i></div>
+            <h1>${title}</h1>
+            <p>${message}</p>
+        `;
+    }
+
+    // Run verification
+    verifyTicket();
+</script>
+
+
+<!-- Whelp Widget Code -->
+<script src="https://widget.whelp.co/app.js"></script>
+<script type="text/javascript">
+	Whelp("init", {
+		app_id: "fdbc088cd36f5d0531bd6672933d00b2"
+	});
+	
+	// Ensure Whelp doesn't auto open on mobile by intercepting its state
+	if (window.innerWidth <= 768) {
+	    // Poll and force close if it opens automatically without user interaction
+	    let userClicked = false;
+	    window.addEventListener('touchstart', (e) => { userClicked = true; }, {once: true});
+	    let wTimer = setInterval(() => {
+	        if (!userClicked && typeof Whelp === 'function') {
+	            try { Whelp('close'); } catch(e) {}
+	        } else if (userClicked) {
+	            clearInterval(wTimer);
+	        }
+	    }, 300);
+	    setTimeout(() => clearInterval(wTimer), 8000);
+	}
+</script>
+<!-- Whelp Widget Code -->
+
+</body>
+</html>
