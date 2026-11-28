@@ -164,17 +164,19 @@ export default async function handler(req, res) {
             try {
               const allRes = await fetch(`${CF_BASE_URL}/api/registrations`);
               const allRegs = allRes.ok ? await allRes.json() : [];
-              const festPaidCount = Array.isArray(allRegs)
-                ? allRegs.filter(r =>
-                    r.id !== dbId &&
-                    (String(r.coupon_code || "").startsWith("FEST-") ||
-                      (r.payment_status === "Ödənilib" &&
-                        /fest|event|tədbir/i.test(String(r.source || "") + " " + String(r.event_name || "") + " " + String(r.last_order_id || ""))))
-                  ).length
-                : 0;
-              couponCode = `FEST-${String(festPaidCount + 1).padStart(4, "0")}`;
+              let maxFestNum = 20;
+              if (Array.isArray(allRegs)) {
+                for (const r of allRegs) {
+                  const m = String(r.coupon_code || "").match(/^FEST-(\d+)$/i);
+                  if (m) {
+                    const n = parseInt(m[1], 10);
+                    if (n > maxFestNum) maxFestNum = n;
+                  }
+                }
+              }
+              couponCode = `FEST-${String(maxFestNum + 1).padStart(4, "0")}`;
             } catch (_) {
-              couponCode = `FEST-${String(dbId).padStart(4, "0")}`;
+              couponCode = `FEST-${String(Math.max(21, dbId)).padStart(4, "0")}`;
             }
           }
           const paidAt = existingReg?.paid_at || new Date().toISOString();
