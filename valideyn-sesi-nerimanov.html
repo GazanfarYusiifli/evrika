@@ -627,6 +627,11 @@
 
       <!-- Hero Header -->
       <div class="form-hero">
+        <div class="survey-lang-switch" style="display:flex;gap:6px;justify-content:flex-end;margin-bottom:10px;">
+          <button type="button" class="s-lang-btn" data-lang="az" onclick="setSurveyLang('az')" style="padding:5px 12px;border-radius:8px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.22);color:#fff;font-weight:700;font-size:12px;cursor:pointer;">AZ</button>
+          <button type="button" class="s-lang-btn" data-lang="en" onclick="setSurveyLang('en')" style="padding:5px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#cbd5e1;font-weight:700;font-size:12px;cursor:pointer;">EN</button>
+          <button type="button" class="s-lang-btn" data-lang="ru" onclick="setSurveyLang('ru')" style="padding:5px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#cbd5e1;font-weight:700;font-size:12px;cursor:pointer;">RU</button>
+        </div>
         <h1 id="hero-title">Valideyn Sorğusu — Nərimanov Filialı</h1>
         <p>Sizin fikriniz bizim üçün önəmlidir. Qısa sorğunu cavablandıraraq Evrika ilə bağlı fikir, təklif və müraciətlərinizi bizimlə bölüşün.</p>
         
@@ -1033,6 +1038,108 @@
         btn.innerHTML = '<span>Sorğunu Təsdiqlə və Göndər</span> <i class="fas fa-paper-plane"></i>';
       }
     };
+  </script>
+  <script>
+  (function(){
+    const DICT = {
+      "Valideyn Sorğusu — Montessori Kids": { en: "Parent Survey — Montessori Kids", ru: "Опрос родителей — Montessori Kids" },
+      "Valideyn Sorğusu — Nərimanov Filialı": { en: "Parent Survey — Narimanov Branch", ru: "Опрос родителей — Наримановский филиал" },
+      "Valideyn Sorğusu — Gənclik Filialı": { en: "Parent Survey — Ganjlik Branch", ru: "Опрос родителей — филиал Гянджлик" },
+      "Sizin fikriniz bizim üçün önəmlidir. Qısa sorğunu cavablandıraraq Evrika Montessori ilə bağlı fikir, təklif və müraciətlərinizi bizimlə bölüşün.": {
+        en: "Your opinion matters to us. Please complete this short survey to share your feedback, suggestions, and requests regarding Evrika Montessori.",
+        ru: "Ваше мнение важно для нас. Пожалуйста, пройдите короткий опрос, чтобы поделиться отзывами, предложениями и обращениями об Evrika Montessori."
+      },
+      "Sizin fikriniz bizim üçün önəmlidir. Qısa sorğunu cavablandıraraq Evrika ilə bağlı fikir, təklif və müraciətlərinizi bizimlə bölüşün.": {
+        en: "Your opinion matters to us. Please complete this short survey to share your feedback, suggestions, and requests regarding Evrika.",
+        ru: "Ваше мнение важно для нас. Пожалуйста, пройдите короткий опрос, чтобы поделиться отзывами, предложениями и обращениями об Evrika."
+      },
+      "Evrika Montessori Uşaq Bağçası (Montessori Kids)": { en: "Evrika Montessori Kindergarten (Montessori Kids)", ru: "Детский сад Evrika Montessori (Montessori Kids)" },
+      "EVRİKA BETL (Nərimanov filialı)": { en: "EVRIKA BETL (Narimanov Branch)", ru: "EVRIKA BETL (Наримановский филиал)" },
+      "EVRİKA BETL (Gənclik filialı)": { en: "EVRIKA BETL (Ganjlik Branch)", ru: "EVRIKA BETL (филиал Гянджлик)" },
+      "Valideyn və Şagird Məlumatları": { en: "Parent & Student Information", ru: "Данные родителя и ученика" },
+      "Valideyn və Uşaq Məlumatları": { en: "Parent & Child Information", ru: "Данные родителя и ребенка" },
+      "Valideynin Adı və Soyadı *": { en: "Parent's Full Name *", ru: "Имя и фамилия родителя *" },
+      "Valideynin Adı və Soyadı": { en: "Parent's Full Name", ru: "Имя и фамилия родителя" },
+      "Əlaqə Telefon Nömrəsi *": { en: "Contact Phone Number *", ru: "Контактный номер телефона *" },
+      "Əlaqə Telefon Nömrəsi": { en: "Contact Phone Number", ru: "Контактный номер телефона" },
+      "Şagirdin Adı və Soyadı *": { en: "Student's Full Name *", ru: "Имя и фамилия ученика *" },
+      "Uşağın Adı və Soyadı *": { en: "Child's Full Name *", ru: "Имя и фамилия ребенка *" },
+      "Şagirdin Sinfi *": { en: "Student's Grade *", ru: "Класс ученика *" },
+      "Uşağın Yaşı *": { en: "Child's Age *", ru: "Возраст ребенка *" },
+      "Sinif seçin...": { en: "Select grade...", ru: "Выберите класс..." },
+      "Yaş seçin...": { en: "Select age...", ru: "Выберите возраст..." },
+      "Şagirdin Bölməsi *": { en: "Education Section *", ru: "Сектор обучения *" },
+      "Bölmə seçin...": { en: "Select section...", ru: "Выберите сектор..." },
+      "Evrika ilə necə tanış oldunuz?": { en: "How did you hear about Evrika?", ru: "Как вы узнали об Evrika?" },
+      "Məlumatı ilk dəfə haradan əldə etdiniz? (Bir və ya bir neçəsini seçin) *": {
+        en: "Where did you first hear about us? (Select one or more) *",
+        ru: "Откуда вы впервые узнали о нас? (Выберите один или несколько) *"
+      },
+      "Hazırkı Maraq Sahəniz": { en: "Current Area of Interest", ru: "Текущая область интересов" },
+      "Valideynin Maraq Sahəsi": { en: "Parent's Area of Interest", ru: "Область интересов родителя" },
+      "Ən çox hansı mövzu sizi maraqlandırır? (Bir və ya bir neçəsini seçin) *": {
+        en: "Which topic interests you the most? (Select one or more) *",
+        ru: "Какая тема интересует вас больше всего? (Выберите один или несколько) *"
+      },
+      "Ən çox hansı mövzu sizi maraqlandırır? *": {
+        en: "Which topic interests you the most? *",
+        ru: "Какая тема интересует вас больше всего? *"
+      },
+      "Fikir, Təklif və ya Müraciətiniz": { en: "Your Feedback, Suggestion or Request", ru: "Ваш отзыв, предложение или обращение" },
+      "Valideynin Fikri / Müraciəti": { en: "Parent's Feedback / Request", ru: "Отзыв / обращение родителя" },
+      "Müraciətinizin xarakterini seçin *": { en: "Select the nature of your message *", ru: "Выберите характер обращения *" },
+      "Təklifim var": { en: "I have a suggestion", ru: "У меня есть предложение" },
+      "Müraciətim var": { en: "I have a request", ru: "У меня есть обращение" },
+      "Müsbət rəy": { en: "Positive feedback", ru: "Положительный отзыв" },
+      "Narazılıq": { en: "Complaint", ru: "Жалоба" },
+      "Hazırda yoxdur": { en: "None at the moment", ru: "Пока нет" },
+      "Mesajınız / Ətraflı qeydiniz *": { en: "Your Message / Detailed Note *", ru: "Ваше сообщение / Подробная заметка *" },
+      "Fikir və ya müraciətinizi buraya yaza bilərsiniz...": { en: "Write your feedback or request here...", ru: "Напишите ваш отзыв или обращение здесь..." },
+      "Məs: Aygün Məmmədova": { en: "e.g., Aygun Mammadova", ru: "Напр.: Айгюн Мамедова" },
+      "Məs: Murad Məmmədov": { en: "e.g., Murad Mammadov", ru: "Напр.: Мурад Мамедов" },
+      "Məs: Leyla Əliyeva": { en: "e.g., Leyla Aliyeva", ru: "Напр.: Лейла Алиева" },
+      "Məs: Aylin Əliyeva": { en: "e.g., Aylin Aliyeva", ru: "Напр.: Айлин Алиева" },
+      "Xarici dil mühiti": { en: "Foreign language environment", ru: "Иноязычная среда" },
+      "Sorğunu Təsdiqlə və Göndər": { en: "Confirm & Submit Survey", ru: "Подтвердить и отправить опрос" },
+      "Göndərilir...": { en: "Submitting...", ru: "Отправка..." },
+      "Təşəkkür edirik!": { en: "Thank you!", ru: "Спасибо!" },
+      "Sorğunuz uğurla qeydə alındı.": { en: "Your survey has been recorded successfully.", ru: "Ваш опрос успешно принят." }
+    };
+    const origMap = new WeakMap();
+    const phOrigMap = new WeakMap();
+    let curLang = localStorage.getItem("survey_lang") || "az";
+
+    window.setSurveyLang = function(lang) {
+      curLang = lang;
+      localStorage.setItem("survey_lang", lang);
+      document.querySelectorAll(".s-lang-btn").forEach(b => {
+        const active = b.dataset.lang === lang;
+        b.style.background = active ? "rgba(56,189,248,0.22)" : "transparent";
+        b.style.borderColor = active ? "rgba(56,189,248,0.6)" : "rgba(255,255,255,0.22)";
+        b.style.color = active ? "#fff" : "#cbd5e1";
+      });
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!origMap.has(node)) origMap.set(node, node.nodeValue);
+        const orig = origMap.get(node);
+        const trimmed = orig.trim();
+        if (!trimmed) continue;
+        if (lang === "az") {
+          node.nodeValue = orig;
+        } else if (DICT[trimmed] && DICT[trimmed][lang]) {
+          node.nodeValue = orig.replace(trimmed, DICT[trimmed][lang]);
+        }
+      }
+      document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(el => {
+        if (!phOrigMap.has(el)) phOrigMap.set(el, el.placeholder);
+        const orig = phOrigMap.get(el).trim();
+        if (lang === "az") el.placeholder = phOrigMap.get(el);
+        else if (DICT[orig] && DICT[orig][lang]) el.placeholder = DICT[orig][lang];
+      });
+    };
+    if (curLang !== "az") setSurveyLang(curLang);
+  })();
   </script>
 </body>
 </html>
