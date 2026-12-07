@@ -661,6 +661,16 @@
         </div>
 
         <div class="form-row">
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label>E-poçt ünvanı <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="email" id="parent_email" class="form-control" placeholder="Məs: valideyn@gmail.com" required oninput="calcProgress()">
+              <i class="fas fa-envelope"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
           <div class="form-group">
             <label>Şagirdin Adı və Soyadı <span class="req">*</span></label>
             <div class="input-wrap">
@@ -973,6 +983,7 @@
 
       const parentName = document.getElementById('parent_name').value.trim();
       const parentPhone = document.getElementById('parent_phone').value.trim();
+      const parentEmail = document.getElementById('parent_email').value.trim();
       const studentName = document.getElementById('student_name').value.trim();
       const studentGrade = document.getElementById('student_grade').value;
       const studentSection = document.getElementById('student_section')?.value || '';
@@ -989,6 +1000,8 @@
         fullName: `${parentName} (Valideyn)`,
         parent_name: parentName,
         phone: parentPhone,
+        email: parentEmail,
+        parent_email: parentEmail,
         student_name: studentName,
         student_grade: studentGrade,
         student_section: studentSection,

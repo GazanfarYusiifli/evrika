@@ -666,6 +666,16 @@
         </div>
 
         <div class="form-row">
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label>E-poçt ünvanı <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="email" id="parent_email" class="form-control" placeholder="Məs: valideyn@gmail.com" required oninput="calcProgress()">
+              <i class="fas fa-envelope"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
           <div class="form-group">
             <label>Uşağın Adı və Soyadı <span class="req">*</span></label>
             <div class="input-wrap">
@@ -953,6 +963,7 @@
 
       const parentName = document.getElementById('parent_name').value.trim();
       const parentPhone = document.getElementById('parent_phone').value.trim();
+      const parentEmail = document.getElementById('parent_email').value.trim();
       const childName = document.getElementById('child_name').value.trim();
       const childAge = document.getElementById('child_age').value;
       const studentSection = document.getElementById('student_section')?.value || '';
@@ -970,6 +981,8 @@
         name: `${parentName} (Valideyn)`,
         parent_name: parentName,
         phone: parentPhone,
+        email: parentEmail,
+        parent_email: parentEmail,
         child_name: childName,
         student_name: childName,
         child_age: childAge,
@@ -1039,6 +1052,8 @@
       "Valideynin Adı və Soyadı": { en: "Parent's Full Name", ru: "Имя и фамилия родителя" },
       "Əlaqə Telefon Nömrəsi *": { en: "Contact Phone Number *", ru: "Контактный номер телефона *" },
       "Əlaqə Telefon Nömrəsi": { en: "Contact Phone Number", ru: "Контактный номер телефона" },
+      "E-poçt ünvanı": {"en":"Email Address","ru":"Электронная почта"},
+      "Məs: valideyn@gmail.com": {"en":"e.g. parent@gmail.com","ru":"Напр: parent@gmail.com"},
       "Şagirdin Adı və Soyadı *": { en: "Student's Full Name *", ru: "Имя и фамилия ученика *" },
       "Uşağın Adı və Soyadı *": { en: "Child's Full Name *", ru: "Имя и фамилия ребенка *" },
       "Şagirdin Sinfi *": { en: "Student's Grade *", ru: "Класс ученика *" },

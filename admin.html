@@ -1072,28 +1072,64 @@ fbq('track', 'PageView');
         </button>
       </div>
 
-      <div style="margin-bottom:12px; display:flex; align-items:center; gap:8px; font-size:0.8rem; color:rgba(255,255,255,0.6);">
-        <i class="fas fa-info-circle" style="color:#60a5fa;"></i>
-        <span>Mobil cihazlarda "İdarə Et" pəncərəsini açmaq üçün sətrin istənilən yerinə və ya sağ tərəfdəki düyməyə toxuna bilərsiniz.</span>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:12px;">
+        <button id="pv-subtab-all" type="button" onclick="switchPvSubtab('all')" class="btn-view" style="padding:10px 18px; background:var(--royal-blue); color:white; font-weight:800; border:none; border-radius:10px;">
+          <i class="fas fa-list-ul"></i> Bütün Sorğular
+        </button>
+        <button id="pv-subtab-answered" type="button" onclick="switchPvSubtab('answered')" class="btn-view" style="padding:10px 18px; background:rgba(16,185,129,0.12); color:#10b981; border:1px solid rgba(16,185,129,0.3); font-weight:800; border-radius:10px; display:inline-flex; align-items:center; gap:8px;">
+          <i class="fas fa-check-double"></i> Cavablanan Valideyn Sorğuları
+          <span id="pv-answered-tab-badge" style="background:#10b981; color:#06281e; padding:2px 8px; border-radius:999px; font-size:0.75rem; font-weight:900;">0</span>
+        </button>
       </div>
 
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>Valideyn / Şagird</th>
-              <th>Filial / Bölmə</th>
-              <th>Rəy Növü</th>
-              <th>Maraq Sahəsi</th>
-              <th>İlk Tanışlıq</th>
-              <th>Məsul Əməkdaş</th>
-              <th>Tarix</th>
-              <th>Status Workflow</th>
-              <th class="sticky-col-right" style="text-align:center;">Əməliyyat</th>
-            </tr>
-          </thead>
-          <tbody id="pv-tbody"></tbody>
-        </table>
+      <div id="pv-all-table-wrap">
+        <div style="margin-bottom:12px; display:flex; align-items:center; gap:8px; font-size:0.8rem; color:rgba(255,255,255,0.6);">
+          <i class="fas fa-info-circle" style="color:#60a5fa;"></i>
+          <span>Mobil cihazlarda "İdarə Et" pəncərəsini açmaq üçün sətrin istənilən yerinə və ya sağ tərəfdəki düyməyə toxuna bilərsiniz.</span>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Valideyn / Şagird</th>
+                <th>Filial / Bölmə</th>
+                <th>Rəy Növü</th>
+                <th>Maraq Sahəsi</th>
+                <th>İlk Tanışlıq</th>
+                <th>Məsul Əməkdaş</th>
+                <th>Tarix</th>
+                <th>Status Workflow</th>
+                <th class="sticky-col-right" style="text-align:center;">Əməliyyat</th>
+              </tr>
+            </thead>
+            <tbody id="pv-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="pv-answered-table-wrap" style="display:none;">
+        <div style="margin-bottom:12px; display:flex; align-items:center; gap:8px; font-size:0.82rem; color:#6ee7b7; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.2); padding:10px 14px; border-radius:10px;">
+          <i class="fas fa-envelope-open-text"></i>
+          <span>Bu bölmədə e-poçtla və ya CRM üzərindən cavablandırılmış valideyn sorğuları, valideynin yazdığı müraciət, verilən cavab, sorğunun düşmə və cavablanma tarixləri göstərilir.</span>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Valideyn / Şagird / E-poçt</th>
+                <th>Filial / Bölmə</th>
+                <th>Valideynin Yazdığı (Sorğu / Rəy)</th>
+                <th>Qarşılıq Olaraq Verilən Cavab</th>
+                <th>Sorğu Düşmə Tarixi</th>
+                <th>Cavab Verilmə Tarixi</th>
+                <th class="sticky-col-right" style="text-align:center;">Əməliyyat</th>
+              </tr>
+            </thead>
+            <tbody id="pv-answered-tbody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
 
@@ -2511,8 +2547,9 @@ fbq('track', 'PageView');
       }
       if (!interests) interests = 'Qeyd edilməyib';
 
-      // 5. Phone
+      // 5. Phone & Email
       const phone = item.phone || p.phone || item.tel || p.tel || '-';
+      const email = (item.email || p.email || item.parent_email || p.parent_email || item.reply_email_to || p.reply_email_to || '').trim();
 
       // 6. Source & Type & Message
       const fSource = item.first_touch_source || p.first_touch_source || (note.match(/İlk Tanışlıq:\s*([^|]+)/i)?.[1]?.trim()) || 'Məlum deyil';
@@ -2528,8 +2565,11 @@ fbq('track', 'PageView');
       const st = item.status || p.status || 'Yeni';
       const assigned = item.assigned_to || p.assigned_to || item.responsible || p.responsible || '';
       const respDate = item.response_date || p.response_date || '';
+      const repliedAtRaw = item.replied_at || p.replied_at || respDate || '';
+      const repliedAtStr = repliedAtRaw ? formatDateStr(repliedAtRaw) : '-';
       const respNote = item.response_note || p.response_note || '';
       const closedDate = item.closed_date || p.closed_date || '';
+      const replyEmailSent = Boolean(item.reply_email_sent || p.reply_email_sent);
       const dateStr = formatDateStr(item.created_at || item.submissionDate || p.submissionDate || Date.now());
 
       return {
@@ -2537,6 +2577,7 @@ fbq('track', 'PageView');
         pName,
         phone,
         phoneClean: formatPhone(phone),
+        email,
         sName,
         grade,
         section,
@@ -2548,8 +2589,11 @@ fbq('track', 'PageView');
         st,
         assigned,
         respDate,
+        repliedAtRaw,
+        repliedAtStr,
         respNote,
         closedDate,
+        replyEmailSent,
         dateStr
       };
     }
@@ -2783,6 +2827,7 @@ fbq('track', 'PageView');
                 <i class="fas fa-user-graduate" style="font-size:0.75rem;"></i> Övlad: <span style="color:white;">${det.sName}</span> (${det.grade}${det.section ? ' • ' + det.section : ''})
               </div>
               <div style="margin-top:3px;"><a href="tel:${det.phoneClean}" style="font-size:0.8rem; color:#60a5fa; text-decoration:none;"><i class="fas fa-phone-alt" style="font-size:0.7rem;"></i> ${det.phone}</a></div>
+              ${det.email ? `<div style="margin-top:2px; font-size:0.78rem; color:#a5b4fc;"><i class="fas fa-envelope" style="font-size:0.7rem;"></i> ${det.email}</div>` : ''}
             </td>
             <td>
               <span style="background:${bConf.bg}; color:${bConf.color}; border:1px solid ${bConf.border}; padding:6px 12px; border-radius:8px; font-weight:700; font-size:0.8rem; display:inline-flex; align-items:center; gap:6px;">
@@ -2828,6 +2873,64 @@ fbq('track', 'PageView');
 
         document.getElementById('pv-tbody').innerHTML = html || '<tr><td colspan="9" style="text-align:center; padding:30px; color:var(--text-muted);"><i class="fas fa-comment-slash fa-2x" style="opacity:0.3; margin-bottom:10px; display:block;"></i>Bu filial üzrə heç bir valideyn rəyi qeydə alınmayıb</td></tr>';
 
+        // Render Answered Parent Surveys ("Cavablanan valideyn sorğuları")
+        const answeredList = feedbacks.filter(f => {
+          const det = getPvDetails(f);
+          return det.st === 'Cavablandırıldı' || det.st === 'Responded' || det.replyEmailSent || (det.respNote && det.respNote.trim().length > 0);
+        });
+        const answeredBadge = document.getElementById('pv-answered-tab-badge');
+        if (answeredBadge) answeredBadge.innerText = answeredList.length;
+
+        const answeredTbody = document.getElementById('pv-answered-tbody');
+        if (answeredTbody) {
+          const esc = (v) => String(v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+          const answeredHtml = answeredList.map(f => {
+            const det = getPvDetails(f);
+            const bKey = getGranularSource(f);
+            const bConf = BRANCH_CONFIG[bKey] || { label: det.branch || 'EVRİKA Liseyi', color: '#ef4444', bg: 'rgba(239,68,68,0.12)', border: 'rgba(239,68,68,0.25)', icon: 'fas fa-school' };
+            return `<tr class="clickable-row" onclick="if(!event.target.closest('button, a')) openPvModal(${det.id})">
+              <td>
+                <div style="font-weight:800; color:white; font-size:0.95rem;">${esc(det.pName)}</div>
+                <div style="font-size:0.78rem; color:var(--accent); font-weight:700; margin-top:2px;">
+                  <i class="fas fa-user-graduate" style="font-size:0.7rem;"></i> ${esc(det.sName)} (${esc(det.grade)})
+                </div>
+                <div style="margin-top:3px; font-size:0.78rem; color:#60a5fa;"><i class="fas fa-phone-alt" style="font-size:0.68rem;"></i> ${esc(det.phone)}</div>
+                <div style="margin-top:3px; font-size:0.78rem; color:#34d399; font-weight:700;">
+                  <i class="fas fa-envelope" style="font-size:0.72rem;"></i> ${det.email ? esc(det.email) : '<span style="color:var(--text-muted); font-style:italic;">E-poçt qeyd edilməyib</span>'}
+                  ${det.replyEmailSent ? '<span style="margin-left:6px; background:rgba(16,185,129,0.18); color:#34d399; border:1px solid rgba(16,185,129,0.35); padding:1px 6px; border-radius:6px; font-size:0.68rem;">E-poçt göndərildi</span>' : ''}
+                </div>
+              </td>
+              <td>
+                <span style="background:${bConf.bg}; color:${bConf.color}; border:1px solid ${bConf.border}; padding:6px 12px; border-radius:8px; font-weight:700; font-size:0.8rem; display:inline-flex; align-items:center; gap:6px;">
+                  <i class="${bConf.icon}"></i> ${esc(det.branch || bConf.label)}
+                </span>
+                ${det.section ? `<div style="margin-top:5px;"><span style="background:rgba(255,255,255,0.06); color:#e2e8f0; border:1px solid rgba(255,255,255,0.12); padding:3px 9px; border-radius:6px; font-size:0.75rem; font-weight:700; display:inline-block;">${esc(det.section)}</span></div>` : ''}
+              </td>
+              <td style="max-width:260px;">
+                <div style="font-size:0.72rem; font-weight:800; color:#38bdf8; margin-bottom:4px;">${esc(det.fType)}</div>
+                <div style="font-size:0.82rem; color:#e2e8f0; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); padding:8px 10px; border-radius:8px; line-height:1.45; white-space:pre-wrap;">${esc(det.fMsg)}</div>
+              </td>
+              <td style="max-width:280px;">
+                <div style="font-size:0.82rem; color:#d1fae5; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.22); padding:8px 10px; border-radius:8px; line-height:1.45; white-space:pre-wrap;">${det.respNote ? esc(det.respNote) : '<span style="color:var(--text-muted); font-style:italic;">Cavab mətni daxil edilməyib</span>'}</div>
+                ${det.assigned ? `<div style="font-size:0.74rem; color:#94a3b8; margin-top:5px;"><i class="fas fa-user-tie"></i> Məsul: <b style="color:#e2e8f0;">${esc(det.assigned)}</b></div>` : ''}
+              </td>
+              <td style="font-size:0.82rem; color:#cbd5e1; white-space:nowrap;">
+                <i class="fas fa-calendar-plus" style="color:#38bdf8; margin-right:5px;"></i>${esc(det.dateStr)}
+              </td>
+              <td style="font-size:0.82rem; color:#34d399; font-weight:700; white-space:nowrap;">
+                <i class="fas fa-calendar-check" style="margin-right:5px;"></i>${esc(det.repliedAtStr)}
+              </td>
+              <td class="sticky-col-right" style="white-space:nowrap; text-align:center;">
+                <button class="btn-view" onclick="openPvModal(${det.id})" style="padding:8px 12px; background:var(--royal-blue); color:white; font-size:0.8rem; font-weight:700;" title="Ətraflı bax və yenidən cavabla">
+                  <i class="fas fa-eye"></i> Bax
+                </button>
+              </td>
+            </tr>`;
+          }).join('');
+
+          answeredTbody.innerHTML = answeredHtml || '<tr><td colspan="7" style="text-align:center; padding:34px; color:var(--text-muted);"><i class="fas fa-inbox fa-2x" style="opacity:0.3; margin-bottom:10px; display:block;"></i>Hələ cavablandırılmış valideyn sorğusu yoxdur</td></tr>';
+        }
+
         const newPvCount = feedbacks.filter(f => (f.status || 'Yeni') === 'Yeni').length;
         const pvBadge = document.getElementById('new-parent-voice-badge');
         if (pvBadge) {
@@ -2838,6 +2941,42 @@ fbq('track', 'PageView');
             pvBadge.style.display = 'none';
           }
         }
+    };
+
+    window.switchPvSubtab = (tab) => {
+      const allWrap = document.getElementById('pv-all-table-wrap');
+      const ansWrap = document.getElementById('pv-answered-table-wrap');
+      const btnAll = document.getElementById('pv-subtab-all');
+      const btnAns = document.getElementById('pv-subtab-answered');
+      if (!allWrap || !ansWrap) return;
+
+      if (tab === 'answered') {
+        allWrap.style.display = 'none';
+        ansWrap.style.display = 'block';
+        if (btnAll) {
+          btnAll.style.background = 'rgba(255,255,255,0.06)';
+          btnAll.style.border = '1px solid rgba(255,255,255,0.12)';
+          btnAll.style.color = '#cbd5e1';
+        }
+        if (btnAns) {
+          btnAns.style.background = '#10b981';
+          btnAns.style.border = 'none';
+          btnAns.style.color = '#06281e';
+        }
+      } else {
+        allWrap.style.display = 'block';
+        ansWrap.style.display = 'none';
+        if (btnAll) {
+          btnAll.style.background = 'var(--royal-blue)';
+          btnAll.style.border = 'none';
+          btnAll.style.color = 'white';
+        }
+        if (btnAns) {
+          btnAns.style.background = 'rgba(16,185,129,0.12)';
+          btnAns.style.border = '1px solid rgba(16,185,129,0.3)';
+          btnAns.style.color = '#10b981';
+        }
+      }
     };
 
     window.openPvModal = (dbId) => {
@@ -2855,6 +2994,7 @@ fbq('track', 'PageView');
               <div style="font-size:0.72rem; color:var(--text-muted); font-weight:800; text-transform:uppercase; letter-spacing:0.5px;">Valideyn Adı və Soyadı</div>
               <div style="font-size:1.05rem; font-weight:900; color:white; margin-top:4px;">${det.pName}</div>
               <div style="font-size:0.85rem; color:#60a5fa; margin-top:4px;"><a href="tel:${det.phoneClean}" style="color:#60a5fa; text-decoration:none;"><i class="fas fa-phone-alt"></i> ${det.phone}</a></div>
+              <div style="font-size:0.83rem; color:#34d399; margin-top:4px;"><i class="fas fa-envelope"></i> ${det.email || '<span style="color:var(--text-muted); font-style:italic;">E-poçt yoxdur</span>'}</div>
             </div>
             <div>
               <div style="font-size:0.72rem; color:var(--text-muted); font-weight:800; text-transform:uppercase; letter-spacing:0.5px;">Şagird / Övlad</div>
@@ -2932,24 +3072,34 @@ fbq('track', 'PageView');
               </div>
             </div>
 
+            <div style="margin-bottom:14px;">
+              <label style="display:block; font-size:0.75rem; font-weight:800; color:#34d399; margin-bottom:6px;">
+                <i class="fas fa-envelope"></i> VALİDEYNİN E-POÇT ÜNVANI (CAVAB GÖNDƏRİLƏCƏK ÜNVAN)
+              </label>
+              <input type="email" id="pv-reply-email" class="admin-input" style="width:100%; border-color:rgba(16,185,129,0.35);" placeholder="Məs: valideyn@gmail.com" value="${det.email}">
+            </div>
+
             <div style="margin-bottom:18px;">
-              <label style="display:block; font-size:0.75rem; font-weight:800; color:#94a3b8; margin-bottom:6px;">CAVAB QEYDİ VƏ YEKUN NƏTİCƏ</label>
-              <textarea id="pv-edit-response-note" class="admin-input" rows="3" style="width:100%;" placeholder="Valideynlə telefon/whatsapp əlaqəsi saxlanıldı, təklif qəbul komissiyasına yönləndirildi...">${det.respNote}</textarea>
+              <label style="display:block; font-size:0.75rem; font-weight:800; color:#94a3b8; margin-bottom:6px;">CAVAB MƏTNİ VƏ YEKUN NƏTİCƏ</label>
+              <textarea id="pv-edit-response-note" class="admin-input" rows="4" style="width:100%;" placeholder="Valideynin e-poçtuna göndəriləcək cavab mətnini buraya yazın...">${det.respNote}</textarea>
             </div>
 
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-              <div style="display:flex; gap:8px;">
-                <button type="button" onclick="downloadSinglePvPDF(${dbId})" class="btn-view" style="padding:12px 18px; background:rgba(239,68,68,0.15); color:#ef4444; border:1px solid rgba(239,68,68,0.3); font-weight:700;">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" onclick="downloadSinglePvPDF(${dbId})" class="btn-view" style="padding:12px 16px; background:rgba(239,68,68,0.15); color:#ef4444; border:1px solid rgba(239,68,68,0.3); font-weight:700;">
                   <i class="fas fa-file-pdf"></i> PDF Endir
                 </button>
-                <button type="button" onclick="sharePvWhatsApp(${dbId})" class="btn-view" style="padding:12px 18px; background:rgba(37,211,102,0.15); color:#25D366; border:1px solid rgba(37,211,102,0.3); font-weight:700;">
-                  <i class="fab fa-whatsapp"></i> WhatsApp ilə Paylaş
+                <button type="button" onclick="sharePvWhatsApp(${dbId})" class="btn-view" style="padding:12px 16px; background:rgba(37,211,102,0.15); color:#25D366; border:1px solid rgba(37,211,102,0.3); font-weight:700;">
+                  <i class="fab fa-whatsapp"></i> WhatsApp
                 </button>
               </div>
-              <div style="display:flex; gap:10px;">
-                <button type="button" onclick="closePvModal()" class="btn-view" style="padding:12px 20px; background:rgba(255,255,255,0.05); color:white;">Bağla</button>
-                <button type="button" onclick="saveParentVoiceDetails(${dbId})" id="pv-save-btn" class="btn-view" style="padding:12px 24px; background:var(--accent); color:white; font-weight:800; border:none;">
-                  <i class="fas fa-save"></i> Dəyişiklikləri Yadda Saxla
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" onclick="closePvModal()" class="btn-view" style="padding:12px 18px; background:rgba(255,255,255,0.05); color:white;">Bağla</button>
+                <button type="button" onclick="saveParentVoiceDetails(${dbId})" id="pv-save-btn" class="btn-view" style="padding:12px 20px; background:var(--accent); color:white; font-weight:800; border:none;">
+                  <i class="fas fa-save"></i> Yadda Saxla
+                </button>
+                <button type="button" onclick="sendParentVoiceReplyEmail(${dbId})" id="pv-send-email-btn" class="btn-view" style="padding:12px 22px; background:#10b981; color:#06281e; font-weight:900; border:none;">
+                  <i class="fas fa-paper-plane"></i> E-poçt ilə Cavab Göndər
                 </button>
               </div>
             </div>
@@ -2966,6 +3116,79 @@ fbq('track', 'PageView');
       document.getElementById('pv-detail-modal').classList.remove('active');
     };
 
+    window.sendParentVoiceReplyEmail = async (dbId) => {
+      const btn = document.getElementById('pv-send-email-btn');
+      const toEmail = (document.getElementById('pv-reply-email')?.value || '').trim();
+      const replyMessage = (document.getElementById('pv-edit-response-note')?.value || '').trim();
+      const assignedTo = (document.getElementById('pv-edit-assigned')?.value || '').trim();
+
+      if (!toEmail || !toEmail.includes('@')) {
+        alert('Zəhmət olmasa valideynin düzgün e-poçt ünvanını daxil edin.');
+        document.getElementById('pv-reply-email')?.focus();
+        return;
+      }
+      if (!replyMessage) {
+        alert('Zəhmət olmasa cavab mətnini daxil edin.');
+        document.getElementById('pv-edit-response-note')?.focus();
+        return;
+      }
+
+      const item = rawData.find(r => r._db_id_ == dbId);
+      if (!item) return;
+      const det = getPvDetails(item);
+
+      const origHtml = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Göndərilir...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/send-survey-reply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            dbId,
+            toEmail,
+            parentName: det.pName,
+            studentName: det.sName,
+            branch: det.branch,
+            feedbackType: det.fType,
+            originalMessage: det.fMsg,
+            replyMessage,
+            assignedTo,
+            submissionDate: det.dateStr
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.message || 'E-poçt göndərilmədi');
+        }
+
+        const repliedAtIso = data.replied_at || new Date().toISOString();
+        item.status = 'Cavablandırıldı';
+        item.assigned_to = assignedTo;
+        item.responsible = assignedTo;
+        item.response_note = replyMessage;
+        item.response_date = repliedAtIso;
+        item.replied_at = repliedAtIso;
+        item.reply_email_sent = true;
+        item.reply_email_to = toEmail;
+        item.email = toEmail;
+        item.parent_email = toEmail;
+
+        btn.innerHTML = '<i class="fas fa-check-circle"></i> E-poçt Göndərildi!';
+        setTimeout(() => {
+          closePvModal();
+          renderParentVoice();
+        }, 700);
+      } catch (e) {
+        console.error('Send survey reply email error:', e);
+        alert('Xəta: ' + e.message);
+        btn.innerHTML = origHtml;
+        btn.disabled = false;
+      }
+    };
+
     window.saveParentVoiceDetails = async (dbId) => {
       const btn = document.getElementById('pv-save-btn');
       const origHtml = btn.innerHTML;
@@ -2974,9 +3197,14 @@ fbq('track', 'PageView');
 
       const newStatus = document.getElementById('pv-edit-status').value;
       const assignedTo = document.getElementById('pv-edit-assigned').value.trim();
-      const respDate = document.getElementById('pv-edit-response-date').value;
+      let respDate = document.getElementById('pv-edit-response-date').value;
       const respNote = document.getElementById('pv-edit-response-note').value.trim();
       const closedDate = document.getElementById('pv-edit-closed-date').value;
+      const replyEmail = (document.getElementById('pv-reply-email')?.value || '').trim();
+
+      if ((newStatus === 'Cavablandırıldı' || respNote) && !respDate) {
+        respDate = new Date().toISOString();
+      }
 
       try {
         const item = rawData.find(r => r._db_id_ == dbId);
@@ -2985,8 +3213,13 @@ fbq('track', 'PageView');
           item.assigned_to = assignedTo;
           item.responsible = assignedTo;
           item.response_date = respDate;
+          if (respDate && !item.replied_at) item.replied_at = respDate;
           item.response_note = respNote;
           item.closed_date = closedDate;
+          if (replyEmail) {
+            item.email = replyEmail;
+            item.parent_email = replyEmail;
+          }
 
           const updatedPayload = { ...item };
           delete updatedPayload._db_id_;
