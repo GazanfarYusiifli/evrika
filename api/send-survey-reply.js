@@ -67,11 +67,8 @@ export default async function handler(req, res) {
 
   const repliedAtIso = new Date().toISOString();
 
-  const mailOptions = {
-    from: '"Evrika Təhsil Ekosistemi" <' + (process.env.EMAIL_USER || 'yusifliqezenfer90@gmail.com') + '>',
-    to: targetEmail,
-    subject: 'Valideyn Sorğunuza Cavab — Evrika Təhsil Ekosistemi',
-    html: `
+  const subject = 'Valideyn Sorğunuza Cavab — Evrika Təhsil Ekosistemi';
+  const htmlBody = `
       <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 640px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; background: #ffffff;">
         <div style="background: linear-gradient(135deg, #1E3A8A 0%, #8B1A2B 100%); padding: 28px 30px; color: #ffffff;">
           <h1 style="margin: 0; font-size: 20px; font-weight: 800;">Valideyn Sorğunuza Cavab</h1>
@@ -112,11 +109,56 @@ export default async function handler(req, res) {
           © 2026 Evrika Təhsil Ekosistemi. Bütün hüquqlar qorunur.
         </div>
       </div>
-    `
-  };
+    `;
 
   try {
-    await transporter.sendMail(mailOptions);
+    let sentViaResend = false;
+    let resendErrText = '';
+    const resendApiKey = process.env.RESEND_API_KEY;
+    if (resendApiKey) {
+      try {
+        const resendRes = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${resendApiKey}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            from: 'Evrika Liseyi <evrikafest@evrikaliseyi.edu.az>',
+            reply_to: 'evrikafest@evrikaliseyi.edu.az',
+            to: [targetEmail],
+            subject,
+            html: htmlBody
+          })
+        });
+        if (resendRes.ok) {
+          sentViaResend = true;
+        } else {
+          resendErrText = await resendRes.text();
+          console.error('Resend survey reply error:', resendErrText);
+        }
+      } catch (resendErr) {
+        resendErrText = resendErr.message;
+        console.error('Resend fetch error:', resendErr);
+      }
+    }
+
+    if (!sentViaResend) {
+      const transporter = nodemailer.createTransport({
+        service: 'gmail',
+        auth: {
+          user: process.env.EMAIL_USER || 'yusifliqezenfer90@gmail.com',
+          pass: process.env.EMAIL_PASS || 'rpgxzocjbyrefdlj'
+        }
+      });
+
+      await transporter.sendMail({
+        from: '"Evrika Təhsil Ekosistemi" <' + (process.env.EMAIL_USER || 'yusifliqezenfer90@gmail.com') + '>',
+        to: targetEmail,
+        subject,
+        html: htmlBody
+      });
+    }
 
     if (cleanDbId && !isNaN(cleanDbId)) {
       try {

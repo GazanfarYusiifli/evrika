@@ -3161,7 +3161,7 @@ fbq('track', 'PageView');
 
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          throw new Error(data.message || 'E-poçt göndərilmədi');
+          throw new Error(data.error ? `${data.message} (${data.error})` : (data.message || 'E-poçt göndərilmədi'));
         }
 
         const repliedAtIso = data.replied_at || new Date().toISOString();
