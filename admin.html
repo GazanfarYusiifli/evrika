@@ -1082,15 +1082,15 @@ fbq('track', 'PageView');
             <div class="adm-full" id="adm-students-container"></div>
 
             <div class="adm-field"><label>Maraqlanılan müəssisə <span class="req">*</span></label>
-              <select id="adm-inst" class="adm-select" required onchange="admUpdateBranchOptions()">
+              <select id="adm-inst" class="adm-select" onchange="admUpdateBranchOptions()">
                 <option value="">Seçin</option>
                 <option value="Evrika Liseyi">Evrika Liseyi</option>
                 <option value="Evrika Montessori Kids Academy">Evrika Montessori Kids Academy</option>
               </select>
             </div>
-            <div class="adm-field"><label>Filial <span class="req">*</span></label><select id="adm-branch" class="adm-select" required></select></div>
+            <div class="adm-field"><label>Filial <span class="req">*</span></label><select id="adm-branch" class="adm-select"></select></div>
             <div class="adm-full adm-field"><label>Sinif / qrup <span class="req">*</span></label>
-              <select id="adm-grade" class="adm-select" required>
+              <select id="adm-grade" class="adm-select">
                 <option value="">Seçin</option>
                 <option>Məktəbəqədər</option>
                 <option>1-ci sinif</option><option>2-ci sinif</option><option>3-cü sinif</option><option>4-cü sinif</option>
@@ -1113,7 +1113,7 @@ fbq('track', 'PageView');
             <div class="adm-field"><label>Görüş tarixi və saatı <span class="req">*</span></label><input type="datetime-local" id="adm-meeting-date" class="adm-input" required></div>
 
             <div class="adm-full adm-field"><label>Görüşün nəticəsi <span class="req">*</span></label>
-              <select id="adm-meeting-result" class="adm-select" required>
+              <select id="adm-meeting-result" class="adm-select">
                 <option value="">Seçin</option>
                 <option>Ətraflı məlumat verildi</option>
                 <option>Müəssisə ilə tanışlıq turu keçirildi</option>
@@ -1127,7 +1127,7 @@ fbq('track', 'PageView');
             <div class="adm-full adm-field"><label>Əlavə qeyd</label><textarea id="adm-notes" class="adm-textarea" rows="3" placeholder="Valideynin sualları, gözləntiləri və digər qeydlər"></textarea></div>
 
             <div class="adm-full" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding-top:6px;">
-              <button class="adm-btn-primary" type="submit"><i class="fas fa-plus-circle"></i> Müraciəti CRM-ə əlavə et</button>
+              <button id="adm-submit-btn" class="adm-btn-primary" type="submit"><i class="fas fa-plus-circle"></i> Müraciəti CRM-ə əlavə et</button>
               <button class="adm-tab-btn" type="button" onclick="admResetCreateForm()"><i class="fas fa-eraser"></i> Formu təmizlə</button>
               <div class="adm-success" id="adm-lead-success" style="margin-top:0; flex:1;">Müraciət uğurla Cloudflare D1 bazasına yazıldı!</div>
             </div>
@@ -8516,18 +8516,27 @@ fbq('track', 'PageView');
                 inquiry_history: [newEvent]
             };
 
-            const res = await fetch(`${ADM_API}/admission-leads`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ payload, actor_name: actor.name, actor_role: actor.role })
-            });
+            const btn = document.getElementById('adm-submit-btn');
+            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Əlavə edilir...'; }
+            try {
+                const res = await fetch(`${ADM_API}/admission-leads`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ payload, actor_name: actor.name, actor_role: actor.role })
+                });
 
-            if (res.ok) {
-                admResetCreateForm();
-                document.getElementById('adm-lead-success').style.display = 'block';
-                await loadAdmissionLeads();
-            } else {
-                alert('Xəta baş verdi. Zəhmət olmasa yenidən yoxlayın.');
+                if (res.ok) {
+                    admResetCreateForm();
+                    document.getElementById('adm-lead-success').style.display = 'block';
+                    await loadAdmissionLeads();
+                } else {
+                    const errTxt = await res.text().catch(() => '');
+                    alert('Server xətası (' + res.status + '): ' + (errTxt || 'Worker deploy edilməyib və ya D1 xətası.'));
+                }
+            } catch (err) {
+                alert('Şəbəkə xətası: ' + err.message);
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-plus-circle"></i> Müraciəti CRM-ə əlavə et'; }
             }
         };
 
