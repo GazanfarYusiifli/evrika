@@ -449,43 +449,46 @@
         }
       }
 
-  /* --- ADMISSION LEAD SECTION STYLES (Prototype Match) --- */
-  #view-admission-leads { --adm-navy: #182b4b; --adm-blue: #315b88; --adm-teal: #287a69; --adm-line: #e2e7ee; --adm-muted: #68778b; }
-  .adm-proto-header { background: var(--adm-navy); color: #fff; padding: 22px 26px; border-radius: 15px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; box-shadow: 0 6px 20px rgba(24,43,75,0.18); }
+  /* --- ADMISSION LEAD SECTION STYLES (Evrika Red & Modern) --- */
+  #view-admission-leads { --adm-navy: #8B1A2B; --adm-red-2: #b91c3b; --adm-blue: #8B1A2B; --adm-teal: #287a69; --adm-line: #e2e7ee; --adm-muted: #68778b; }
+  .adm-proto-header { background: linear-gradient(135deg, #8B1A2B 0%, #b91c3b 100%); color: #fff; padding: 24px 28px; border-radius: 18px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; box-shadow: 0 12px 30px rgba(139,26,43,0.28); }
   .adm-brand { display: flex; align-items: center; gap: 12px; }
-  .adm-logo { background: #fff; color: var(--adm-navy); font-weight: 800; border-radius: 9px; padding: 9px 14px; font-size: 20px; line-height: 1; }
+  .adm-logo { background: #fff; color: #8B1A2B; font-weight: 900; border-radius: 10px; padding: 9px 14px; font-size: 20px; line-height: 1; box-shadow: 0 4px 10px rgba(0,0,0,0.12); }
   .adm-proto-header h2 { font-size: 22px; margin: 10px 0 3px; color: #fff; font-weight: 800; }
-  .adm-proto-header p { margin: 0; color: #d5dfec; font-size: 13px; }
-  .adm-role-bar { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); padding: 8px 12px; border-radius: 10px; }
-  .adm-role-bar input, .adm-role-bar select { background: rgba(255,255,255,0.95); color: #1e293b; border: 0; border-radius: 7px; padding: 6px 10px; font-size: 12px; font-weight: 700; outline: none; }
+  .adm-proto-header p { margin: 0; color: rgba(255,255,255,0.85); font-size: 13px; }
+  .adm-role-bar { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24); padding: 8px 12px; border-radius: 12px; backdrop-filter: blur(8px); }
+  .adm-role-bar input, .adm-role-bar select { background: rgba(255,255,255,0.96); color: #1e293b; border: 0; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700; outline: none; }
   .adm-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; align-items: center; justify-content: space-between; }
   .adm-tab-group { display: flex; gap: 8px; flex-wrap: wrap; }
-  .adm-tab-btn { border: 0; border-radius: 9px; padding: 10px 16px; background: #e7edf4; color: #24364f; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 7px; }
-  .adm-tab-btn:hover { background: #dce5f0; }
-  .adm-tab-btn.active, .adm-btn-primary { background: var(--adm-navy); color: #fff; border: 0; border-radius: 9px; padding: 10px 18px; font-weight: 700; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
-  .adm-btn-primary:hover { background: #223b66; }
-  .adm-panel { background: #fff; border: 1px solid var(--adm-line); border-radius: 15px; padding: 22px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(27,46,70,0.06); color: #1e293b; }
+  .adm-tab-btn { border: 1px solid #f3ced5; border-radius: 10px; padding: 10px 16px; background: #fdf2f4; color: #8B1A2B; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 7px; }
+  .adm-tab-btn:hover { background: #fbe4e8; transform: translateY(-1px); }
+  .adm-tab-btn.active, .adm-btn-primary { background: linear-gradient(135deg, #8B1A2B 0%, #b91c3b 100%); color: #fff; border: 1px solid transparent; border-radius: 10px; padding: 10px 18px; font-weight: 700; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 6px 16px rgba(139,26,43,0.24); transition: 0.2s; }
+  .adm-btn-primary:hover, .adm-tab-btn.active:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .adm-panel { background: #fff; border: 1px solid var(--adm-line); border-radius: 16px; padding: 22px; margin-bottom: 18px; box-shadow: 0 4px 16px rgba(27,46,70,0.06); color: #1e293b; }
   .adm-panel h2 { margin: 0 0 5px; font-size: 20px; color: #1e293b; font-weight: 800; }
   .adm-panel h3 { font-size: 16px; margin: 18px 0 10px; color: #1e293b; font-weight: 700; }
   .adm-muted { color: var(--adm-muted); font-size: 13px; margin: 0 0 14px; }
   .adm-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
   .adm-kpi { background: #f8fafc; border: 1px solid var(--adm-line); border-radius: 12px; padding: 15px; }
-  .adm-kpi strong { display: block; font-size: 28px; color: var(--adm-navy); font-weight: 800; line-height: 1.15; }
+  .adm-kpi strong { display: block; font-size: 28px; color: #8B1A2B; font-weight: 800; line-height: 1.15; }
   .adm-kpi span { font-size: 12px; color: var(--adm-muted); font-weight: 600; }
   .adm-chart { display: flex; gap: 10px; align-items: flex-end; height: 175px; padding: 15px 8px 0; border-bottom: 1px solid var(--adm-line); margin-bottom: 8px; overflow-x: auto; }
   .adm-barwrap { flex: 1; min-width: 72px; text-align: center; font-size: 11px; color: var(--adm-muted); font-weight: 600; }
-  .adm-bar { background: var(--adm-blue); border-radius: 7px 7px 0 0; max-width: 55px; margin: 0 auto 6px; width: 70%; transition: height 0.4s ease; }
+  .adm-bar { background: linear-gradient(180deg, #b91c3b 0%, #8B1A2B 100%); border-radius: 7px 7px 0 0; max-width: 55px; margin: 0 auto 6px; width: 70%; transition: height 0.4s ease; }
   .adm-form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .adm-full { grid-column: 1 / -1; }
   .adm-field label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 5px; color: #243247; }
   .adm-field label .req { color: #e11d48; }
   .adm-input, .adm-select, .adm-textarea { width: 100%; padding: 10px 11px; border: 1px solid #cfd8e3; border-radius: 8px; background: #fff; font: inherit; font-size: 14px; color: #243247; outline: none; }
-  .adm-input:focus, .adm-select:focus, .adm-textarea:focus { border-color: var(--adm-blue); box-shadow: 0 0 0 3px rgba(49,91,136,0.12); }
+  .adm-input:focus, .adm-select:focus, .adm-textarea:focus { border-color: #8B1A2B; box-shadow: 0 0 0 3px rgba(139,26,43,0.12); }
   .adm-checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .adm-checks label { font-weight: 400; display: flex; gap: 8px; align-items: center; margin: 0; font-size: 13.5px; color: #243247; cursor: pointer; padding: 6px 8px; border-radius: 7px; border: 1px solid #eef2f6; background: #fafbfd; }
-  .adm-checks label:hover { background: #f0f5fa; border-color: #cfd8e3; }
-  .adm-checks input { width: auto; accent-color: var(--adm-navy); }
-  .adm-note { background: #f0f5fa; border-left: 4px solid var(--adm-blue); padding: 12px 14px; border-radius: 6px; font-size: 13px; margin-top: 14px; color: #243247; }
+  .adm-checks label:hover { background: #fdf2f4; border-color: #f3ced5; }
+  .adm-checks input { width: auto; accent-color: #8B1A2B; }
+  .adm-note { background: linear-gradient(135deg, #fdf2f4 0%, #f8fafc 100%); border: 1px solid #f3ced5; padding: 14px 16px; border-radius: 12px; font-size: 13px; margin-top: 16px; color: #243247; display: flex; flex-direction: column; gap: 8px; }
+  .adm-filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .adm-filter-pill { background: #fff; border: 1px solid #e2e7ee; color: #475569; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+  .adm-filter-pill i { color: #8B1A2B; font-size: 10px; }
   .adm-success { background: #eaf6f1; color: #17634e; padding: 12px 14px; border-radius: 8px; margin-top: 12px; display: none; font-weight: 600; font-size: 13.5px; }
   .adm-dup-banner { display: none; background: #fffbeb; border: 1px solid #f59e0b; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; color: #92400e; font-size: 13.5px; }
   .adm-table { border-collapse: collapse; width: 100%; font-size: 13px; }
@@ -500,7 +503,7 @@
   .adm-search-results { position: relative; }
   .adm-search-dropdown { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border: 1px solid #cfd8e3; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.12); z-index: 50; max-height: 220px; overflow-y: auto; display: none; }
   .adm-search-item { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #1e293b; }
-  .adm-search-item:hover { background: #f0f5fa; }
+  .adm-search-item:hover { background: #fdf2f4; }
   @media (max-width: 768px) {
     .adm-kpi-grid { grid-template-columns: repeat(2, 1fr); }
     .adm-form-2col { grid-template-columns: 1fr; }
@@ -1011,7 +1014,21 @@ fbq('track', 'PageView');
             <tbody id="adm-stages-tbody"></tbody>
           </table>
 
-          <div class="adm-note">Dashboard filtrləri: tarix aralığı, müəssisə, filial, bölmə, sinif, Lead Source, status və məsul əməkdaş.</div>
+          <div class="adm-note">
+            <div style="font-weight:800; color:#8B1A2B; display:flex; align-items:center; gap:8px; font-size:13px;">
+              <i class="fas fa-sliders-h"></i> Dashboard Filtrləri
+            </div>
+            <div class="adm-filter-pills">
+              <span class="adm-filter-pill"><i class="fas fa-calendar-alt"></i> Tarix aralığı</span>
+              <span class="adm-filter-pill"><i class="fas fa-university"></i> Müəssisə</span>
+              <span class="adm-filter-pill"><i class="fas fa-map-marker-alt"></i> Filial</span>
+              <span class="adm-filter-pill"><i class="fas fa-layer-group"></i> Bölmə</span>
+              <span class="adm-filter-pill"><i class="fas fa-graduation-cap"></i> Sinif</span>
+              <span class="adm-filter-pill"><i class="fas fa-bullhorn"></i> Lead Source</span>
+              <span class="adm-filter-pill"><i class="fas fa-tasks"></i> Status</span>
+              <span class="adm-filter-pill"><i class="fas fa-user-tie"></i> Məsul əməkdaş</span>
+            </div>
+          </div>
         </div>
 
         <div class="adm-panel">
