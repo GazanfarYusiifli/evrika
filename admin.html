@@ -1086,8 +1086,6 @@ fbq('track', 'PageView');
                 <option value="">Seçin</option>
                 <option value="Evrika Liseyi">Evrika Liseyi</option>
                 <option value="Evrika Montessori Kids Academy">Evrika Montessori Kids Academy</option>
-                <option value="Victory Colleges">Victory Colleges</option>
-                <option value="Zümrüd Klubu">Zümrüd Klubu</option>
               </select>
             </div>
             <div class="adm-field"><label>Filial <span class="req">*</span></label><select id="adm-branch" class="adm-select" required></select></div>
@@ -8076,10 +8074,8 @@ fbq('track', 'PageView');
         ];
 
         const ADM_BRANCH_MAP = {
-            'Evrika Liseyi': ['Mərkəzi korpus (Nərimanov)', 'Gənclik filialı'],
-            'Evrika Montessori Kids Academy': ['Montessori'],
-            'Victory Colleges': ['Mərkəzi korpus (Nərimanov)', 'Gənclik filialı'],
-            'Zümrüd Klubu': ['Zümrüd']
+            'Evrika Liseyi': ['Mərkəzi korpus', 'Gənclik filialı'],
+            'Evrika Montessori Kids Academy': ['Montessori']
         };
 
         let admLeads = [];
@@ -8259,7 +8255,7 @@ fbq('track', 'PageView');
             const inst = document.getElementById('adm-inst')?.value || '';
             const brSel = document.getElementById('adm-branch');
             if (!brSel) return;
-            const list = ADM_BRANCH_MAP[inst] || ['Mərkəzi korpus (Nərimanov)', 'Gənclik filialı', 'Montessori', 'Zümrüd'];
+            const list = ADM_BRANCH_MAP[inst] || ['Mərkəzi korpus', 'Gənclik filialı', 'Montessori'];
             brSel.innerHTML = '<option value="">Seçin</option>' + list.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
             if (brSel._syncDd) brSel._syncDd();
         };
@@ -8532,24 +8528,31 @@ fbq('track', 'PageView');
         };
 
         // --- CONTRACT TAB LIVE SEARCH & SUBMIT ---
+        function admNormAz(str) {
+            return String(str || '').toLowerCase()
+                .replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ə/g, 'e')
+                .replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g')
+                .replace(/ı/g, 'i').replace(/İ/g, 'i');
+        }
+
         window.admSearchContractProfiles = (val) => {
             const dd = document.getElementById('adm-c-dropdown');
             if (!dd) return;
-            const q = (val || '').trim().toLowerCase();
+            const q = admNormAz(val).trim();
             if (q.length < 2) {
                 dd.style.display = 'none';
                 return;
             }
             const matches = admLeads.filter(l =>
-                (l.parent_name || '').toLowerCase().includes(q) ||
-                (l.parent_phone || '').toLowerCase().includes(q)
-            ).slice(0, 10);
+                admNormAz(l.parent_name).includes(q) ||
+                admNormAz(l.parent_phone).includes(q)
+            ).slice(0, 12);
 
             if (matches.length === 0) {
                 dd.innerHTML = '<div class="adm-search-item" style="color:#68778b;">Uyğun valideyn profili tapılmadı</div>';
             } else {
                 dd.innerHTML = matches.map(m => `
-                    <div class="adm-search-item" onclick="admSelectContractLead(${m.id})">
+                    <div class="adm-search-item" onmousedown="admSelectContractLead(${m.id})">
                         <strong>#${m.id} ${esc(m.parent_name)}</strong> · ${esc(m.parent_phone)}
                         <div style="font-size:11.5px; color:#68778b;">${esc(m.interest_institution)} / ${esc(m.interest_branch)} · Status: ${esc(m.status)}</div>
                     </div>
