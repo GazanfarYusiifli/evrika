@@ -2376,7 +2376,7 @@ fbq('track', 'PageView');
         }
     }
 
-    if (localStorage.getItem('evrika_admin_theme') === 'light') {
+    if (localStorage.getItem('evrika_admin_theme') !== 'dark') {
         document.documentElement.setAttribute('data-theme', 'light');
         window.addEventListener('DOMContentLoaded', () => {
             const icon = document.getElementById('theme-icon');
