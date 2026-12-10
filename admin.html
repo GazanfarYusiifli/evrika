@@ -977,7 +977,6 @@ fbq('track', 'PageView');
           <button class="adm-tab-btn active" id="adm-btn-dashboard" onclick="admSwitchSubTab('dashboard')">Dashboard</button>
           <button class="adm-tab-btn" id="adm-btn-create" onclick="admSwitchSubTab('create')">Yeni müraciət</button>
           <button class="adm-tab-btn" id="adm-btn-contract" onclick="admSwitchSubTab('contract')">Müqavilə mərhələsi</button>
-          <button class="adm-tab-btn" id="adm-btn-list" onclick="admSwitchSubTab('list')">Lead-lər & Tarixçə <span id="adm-list-count" style="background:rgba(255,255,255,0.2); padding:1px 7px; border-radius:999px; font-size:11px;">0</span></button>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="adm-tab-btn" onclick="loadAdmissionLeads()"><i class="fas fa-sync-alt"></i> Yenilə</button>
@@ -988,58 +987,7 @@ fbq('track', 'PageView');
       <!-- TAB 1: DASHBOARD -->
       <div id="adm-sub-dashboard">
         <div class="adm-panel">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
-            <div>
-              <h2>Ümumi idarəetmə paneli</h2>
-              <p class="adm-muted" style="margin-bottom:0;">Real Cloudflare D1 CRM məlumatları əsasında hesablanır.</p>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="adm-tab-btn active" style="padding:6px 11px; font-size:12px;" data-period="all" onclick="admSetPeriod('all', this)">Hamısı</button>
-              <button class="adm-tab-btn" style="padding:6px 11px; font-size:12px;" data-period="daily" onclick="admSetPeriod('daily', this)">Gündəlik</button>
-              <button class="adm-tab-btn" style="padding:6px 11px; font-size:12px;" data-period="weekly" onclick="admSetPeriod('weekly', this)">Həftəlik</button>
-              <button class="adm-tab-btn" style="padding:6px 11px; font-size:12px;" data-period="monthly" onclick="admSetPeriod('monthly', this)">Aylıq</button>
-              <button class="adm-tab-btn" style="padding:6px 11px; font-size:12px;" data-period="yearly" onclick="admSetPeriod('yearly', this)">İllik</button>
-            </div>
-          </div>
-
-          <!-- Filters -->
-          <div class="adm-form-2col" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-bottom:16px; background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e7ee;">
-            <div class="adm-field"><label>Başlanğıc</label><input type="date" id="adm-f-from" class="adm-input" onchange="admRenderDashboard()"></div>
-            <div class="adm-field"><label>Son Tarix</label><input type="date" id="adm-f-to" class="adm-input" onchange="admRenderDashboard()"></div>
-            <div class="adm-field"><label>Müəssisə</label>
-              <select id="adm-f-inst" class="adm-select" onchange="admRenderDashboard()">
-                <option value="all">Hamısı</option>
-                <option value="Evrika Liseyi">Evrika Liseyi</option>
-                <option value="Evrika Montessori Kids Academy">Evrika Montessori Kids Academy</option>
-                <option value="Victory Colleges">Victory Colleges</option>
-                <option value="Zümrüd Klubu">Zümrüd Klubu</option>
-              </select>
-            </div>
-            <div class="adm-field"><label>Filial</label>
-              <select id="adm-f-branch" class="adm-select" onchange="admRenderDashboard()">
-                <option value="all">Hamısı</option>
-                <option value="Mərkəzi korpus (Nərimanov)">Mərkəzi korpus (Nərimanov)</option>
-                <option value="Gənclik filialı">Gənclik filialı</option>
-                <option value="Montessori">Montessori</option>
-                <option value="Zümrüd">Zümrüd</option>
-              </select>
-            </div>
-            <div class="adm-field"><label>Bölmə</label>
-              <select id="adm-f-section" class="adm-select" onchange="admRenderDashboard()">
-                <option value="all">Hamısı</option>
-                <option value="Azərbaycan bölməsi">Azərbaycan bölməsi</option>
-                <option value="Türk bölməsi">Türk bölməsi</option>
-                <option value="Çin bölməsi">Çin bölməsi</option>
-                <option value="Montessori">Montessori</option>
-                <option value="İbtidai təhsil">İbtidai təhsil</option>
-                <option value="Orta təhsil">Orta təhsil</option>
-                <option value="Yuxarı siniflər">Yuxarı siniflər</option>
-              </select>
-            </div>
-            <div class="adm-field"><label>Lead Source</label><select id="adm-f-source" class="adm-select" onchange="admRenderDashboard()"><option value="all">Hamısı</option></select></div>
-            <div class="adm-field"><label>Status</label><select id="adm-f-status" class="adm-select" onchange="admRenderDashboard()"><option value="all">Hamısı</option></select></div>
-            <div class="adm-field"><label>Əməkdaş</label><input type="text" id="adm-f-staff" class="adm-input" placeholder="Ad..." oninput="admRenderDashboard()"></div>
-          </div>
+          <h2 style="margin-bottom:14px;">Ümumi idarəetmə paneli</h2>
 
           <div class="adm-kpi-grid">
             <div class="adm-kpi"><strong id="adm-kpi-total">0</strong><span>İlkin müraciətlər</span></div>
