@@ -1032,18 +1032,64 @@ fbq('track', 'PageView');
           </div>
 
           <div class="adm-note">
-            <div style="font-weight:800; color:#8B1A2B; display:flex; align-items:center; gap:8px; font-size:13px;">
-              <i class="fas fa-sliders-h"></i> Dashboard Filtrləri
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div style="font-weight:800; color:#8B1A2B; display:flex; align-items:center; gap:8px; font-size:13px;">
+                <i class="fas fa-sliders-h"></i> Dashboard Filtrləri
+              </div>
+              <button type="button" class="adm-tab-btn" style="padding:5px 11px; font-size:12px;" onclick="document.getElementById('adm-dash-filters-box').style.display=(document.getElementById('adm-dash-filters-box').style.display==='none'?'grid':'none')">Filtrləri göstər / gizlət</button>
             </div>
             <div class="adm-filter-pills">
-              <span class="adm-filter-pill"><i class="fas fa-calendar-alt"></i> Tarix aralığı</span>
-              <span class="adm-filter-pill"><i class="fas fa-university"></i> Müəssisə</span>
-              <span class="adm-filter-pill"><i class="fas fa-map-marker-alt"></i> Filial</span>
-              <span class="adm-filter-pill"><i class="fas fa-layer-group"></i> Bölmə</span>
-              <span class="adm-filter-pill"><i class="fas fa-graduation-cap"></i> Sinif</span>
-              <span class="adm-filter-pill"><i class="fas fa-bullhorn"></i> Lead Source</span>
-              <span class="adm-filter-pill"><i class="fas fa-tasks"></i> Status</span>
-              <span class="adm-filter-pill"><i class="fas fa-user-tie"></i> Məsul əməkdaş</span>
+              <span class="adm-filter-pill" style="cursor:pointer;" onclick="document.getElementById('adm-dash-filters-box').style.display='grid'; document.getElementById('adm-f-from').focus()"><i class="fas fa-calendar-alt"></i> Tarix aralığı</span>
+              <span class="adm-filter-pill" style="cursor:pointer;" onclick="document.getElementById('adm-dash-filters-box').style.display='grid'; document.getElementById('adm-f-inst').focus()"><i class="fas fa-university"></i> Müəssisə</span>
+              <span class="adm-filter-pill" style="cursor:pointer;" onclick="document.getElementById('adm-dash-filters-box').style.display='grid'; document.getElementById('adm-f-branch').focus()"><i class="fas fa-map-marker-alt"></i> Filial</span>
+              <span class="adm-filter-pill" style="cursor:pointer;" onclick="document.getElementById('adm-dash-filters-box').style.display='grid'; document.getElementById('adm-f-section').focus()"><i class="fas fa-layer-group"></i> Bölmə</span>
+              <span class="adm-filter-pill" style="cursor:pointer;" onclick="document.getElementById('adm-dash-filters-box').style.display='grid'; document.getElementById('adm-f-grade').focus()"><i class="fas fa-graduation-cap"></i> Sinif</span>
+              <span class="adm-filter-pill" style="cursor:pointer;" onclick="document.getElementById('adm-dash-filters-box').style.display='grid'; document.getElementById('adm-f-source').focus()"><i class="fas fa-bullhorn"></i> Lead Source</span>
+              <span class="adm-filter-pill" style="cursor:pointer;" onclick="document.getElementById('adm-dash-filters-box').style.display='grid'; document.getElementById('adm-f-status').focus()"><i class="fas fa-tasks"></i> Status</span>
+              <span class="adm-filter-pill" style="cursor:pointer;" onclick="document.getElementById('adm-dash-filters-box').style.display='grid'; document.getElementById('adm-f-staff').focus()"><i class="fas fa-user-tie"></i> Məsul əməkdaş</span>
+            </div>
+            <div id="adm-dash-filters-box" class="adm-form-2col" style="display:none; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-top:8px; padding-top:10px; border-top:1px solid #f3ced5;">
+              <div class="adm-field"><label>Başlanğıc</label><input type="date" id="adm-f-from" class="adm-input" onchange="admRenderDashboard()"></div>
+              <div class="adm-field"><label>Son Tarix</label><input type="date" id="adm-f-to" class="adm-input" onchange="admRenderDashboard()"></div>
+              <div class="adm-field"><label>Müəssisə</label>
+                <select id="adm-f-inst" class="adm-select" onchange="admRenderDashboard()">
+                  <option value="all">Hamısı</option>
+                  <option value="Evrika Liseyi">Evrika Liseyi</option>
+                  <option value="Evrika Montessori Kids Academy">Evrika Montessori Kids Academy</option>
+                </select>
+              </div>
+              <div class="adm-field"><label>Filial</label>
+                <select id="adm-f-branch" class="adm-select" onchange="admRenderDashboard()">
+                  <option value="all">Hamısı</option>
+                  <option value="Mərkəzi korpus">Mərkəzi korpus</option>
+                  <option value="Gənclik filialı">Gənclik filialı</option>
+                  <option value="Montessori">Montessori</option>
+                </select>
+              </div>
+              <div class="adm-field"><label>Bölmə</label>
+                <select id="adm-f-section" class="adm-select" onchange="admRenderDashboard()">
+                  <option value="all">Hamısı</option>
+                  <option value="Azərbaycan bölməsi">Azərbaycan bölməsi</option>
+                  <option value="Türk bölməsi">Türk bölməsi</option>
+                  <option value="Çin bölməsi">Çin bölməsi</option>
+                  <option value="Montessori">Montessori</option>
+                  <option value="İbtidai təhsil">İbtidai təhsil</option>
+                  <option value="Orta təhsil">Orta təhsil</option>
+                  <option value="Yuxarı siniflər">Yuxarı siniflər</option>
+                </select>
+              </div>
+              <div class="adm-field"><label>Sinif</label>
+                <select id="adm-f-grade" class="adm-select" onchange="admRenderDashboard()">
+                  <option value="all">Hamısı</option>
+                  <option>Məktəbəqədər</option>
+                  <option>1-ci sinif</option><option>2-ci sinif</option><option>3-cü sinif</option><option>4-cü sinif</option>
+                  <option>5-ci sinif</option><option>6-cı sinif</option><option>7-ci sinif</option><option>8-ci sinif</option>
+                  <option>9-cu sinif</option><option>10-cu sinif</option><option>11-ci sinif</option>
+                </select>
+              </div>
+              <div class="adm-field"><label>Lead Source</label><select id="adm-f-source" class="adm-select" onchange="admRenderDashboard()"><option value="all">Hamısı</option></select></div>
+              <div class="adm-field"><label>Status</label><select id="adm-f-status" class="adm-select" onchange="admRenderDashboard()"><option value="all">Hamısı</option></select></div>
+              <div class="adm-field"><label>Məsul əməkdaş</label><input type="text" id="adm-f-staff" class="adm-input" placeholder="Ad..." oninput="admRenderDashboard()"></div>
             </div>
           </div>
         </div>
@@ -8480,6 +8526,11 @@ fbq('track', 'PageView');
                 }
             }
 
+            let initStatus = 'Görüş keçirilib';
+            if (newEvent.meeting_result === 'Maraqlı olmadığını bildirdi') initStatus = 'Lost / Maraqlı deyil';
+            else if (newEvent.meeting_result === 'Qeydiyyata maraq göstərdi') initStatus = 'Qeydiyyat qərarı';
+            else if (newEvent.meeting_result === 'Qərar üçün vaxt istədi' || newEvent.meeting_result === 'Əlavə görüş təyin edildi') initStatus = 'Follow-up';
+
             const payload = {
                 parent_first_name: nameParts[0] || fullname,
                 parent_last_name: nameParts.slice(1).join(' '),
@@ -8498,11 +8549,11 @@ fbq('track', 'PageView');
                 greeter_staff: newEvent.greeter_staff,
                 meeting_date: newEvent.meeting_date,
                 meeting_result: newEvent.meeting_result,
-                follow_up_date: '',
-                follow_up_owner: '',
+                follow_up_date: initStatus === 'Follow-up' ? new Date(Date.now() + 86400000 * 2).toISOString().slice(0, 10) : '',
+                follow_up_owner: initStatus === 'Follow-up' ? newEvent.greeter_staff : '',
                 notes: newEvent.notes,
-                status: 'Yeni Lead',
-                lost_reason: '',
+                status: initStatus,
+                lost_reason: initStatus === 'Lost / Maraqlı deyil' ? 'Digər' : '',
                 contract_number: '',
                 contract_date: '',
                 contract_status: '',
@@ -8639,6 +8690,7 @@ fbq('track', 'PageView');
             const inst = document.getElementById('adm-f-inst')?.value || 'all';
             const branch = document.getElementById('adm-f-branch')?.value || 'all';
             const section = document.getElementById('adm-f-section')?.value || 'all';
+            const grade = document.getElementById('adm-f-grade')?.value || 'all';
             const src = document.getElementById('adm-f-source')?.value || 'all';
             const st = document.getElementById('adm-f-status')?.value || 'all';
             const staff = (document.getElementById('adm-f-staff')?.value || '').trim().toLowerCase();
@@ -8656,6 +8708,7 @@ fbq('track', 'PageView');
                 if (inst !== 'all' && l.interest_institution !== inst && l.actual_institution !== inst) return false;
                 if (branch !== 'all' && l.interest_branch !== branch && l.actual_branch !== branch) return false;
                 if (section !== 'all' && !(l.interest_sections || []).includes(section) && l.actual_section !== section) return false;
+                if (grade !== 'all' && l.interest_grade !== grade && l.actual_grade !== grade) return false;
                 if (src !== 'all' && !(l.first_sources || []).includes(src) && !(l.all_sources || []).includes(src)) return false;
                 if (st !== 'all' && l.status !== st) return false;
                 if (staff) {
