@@ -1327,6 +1327,165 @@ export default {
       }
 
       // =========================================================================
+      // 6.10 ADMISSION LEADS & AUDIT LOGS (EVRIKA CRM)
+      // =========================================================================
+      if (path === '/admission-leads' || path === '/admission-audit') {
+        await env.DB.prepare(`
+          CREATE TABLE IF NOT EXISTS admission_leads (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            parent_name TEXT,
+            parent_phone TEXT,
+            status TEXT DEFAULT 'Yeni Lead',
+            branch TEXT,
+            payload TEXT
+          )
+        `).run();
+        await env.DB.prepare(`
+          CREATE TABLE IF NOT EXISTS admission_audit_logs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            lead_id INTEGER,
+            actor_name TEXT,
+            actor_role TEXT,
+            action TEXT,
+            field_name TEXT,
+            old_value TEXT,
+            new_value TEXT
+          )
+        `).run();
+
+        if (path === '/admission-audit') {
+          if (request.method === 'GET') {
+            const leadId = url.searchParams.get('lead_id');
+            const q = leadId
+              ? await env.DB.prepare(`SELECT * FROM admission_audit_logs WHERE lead_id = ? ORDER BY id DESC LIMIT 200`).bind(leadId).all()
+              : await env.DB.prepare(`SELECT * FROM admission_audit_logs ORDER BY id DESC LIMIT 300`).all();
+            return jsonResponse(q.results || []);
+          }
+          if (request.method === 'POST') {
+            const body = await request.json();
+            await env.DB.prepare(
+              `INSERT INTO admission_audit_logs (lead_id, actor_name, actor_role, action, field_name, old_value, new_value) VALUES (?, ?, ?, ?, ?, ?, ?)`
+            ).bind(
+              body.lead_id || null,
+              body.actor_name || 'Sistem',
+              body.actor_role || '',
+              body.action || 'Yeniləmə',
+              body.field_name || '',
+              body.old_value != null ? String(body.old_value) : '',
+              body.new_value != null ? String(body.new_value) : ''
+            ).run();
+            return jsonResponse({ success: true }, 201);
+          }
+        }
+
+        if (path === '/admission-leads') {
+          if (request.method === 'GET') {
+            const phone = url.searchParams.get('phone');
+            const ids = getIdsFromQuery();
+            let results = [];
+            if (phone) {
+              const cleanPhone = phone.replace(/\D/g, '').slice(-9);
+              const q = await env.DB.prepare(`SELECT * FROM admission_leads ORDER BY id DESC`).all();
+              results = (q.results || []).filter(r => (r.parent_phone || '').replace(/\D/g, '').endsWith(cleanPhone) && cleanPhone.length >= 7);
+            } else if (ids && ids.length > 0) {
+              const placeholders = ids.map(() => '?').join(',');
+              const q = await env.DB.prepare(`SELECT * FROM admission_leads WHERE id IN (${placeholders}) ORDER BY id DESC`).bind(...ids).all();
+              results = q.results || [];
+            } else {
+              const q = await env.DB.prepare(`SELECT * FROM admission_leads ORDER BY id DESC`).all();
+              results = q.results || [];
+            }
+            const parsed = results.map(row => {
+              const p = safeJsonParse(row.payload);
+              return { ...row, payload: p, ...p, id: row.id, _db_id_: row.id, created_at: row.created_at, updated_at: row.updated_at };
+            });
+            return jsonResponse(parsed);
+          }
+
+          if (request.method === 'POST') {
+            const body = await request.json();
+            const payload = body.payload ? body.payload : body;
+            const parentName = payload.parent_name || '';
+            const parentPhone = payload.parent_phone || '';
+            const status = payload.status || 'Yeni Lead';
+            const branch = payload.interest_branch || payload.branch || '';
+            const actorName = payload.created_by || body.actor_name || 'Əməkdaş';
+            const actorRole = payload.created_by_role || body.actor_role || '';
+
+            const res = await env.DB.prepare(
+              `INSERT INTO admission_leads (parent_name, parent_phone, status, branch, payload) VALUES (?, ?, ?, ?, ?)`
+            ).bind(parentName, parentPhone, status, branch, JSON.stringify(payload)).run();
+
+            const newId = res.meta.last_row_id;
+            await env.DB.prepare(
+              `INSERT INTO admission_audit_logs (lead_id, actor_name, actor_role, action, field_name, old_value, new_value) VALUES (?, ?, ?, ?, ?, ?, ?)`
+            ).bind(newId, actorName, actorRole, 'Yaradıldı', 'status', '', status).run();
+
+            return jsonResponse({ success: true, id: newId }, 201);
+          }
+
+          if (request.method === 'PUT' || request.method === 'PATCH') {
+            const ids = getIdsFromQuery();
+            if (!ids || ids.length === 0) return jsonResponse({ error: "Missing id" }, 400);
+            const leadId = ids[0];
+            const body = await request.json();
+            const payload = body.payload ? body.payload : body;
+            const actorName = body.actor_name || payload.updated_by || 'Əməkdaş';
+            const actorRole = body.actor_role || payload.updated_by_role || '';
+
+            const existing = await env.DB.prepare(`SELECT * FROM admission_leads WHERE id = ?`).bind(leadId).first();
+            const oldPayload = existing ? safeJsonParse(existing.payload) : {};
+
+            const trackedFields = [
+              'status', 'lost_reason', 'follow_up_date', 'follow_up_owner',
+              'meeting_result', 'meeting_date', 'greeter_staff',
+              'contract_number', 'contract_date', 'contract_status', 'contract_staff',
+              'actual_institution', 'actual_branch', 'actual_section', 'actual_grade'
+            ];
+            for (const f of trackedFields) {
+              const oldVal = oldPayload[f] != null ? String(oldPayload[f]) : '';
+              const newVal = payload[f] != null ? String(payload[f]) : '';
+              if (oldVal !== newVal) {
+                await env.DB.prepare(
+                  `INSERT INTO admission_audit_logs (lead_id, actor_name, actor_role, action, field_name, old_value, new_value) VALUES (?, ?, ?, ?, ?, ?, ?)`
+                ).bind(leadId, actorName, actorRole, 'Dəyişiklik', f, oldVal, newVal).run();
+              }
+            }
+
+            if (Array.isArray(payload.inquiry_history) && Array.isArray(oldPayload.inquiry_history) && payload.inquiry_history.length > oldPayload.inquiry_history.length) {
+              await env.DB.prepare(
+                `INSERT INTO admission_audit_logs (lead_id, actor_name, actor_role, action, field_name, old_value, new_value) VALUES (?, ?, ?, ?, ?, ?, ?)`
+              ).bind(leadId, actorName, actorRole, 'Təkrar Müraciət', 'inquiry_history', String(oldPayload.inquiry_history.length), String(payload.inquiry_history.length)).run();
+            }
+
+            await env.DB.prepare(
+              `UPDATE admission_leads SET parent_name = ?, parent_phone = ?, status = ?, branch = ?, payload = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?`
+            ).bind(
+              payload.parent_name || existing?.parent_name || '',
+              payload.parent_phone || existing?.parent_phone || '',
+              payload.status || existing?.status || 'Yeni Lead',
+              payload.interest_branch || payload.branch || existing?.branch || '',
+              JSON.stringify(payload),
+              leadId
+            ).run();
+
+            return jsonResponse({ success: true });
+          }
+
+          if (request.method === 'DELETE') {
+            const ids = getIdsFromQuery();
+            if (!ids || ids.length === 0) return jsonResponse({ error: "Missing id" }, 400);
+            await env.DB.prepare(`DELETE FROM admission_leads WHERE id = ?`).bind(ids[0]).run();
+            await env.DB.prepare(`DELETE FROM admission_audit_logs WHERE lead_id = ?`).bind(ids[0]).run();
+            return jsonResponse({ success: true });
+          }
+        }
+      }
+
+      // =========================================================================
       // 7. GENERIC CRUD TABLES HANDLER
       // =========================================================================
       const dynamicTables = ['ugurlar', 'news', 'mezunlar', 'management', 'popups', 'employees', 'partners', 'parent_testimonials', 'settings'];

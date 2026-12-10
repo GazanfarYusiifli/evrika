@@ -449,6 +449,45 @@
         }
       }
 
+  /* --- ADMISSION LEAD SECTION STYLES --- */
+  .adm-subnav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; align-items: center; justify-content: space-between; }
+  .adm-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .adm-tab-btn { background: rgba(255,255,255,0.04); color: var(--text-muted); border: 1px solid var(--glass-border); padding: 11px 18px; border-radius: 14px; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: 0.25s; display: inline-flex; align-items: center; gap: 8px; }
+  .adm-tab-btn:hover { color: #fff; background: rgba(255,255,255,0.08); }
+  .adm-tab-btn.active { background: linear-gradient(135deg, #e11d48, #9f1239); color: #fff; border-color: transparent; box-shadow: 0 8px 20px rgba(225, 29, 72, 0.3); }
+  .adm-role-bar { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 8px 14px; border-radius: 14px; }
+  .adm-role-bar select, .adm-role-bar input { background: rgba(15,23,42,0.7); color: #fff; border: 1px solid var(--glass-border); border-radius: 10px; padding: 6px 10px; font-size: 0.8rem; font-weight: 600; outline: none; }
+  .adm-card { background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); border-radius: 24px; padding: 24px; margin-bottom: 22px; }
+  .adm-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .adm-field { display: flex; flex-direction: column; gap: 6px; }
+  .adm-field label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+  .adm-field label .req { color: #ef4444; margin-left: 3px; }
+  .adm-input, .adm-select, .adm-textarea { width: 100%; background: rgba(15,23,42,0.65); color: #f8fafc; border: 1px solid var(--glass-border); border-radius: 12px; padding: 11px 14px; font-size: 0.88rem; font-family: inherit; outline: none; transition: 0.2s; }
+  .adm-input:focus, .adm-select:focus, .adm-textarea:focus { border-color: #e11d48; box-shadow: 0 0 0 3px rgba(225,29,72,0.15); }
+  .adm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .adm-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); color: var(--text-muted); cursor: pointer; transition: 0.2s; user-select: none; }
+  .adm-chip:hover { border-color: rgba(225,29,72,0.5); color: #fff; }
+  .adm-chip.selected { background: rgba(225,29,72,0.2); border-color: #e11d48; color: #fda4af; }
+  .adm-chip input { display: none; }
+  .adm-dup-banner { display: none; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 16px; padding: 14px 18px; margin-bottom: 18px; color: #fcd34d; font-size: 0.86rem; }
+  .adm-student-row { display: grid; grid-template-columns: 1fr 1fr 150px 42px; gap: 10px; align-items: end; background: rgba(255,255,255,0.02); padding: 12px; border-radius: 14px; border: 1px solid var(--glass-border); margin-bottom: 10px; }
+  .adm-stage-badge { padding: 5px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; display: inline-block; white-space: nowrap; }
+  .adm-stage-new { background: rgba(59,130,246,0.18); color: #93c5fd; border: 1px solid rgba(59,130,246,0.35); }
+  .adm-stage-progress { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+  .adm-stage-contract { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
+  .adm-stage-lost { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+  .adm-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.82rem; }
+  .adm-bar-label { width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-muted); font-weight: 600; }
+  .adm-bar-track { flex: 1; height: 10px; background: rgba(255,255,255,0.06); border-radius: 999px; overflow: hidden; }
+  .adm-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e11d48, #fb7185); }
+  .adm-bar-val { width: 48px; text-align: right; font-weight: 800; }
+  html[data-theme="light"] .adm-card { background: #ffffff; border-color: #e2e8f0; }
+  html[data-theme="light"] .adm-input, html[data-theme="light"] .adm-select, html[data-theme="light"] .adm-textarea, html[data-theme="light"] .adm-role-bar select, html[data-theme="light"] .adm-role-bar input { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
+  html[data-theme="light"] .adm-tab-btn { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+  html[data-theme="light"] .adm-tab-btn.active { color: #ffffff; }
+  html[data-theme="light"] .adm-chip { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+  html[data-theme="light"] .adm-chip.selected { background: #ffe4e6; color: #9f1239; border-color: #e11d48; }
+  @media (max-width: 768px) { .adm-student-row { grid-template-columns: 1fr; } }
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -497,12 +536,19 @@ fbq('track', 'PageView');
             <p style="font-weight: 600; color: rgba(255,255,255,0.4); letter-spacing: 8px; font-size: 0.8rem; text-transform: uppercase;">Professional Ecosystem Dashboard</p>
         </div>
 
-        <div style="position:relative; z-index:10; display: grid; grid-template-columns: repeat(5, 1fr); gap: 25px; max-width: 1400px; width: 100%; animation: hubFadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1); perspective: 1000px;">
+        <div style="position:relative; z-index:10; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 22px; max-width: 1460px; width: 100%; animation: hubFadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1); perspective: 1000px;">
             <!-- CRM Card -->
             <div class="hub-card" onclick="unlockModule('crm')" style="--accent: #ef4444;">
                 <div class="hub-icon"><i class="fas fa-layer-group"></i></div>
                 <h3>CRM & ANALİTİKA</h3>
                 <p>Müraciət və müştəri analizi</p>
+                <div class="hub-btn">Giriş Modulu</div>
+            </div>
+            <!-- Admission Lead Card -->
+            <div class="hub-card" onclick="unlockModule('admission')" style="--accent: #ec4899;">
+                <div class="hub-icon"><i class="fas fa-user-plus"></i></div>
+                <h3>ADMISSION LEAD</h3>
+                <p>İlkin müraciət və qəbul izləmə</p>
                 <div class="hub-btn">Giriş Modulu</div>
             </div>
             <!-- HR Card -->
@@ -741,8 +787,12 @@ fbq('track', 'PageView');
       </button>
     </div>
     <div class="sb-nav">
-      <div class="sb-group-title" data-module="crm" id="sb-crm-title">CRM & MÜŞTƏRİ XİDMƏTLƏRİ</div>
+      <div class="sb-group-title" data-module="crm,admission" id="sb-crm-title">CRM & MÜŞTƏRİ XİDMƏTLƏRİ</div>
       <div class="sb-link active" data-module="crm" onclick="switchTab('dashboard')"><i class="fas fa-th-large"></i> <span>Dashboard</span></div>
+      <div class="sb-link" data-module="crm,admission" onclick="switchTab('admission-leads')" style="display:flex; justify-content:space-between; align-items:center;">
+        <div><i class="fas fa-user-plus" style="color:#ec4899;"></i> <span>Admission Lead</span></div>
+        <span id="new-admission-leads-badge" style="display:none; background:#ec4899; color:white; padding:2px 8px; border-radius:12px; font-size:0.7rem; font-weight:800;">0</span>
+      </div>
       <div class="sb-link" data-module="crm" onclick="switchTab('apps')" style="display:flex; justify-content:space-between; align-items:center;">
         <div><i class="fas fa-users"></i> <span>Onlayn Müraciətlər</span></div>
         <span id="new-apps-badge" style="display:none; background:var(--error); color:white; padding:2px 8px; border-radius:12px; font-size:0.7rem; font-weight:800; animation: badgePulse 2s infinite;">0</span>
@@ -873,6 +923,281 @@ fbq('track', 'PageView');
       </div>
 
 
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ADMISSION LEAD SECTION (EVRIKA CRM)                                   -->
+    <!-- ===================================================================== -->
+    <div id="view-admission-leads" class="content" style="display: none;">
+      <div class="adm-subnav">
+        <div class="adm-tabs">
+          <button class="adm-tab-btn active" id="adm-btn-dashboard" onclick="admSwitchSubTab('dashboard')"><i class="fas fa-chart-pie"></i> Dashboard & Hesabatlar</button>
+          <button class="adm-tab-btn" id="adm-btn-list" onclick="admSwitchSubTab('list')"><i class="fas fa-list-ul"></i> Lead-lər & Proses İzləmə <span id="adm-list-count" style="background:rgba(255,255,255,0.18); padding:2px 8px; border-radius:999px; font-size:0.72rem;">0</span></button>
+          <button class="adm-tab-btn" id="adm-btn-create" onclick="admSwitchSubTab('create')"><i class="fas fa-plus-circle"></i> Yeni İlkin Müraciət</button>
+        </div>
+        <div class="adm-role-bar">
+          <i class="fas fa-user-shield" style="color:#ec4899;"></i>
+          <input type="text" id="adm-actor-name" placeholder="Əməkdaş Adı" value="Qəbul Əməkdaşı" onchange="admSaveActor()" style="width:140px;">
+          <select id="adm-actor-role" onchange="admSaveActor()">
+            <option value="Resepsion">Resepsion</option>
+            <option value="Qəbul-qeydiyyat">Qəbul-qeydiyyat</option>
+            <option value="Müqavilə əməkdaşı">Müqavilə əməkdaşı</option>
+            <option value="Direktor / Müavin">Direktor / Müavin</option>
+            <option value="Marketinq Departamenti">Marketinq Departamenti</option>
+            <option value="Müşahidə Şurası">Müşahidə Şurası</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 1: DASHBOARD & REPORTS -->
+      <div id="adm-sub-dashboard">
+        <div class="adm-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Hesabat Dövrü:</span>
+              <button class="adm-chip selected" data-period="all" onclick="admSetPeriod('all', this)">Hamısı</button>
+              <button class="adm-chip" data-period="daily" onclick="admSetPeriod('daily', this)">Gündəlik</button>
+              <button class="adm-chip" data-period="weekly" onclick="admSetPeriod('weekly', this)">Həftəlik</button>
+              <button class="adm-chip" data-period="monthly" onclick="admSetPeriod('monthly', this)">Aylıq</button>
+              <button class="adm-chip" data-period="yearly" onclick="admSetPeriod('yearly', this)">İllik</button>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn-view" onclick="loadAdmissionLeads()" style="padding:10px 16px;"><i class="fas fa-sync-alt"></i> Yenilə</button>
+              <button class="btn-view" onclick="admExportExcel()" style="padding:10px 16px; background:rgba(16,185,129,0.18); border-color:rgba(16,185,129,0.4); color:#6ee7b7;"><i class="fas fa-file-excel"></i> Excel İxrac</button>
+            </div>
+          </div>
+
+          <div class="adm-form-grid" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:10px;">
+            <div class="adm-field"><label>Başlanğıc Tarix</label><input type="date" id="adm-f-from" class="adm-input" onchange="admRenderDashboard()"></div>
+            <div class="adm-field"><label>Son Tarix</label><input type="date" id="adm-f-to" class="adm-input" onchange="admRenderDashboard()"></div>
+            <div class="adm-field"><label>Müəssisə</label>
+              <select id="adm-f-inst" class="adm-select" onchange="admRenderDashboard()">
+                <option value="all">Hamısı</option>
+                <option value="Evrika Liseyi">Evrika Liseyi</option>
+                <option value="Montessori Academy">Montessori Academy</option>
+                <option value="Victory Colleges">Victory Colleges</option>
+                <option value="Zümrüd Klubu">Zümrüd Klubu</option>
+              </select>
+            </div>
+            <div class="adm-field"><label>Filial</label>
+              <select id="adm-f-branch" class="adm-select" onchange="admRenderDashboard()">
+                <option value="all">Hamısı</option>
+                <option value="Nərimanov">Nərimanov</option>
+                <option value="Gənclik">Gənclik</option>
+                <option value="Montessori">Montessori</option>
+                <option value="Zümrüd">Zümrüd</option>
+              </select>
+            </div>
+            <div class="adm-field"><label>Bölmə / Proqram</label>
+              <select id="adm-f-section" class="adm-select" onchange="admRenderDashboard()">
+                <option value="all">Hamısı</option>
+                <option value="Azərbaycan bölməsi">Azərbaycan bölməsi</option>
+                <option value="Türk bölməsi">Türk bölməsi</option>
+                <option value="Çin bölməsi">Çin bölməsi</option>
+                <option value="Rus bölməsi">Rus bölməsi</option>
+                <option value="İngilis bölməsi">İngilis bölməsi</option>
+                <option value="Montessori">Montessori</option>
+                <option value="İbtidai təhsil">İbtidai təhsil</option>
+                <option value="Orta təhsil">Orta təhsil</option>
+                <option value="Yuxarı siniflər">Yuxarı siniflər</option>
+              </select>
+            </div>
+            <div class="adm-field"><label>Lead Source</label>
+              <select id="adm-f-source" class="adm-select" onchange="admRenderDashboard()">
+                <option value="all">Hamısı</option>
+              </select>
+            </div>
+            <div class="adm-field"><label>Status</label>
+              <select id="adm-f-status" class="adm-select" onchange="admRenderDashboard()">
+                <option value="all">Hamısı</option>
+              </select>
+            </div>
+            <div class="adm-field"><label>Əməkdaş (Qarşılayan / Daxil edən / Müqavilə)</label>
+              <input type="text" id="adm-f-staff" class="adm-input" placeholder="Əməkdaş adı..." oninput="admRenderDashboard()">
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:16px; margin-bottom:24px;">
+          <div class="stat-card" style="padding:22px;"><div class="stat-title">Ümumi İlkin Müraciət</div><div class="stat-value" id="adm-kpi-total">0</div></div>
+          <div class="stat-card" style="padding:22px;"><div class="stat-title">Keçirilmiş Görüşlər</div><div class="stat-value" id="adm-kpi-meetings" style="color:#38bdf8;">0</div></div>
+          <div class="stat-card" style="padding:22px;"><div class="stat-title">Follow-up Gözləyənlər</div><div class="stat-value" id="adm-kpi-followup" style="color:#f59e0b;">0</div></div>
+          <div class="stat-card" style="padding:22px;"><div class="stat-title">Qeydiyyat Mərhələsi</div><div class="stat-value" id="adm-kpi-reg" style="color:#a78bfa;">0</div></div>
+          <div class="stat-card" style="padding:22px;"><div class="stat-title">İmzalanmış Müqavilə</div><div class="stat-value" id="adm-kpi-contracts" style="color:#10b981;">0</div></div>
+          <div class="stat-card" style="padding:22px;"><div class="stat-title">Konversiya (%)</div><div class="stat-value" id="adm-kpi-conv" style="color:#ec4899;">0%</div></div>
+          <div class="stat-card" style="padding:22px;"><div class="stat-title">İtirilmiş (Lost)</div><div class="stat-value" id="adm-kpi-lost" style="color:#ef4444;">0</div></div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap:20px;">
+          <div class="adm-card">
+            <h4 style="margin-bottom:16px; font-weight:800;"><i class="fas fa-bullhorn" style="color:#ec4899; margin-right:8px;"></i> Mənbələr üzrə Müraciətlər</h4>
+            <div id="adm-chart-sources"></div>
+          </div>
+          <div class="adm-card">
+            <h4 style="margin-bottom:16px; font-weight:800;"><i class="fas fa-school" style="color:#3b82f6; margin-right:8px;"></i> Müəssisə / Filial / Bölmə üzrə Tələb</h4>
+            <div id="adm-chart-branches"></div>
+          </div>
+          <div class="adm-card">
+            <h4 style="margin-bottom:16px; font-weight:800;"><i class="fas fa-times-circle" style="color:#ef4444; margin-right:8px;"></i> İtki Səbəbləri (Lost)</h4>
+            <div id="adm-chart-lost"></div>
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <h4 style="margin-bottom:14px; font-weight:800;"><i class="fas fa-clock" style="color:#f59e0b; margin-right:8px;"></i> Gözləyən Follow-up-lar</h4>
+          <div id="adm-pending-followups"></div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 2: LEADS LIST & PIPELINE -->
+      <div id="adm-sub-list" style="display:none;">
+        <div class="adm-card" style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+          <input type="text" id="adm-search" class="adm-input" placeholder="Valideyn adı, telefon, şagird və ya müqavilə №..." oninput="admRenderList()" style="flex:1; min-width:240px;">
+          <select id="adm-list-status" class="adm-select" style="width:210px;" onchange="admRenderList()">
+            <option value="all">Bütün Statuslar</option>
+          </select>
+          <select id="adm-list-branch" class="adm-select" style="width:170px;" onchange="admRenderList()">
+            <option value="all">Bütün Filiallar</option>
+            <option value="Nərimanov">Nərimanov</option>
+            <option value="Gənclik">Gənclik</option>
+            <option value="Montessori">Montessori</option>
+            <option value="Zümrüd">Zümrüd</option>
+          </select>
+          <button class="adm-tab-btn active" onclick="admSwitchSubTab('create')"><i class="fas fa-plus"></i> Yeni Lead</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ID / Tarix</th>
+                <th>Valideyn & Şagird(lər)</th>
+                <th>Telefon</th>
+                <th>Müəssisə / Filial / Bölmə</th>
+                <th>Lead Source (İlk Mənbə)</th>
+                <th>Daxilolma Kanalı</th>
+                <th>Görüş / Follow-up</th>
+                <th>Status</th>
+                <th>Müqavilə</th>
+                <th>Əməliyyat</th>
+              </tr>
+            </thead>
+            <tbody id="adm-leads-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 3: NEW LEAD REGISTRATION FORM -->
+      <div id="adm-sub-create" style="display:none;">
+        <div id="adm-dup-banner" class="adm-dup-banner"></div>
+
+        <form id="adm-create-form" onsubmit="admSubmitNewLead(event)">
+          <input type="hidden" id="adm-merge-lead-id" value="">
+
+          <div class="adm-card">
+            <h4 style="margin-bottom:16px; color:#ec4899; font-weight:800;"><i class="fas fa-user"></i> 1. Valideyn Məlumatları</h4>
+            <div class="adm-form-grid">
+              <div class="adm-field"><label>Ad <span class="req">*</span></label><input type="text" id="adm-p-fname" class="adm-input" required placeholder="Məs: Aynur"></div>
+              <div class="adm-field"><label>Soyad <span class="req">*</span></label><input type="text" id="adm-p-lname" class="adm-input" required placeholder="Məs: Məmmədova"></div>
+              <div class="adm-field"><label>Əlaqə Nömrəsi <span class="req">*</span></label><input type="tel" id="adm-p-phone" class="adm-input" required placeholder="+994 50 123 45 67" oninput="admCheckDuplicatePhone(this.value)"></div>
+              <div class="adm-field"><label>Əlavə Telefon</label><input type="tel" id="adm-p-phone2" class="adm-input" placeholder="Seçimə bağlı"></div>
+              <div class="adm-field"><label>E-mail</label><input type="email" id="adm-p-email" class="adm-input" placeholder="Seçimə bağlı"></div>
+              <div class="adm-field"><label>CRM-ə Daxilolma Kanalı <span class="req">*</span></label>
+                <select id="adm-entry-channel" class="adm-select" required>
+                  <option value="Resepsion (şəxsən)">Resepsion (şəxsən)</option>
+                  <option value="Telefon zəngi / WhatsApp">Telefon zəngi / WhatsApp</option>
+                  <option value="Veb-forma (avtomatik)">Veb-forma (avtomatik)</option>
+                  <option value="Tədbir / Açıq qapı">Tədbir / Açıq qapı</option>
+                  <option value="Digər">Digər</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="adm-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <h4 style="color:#38bdf8; font-weight:800;"><i class="fas fa-child"></i> 2. Şagird Məlumatları (Bir valideynə bir neçə uşaq)</h4>
+              <button type="button" class="btn-view" onclick="admAddStudentRow()" style="padding:8px 14px; font-size:0.8rem;"><i class="fas fa-plus"></i> Şagird əlavə et</button>
+            </div>
+            <div id="adm-students-container"></div>
+          </div>
+
+          <div class="adm-card">
+            <h4 style="margin-bottom:16px; color:#a78bfa; font-weight:800;"><i class="fas fa-graduation-cap"></i> 3. Maraqlanılan Təhsil Seçimi</h4>
+            <div class="adm-form-grid" style="margin-bottom:16px;">
+              <div class="adm-field"><label>Müəssisə <span class="req">*</span></label>
+                <select id="adm-inst" class="adm-select" required onchange="admUpdateBranchOptions()">
+                  <option value="Evrika Liseyi">Evrika Liseyi</option>
+                  <option value="Montessori Academy">Montessori Academy</option>
+                  <option value="Victory Colleges">Victory Colleges</option>
+                  <option value="Zümrüd Klubu">Zümrüd Klubu</option>
+                </select>
+              </div>
+              <div class="adm-field"><label>Filial <span class="req">*</span></label>
+                <select id="adm-branch" class="adm-select" required></select>
+              </div>
+              <div class="adm-field"><label>Sinif / Qrup</label>
+                <input type="text" id="adm-grade" class="adm-input" placeholder="Məs: 1-ci sinif, Məktəbəqədər, Orta qrup">
+              </div>
+            </div>
+            <div class="adm-field">
+              <label>Maraqlanılan Bölmə və Proqramlar (Çoxseçimli) <span class="req">*</span></label>
+              <div class="adm-chips" id="adm-interests-chips"></div>
+            </div>
+          </div>
+
+          <div class="adm-card">
+            <h4 style="margin-bottom:10px; color:#f59e0b; font-weight:800;"><i class="fas fa-bullhorn"></i> 4. Lead Source — Məlumat Mənbəyi (Çoxseçimli, məcburi) <span style="color:#ef4444;">*</span></h4>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;">Valideynin Evrika haqqında məlumatı haradan əldə etdiyini seçin (CRM daxilolma kanalından ayrıdır):</p>
+            <div class="adm-chips" id="adm-sources-chips"></div>
+          </div>
+
+          <div class="adm-card">
+            <h4 style="margin-bottom:16px; color:#10b981; font-weight:800;"><i class="fas fa-handshake"></i> 5. Görüş & Follow-up Məlumatları</h4>
+            <div class="adm-form-grid">
+              <div class="adm-field"><label>Valideyni Qarşılayan Əməkdaş</label><input type="text" id="adm-greeter" class="adm-input" placeholder="Ad, Soyad"></div>
+              <div class="adm-field"><label>Görüş Tarixi / Saatı</label><input type="datetime-local" id="adm-meeting-date" class="adm-input"></div>
+              <div class="adm-field"><label>Görüşün Nəticəsi</label>
+                <select id="adm-meeting-result" class="adm-select">
+                  <option value="">Seçin...</option>
+                  <option value="Ətraflı məlumat verildi">Ətraflı məlumat verildi</option>
+                  <option value="Tanışlıq turu keçirildi">Tanışlıq turu keçirildi</option>
+                  <option value="Əlavə görüş təyin edildi">Əlavə görüş təyin edildi</option>
+                  <option value="Qeydiyyata maraq göstərdi">Qeydiyyata maraq göstərdi</option>
+                  <option value="Qərar üçün vaxt istədi">Qərar üçün vaxt istədi</option>
+                  <option value="Maraqlı olmadığını bildirdi">Maraqlı olmadığını bildirdi</option>
+                  <option value="Digər">Digər</option>
+                </select>
+              </div>
+              <div class="adm-field"><label>Növbəti Follow-up Tarixi</label><input type="date" id="adm-followup-date" class="adm-input"></div>
+              <div class="adm-field"><label>Follow-up Məsul Əməkdaş</label><input type="text" id="adm-followup-owner" class="adm-input" placeholder="Məsul şəxs"></div>
+              <div class="adm-field"><label>İlkin Status</label>
+                <select id="adm-init-status" class="adm-select"></select>
+              </div>
+            </div>
+            <div class="adm-field" style="margin-top:14px;">
+              <label>Əlavə Qeyd</label>
+              <textarea id="adm-notes" class="adm-textarea" rows="2" placeholder="Görüş və ya valideyn istəkləri haqqında qeyd..."></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; justify-content:flex-end;">
+            <button type="button" class="btn-view" onclick="admResetCreateForm()">Təmizlə</button>
+            <button type="submit" class="adm-tab-btn active" style="padding:14px 28px; font-size:0.95rem;"><i class="fas fa-save"></i> Müraciəti Qeydiyyata Al</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ADMISSION LEAD PROFILE / CONTRACT / AUDIT MODAL -->
+    <div id="admission-lead-modal" class="modal-overlay" onclick="if(event.target===this) admCloseModal()">
+      <div class="modal" style="max-width:980px; width:95%; max-height:92vh; overflow-y:auto;">
+        <div class="modal-header">
+          <h3 id="adm-modal-title">Lead Profili</h3>
+          <button class="modal-close" onclick="admCloseModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="adm-modal-body" style="display:grid; gap:18px;"></div>
+      </div>
     </div>
 
     <div id="view-apps" class="content" style="display: none;">
@@ -2074,7 +2399,8 @@ fbq('track', 'PageView');
         'hr': 'hr123',
         'finance': 'fin123',
         'site': 'site123',
-        'exam': 'exam123'
+        'exam': 'exam123',
+        'admission': 'admission123'
     };
     let MODULE_PASSORDS = savedPass ? Object.assign({}, defaultModulePasswords, JSON.parse(savedPass)) : Object.assign({}, defaultModulePasswords);
     let _adminPassDbId = 6;
@@ -2206,6 +2532,7 @@ fbq('track', 'PageView');
         const input = document.getElementById('hub-pass-input');
         
         const config = {
+            'admission': { name: 'ADMISSION LEAD', icon: 'fa-user-plus', color: '#ec4899' },
             'hr': { name: 'HR PANEL', icon: 'fa-user-tie', color: '#3b82f6' },
             'finance': { name: 'FİNANS PANEL', icon: 'fa-chart-line', color: '#10b981' },
             'site': { name: 'SAYT İDARƏETMƏ', icon: 'fa-magic', color: '#f59e0b' },
@@ -2306,7 +2633,7 @@ fbq('track', 'PageView');
             window.selectedCrmBranch = 'all';
             const kuponBranchSel = document.getElementById('filter-kupon-branch');
             if (kuponBranchSel) kuponBranchSel.value = 'all';
-            const startTabs = { 'hr':'hr-panel', 'finance':'finance', 'site':'ugurlar', 'exam':'exam-results' };
+            const startTabs = { 'admission':'admission-leads', 'hr':'hr-panel', 'finance':'finance', 'site':'ugurlar', 'exam':'exam-results' };
             switchTab(startTabs[mk]);
         }
 
@@ -5380,6 +5707,7 @@ fbq('track', 'PageView');
       if(document.getElementById('view-'+t)) document.getElementById('view-'+t).style.display = 'block';
       const titles = { 
         'dashboard':'Dashboard', 
+        'admission-leads':'Admission Lead — İlkin Müraciət & Qəbul',
         'apps':'Onlayn Müraciətlər', 
         'call-center':'Zəng Müraciətləri (Nexus PBX)',
         'parent-voice':'Valideyn Sorğusu (Sorğu & Rəylər)',
@@ -5407,6 +5735,7 @@ fbq('track', 'PageView');
       document.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
       document.querySelectorAll(`.sb-link[onclick="switchTab('${t}')"]`).forEach(l => l.classList.add('active'));
 
+      if(t==='admission-leads') loadAdmissionLeads();
       if(t==='hr-panel') renderVacancyApps();
       if(t==='apps') renderApps();
       if(t==='events' && typeof window.renderEventsTable==='function') window.renderEventsTable();
@@ -7658,7 +7987,739 @@ fbq('track', 'PageView');
             document.body.removeChild(link);
         }
 
+    // =========================================================================
+    // ADMISSION LEAD MODULE (EVRIKA CRM)
+    // =========================================================================
+    (function initAdmissionModule() {
+        const ADM_API = 'https://evrika-api.yusifliqezenfer90.workers.dev/api';
 
+        const ADM_SOURCES = [
+            'Birbaşa müraciət (şəxsən gəlmə)',
+            'Instagram (orqanik)',
+            'Instagram Ads',
+            'Facebook (orqanik)',
+            'Facebook Ads',
+            'Google Search',
+            'Google Ads',
+            'Rəsmi veb-sayt',
+            'WhatsApp / Telefon zəngi',
+            'Mövcud valideynin tövsiyəsi',
+            'Tanış / qohum tövsiyəsi',
+            'Tədbir / sərgi / açıq qapı günü',
+            'Digər'
+        ];
+
+        const ADM_INTERESTS = [
+            'Azərbaycan bölməsi',
+            'Türk bölməsi',
+            'Çin bölməsi',
+            'Rus bölməsi',
+            'İngilis bölməsi',
+            'Montessori',
+            'İbtidai təhsil',
+            'Orta təhsil',
+            'Yuxarı siniflər',
+            'Məktəbəqədər / Bağça'
+        ];
+
+        const ADM_STATUSES = [
+            'Yeni Lead',
+            'Əlaqə yaradılıb',
+            'Görüş təyin edilib',
+            'Görüş keçirilib',
+            'Follow-up',
+            'Qeydiyyat qərarı',
+            'Qeydiyyat prosesi',
+            'Müqavilə gözləmədə',
+            'Müqavilə imzalanıb',
+            'Qeydiyyat tamamlandı',
+            'Lost / Maraqlı deyil'
+        ];
+
+        const ADM_LOST_REASONS = [
+            'Qiymət',
+            'Məsafə',
+            'Başqa müəssisənin seçilməsi',
+            'Proqramın uyğun olmaması',
+            'Əlaqə yaratmaq mümkün olmaması',
+            'Digər'
+        ];
+
+        const ADM_BRANCH_MAP = {
+            'Evrika Liseyi': ['Nərimanov', 'Gənclik'],
+            'Montessori Academy': ['Montessori'],
+            'Victory Colleges': ['Nərimanov', 'Gənclik'],
+            'Zümrüd Klubu': ['Zümrüd']
+        };
+
+        let admLeads = [];
+        let admPeriod = 'all';
+        let admInitialized = false;
+
+        function esc(str) {
+            return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        }
+
+        function getActor() {
+            const name = document.getElementById('adm-actor-name')?.value?.trim() || localStorage.getItem('evrika_adm_actor_name') || 'Qəbul Əməkdaşı';
+            const role = document.getElementById('adm-actor-role')?.value || localStorage.getItem('evrika_adm_actor_role') || 'Qəbul-qeydiyyat';
+            return { name, role };
+        }
+
+        window.admSaveActor = () => {
+            const name = document.getElementById('adm-actor-name')?.value?.trim() || 'Qəbul Əməkdaşı';
+            const role = document.getElementById('adm-actor-role')?.value || 'Qəbul-qeydiyyat';
+            localStorage.setItem('evrika_adm_actor_name', name);
+            localStorage.setItem('evrika_adm_actor_role', role);
+        };
+
+        function setupAdmissionUI() {
+            if (admInitialized) return;
+            admInitialized = true;
+
+            const savedName = localStorage.getItem('evrika_adm_actor_name');
+            const savedRole = localStorage.getItem('evrika_adm_actor_role');
+            if (savedName && document.getElementById('adm-actor-name')) document.getElementById('adm-actor-name').value = savedName;
+            if (savedRole && document.getElementById('adm-actor-role')) document.getElementById('adm-actor-role').value = savedRole;
+
+            // Populate chips
+            const srcBox = document.getElementById('adm-sources-chips');
+            if (srcBox) {
+                srcBox.innerHTML = ADM_SOURCES.map(s => `
+                    <label class="adm-chip" onclick="this.classList.toggle('selected', this.querySelector('input').checked)">
+                        <input type="checkbox" name="adm_source" value="${esc(s)}"> ${esc(s)}
+                    </label>
+                `).join('');
+            }
+
+            const intBox = document.getElementById('adm-interests-chips');
+            if (intBox) {
+                intBox.innerHTML = ADM_INTERESTS.map(i => `
+                    <label class="adm-chip" onclick="this.classList.toggle('selected', this.querySelector('input').checked)">
+                        <input type="checkbox" name="adm_interest" value="${esc(i)}"> ${esc(i)}
+                    </label>
+                `).join('');
+            }
+
+            // Populate status selects
+            ['adm-f-status', 'adm-list-status', 'adm-init-status'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const keepFirst = id !== 'adm-init-status';
+                el.innerHTML = (keepFirst ? '<option value="all">Bütün Statuslar</option>' : '') +
+                    ADM_STATUSES.map(st => `<option value="${esc(st)}">${esc(st)}</option>`).join('');
+            });
+
+            // Populate source filter
+            const fSrc = document.getElementById('adm-f-source');
+            if (fSrc) {
+                fSrc.innerHTML = '<option value="all">Hamısı</option>' + ADM_SOURCES.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+            }
+
+            admUpdateBranchOptions();
+            admAddStudentRow();
+        }
+
+        window.admUpdateBranchOptions = () => {
+            const inst = document.getElementById('adm-inst')?.value || 'Evrika Liseyi';
+            const brSel = document.getElementById('adm-branch');
+            if (!brSel) return;
+            const list = ADM_BRANCH_MAP[inst] || ['Nərimanov', 'Gənclik'];
+            brSel.innerHTML = list.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
+        };
+
+        window.admAddStudentRow = (data = {}) => {
+            const c = document.getElementById('adm-students-container');
+            if (!c) return;
+            const row = document.createElement('div');
+            row.className = 'adm-student-row';
+            row.innerHTML = `
+                <div class="adm-field"><label>Şagirdin Adı <span class="req">*</span></label><input type="text" class="adm-input adm-st-fname" required value="${esc(data.first_name || '')}" placeholder="Ad"></div>
+                <div class="adm-field"><label>Şagirdin Soyadı</label><input type="text" class="adm-input adm-st-lname" value="${esc(data.last_name || '')}" placeholder="Soyad"></div>
+                <div class="adm-field"><label>Doğum tarixi / Yaşı</label><input type="text" class="adm-input adm-st-age" value="${esc(data.age_or_dob || '')}" placeholder="Məs: 7 yaş / 2019"></div>
+                <button type="button" class="btn-view" onclick="this.parentElement.remove()" style="padding:10px; justify-content:center; color:#ef4444;" title="Sil"><i class="fas fa-trash"></i></button>
+            `;
+            c.appendChild(row);
+        };
+
+        window.admSwitchSubTab = (sub) => {
+            ['dashboard', 'list', 'create'].forEach(k => {
+                const el = document.getElementById('adm-sub-' + k);
+                const btn = document.getElementById('adm-btn-' + k);
+                if (el) el.style.display = (k === sub ? 'block' : 'none');
+                if (btn) btn.classList.toggle('active', k === sub);
+            });
+            if (sub === 'dashboard') admRenderDashboard();
+            if (sub === 'list') admRenderList();
+        };
+
+        window.loadAdmissionLeads = async () => {
+            setupAdmissionUI();
+            try {
+                const res = await fetch(`${ADM_API}/admission-leads`, { cache: 'no-store' });
+                if (res.ok) {
+                    admLeads = await res.json();
+                }
+            } catch (e) {
+                console.warn('Admission leads fetch error:', e);
+            }
+            const newCount = admLeads.filter(l => (l.status || 'Yeni Lead') === 'Yeni Lead').length;
+            const badge = document.getElementById('new-admission-leads-badge');
+            if (badge) {
+                badge.innerText = newCount;
+                badge.style.display = newCount > 0 ? 'inline-block' : 'none';
+            }
+            const listCount = document.getElementById('adm-list-count');
+            if (listCount) listCount.innerText = admLeads.length;
+
+            admRenderDashboard();
+            admRenderList();
+        };
+
+        window.admCheckDuplicatePhone = (val) => {
+            const digits = (val || '').replace(/\D/g, '').slice(-9);
+            const banner = document.getElementById('adm-dup-banner');
+            if (!banner) return;
+            if (digits.length < 7) {
+                banner.style.display = 'none';
+                document.getElementById('adm-merge-lead-id').value = '';
+                return;
+            }
+            const match = admLeads.find(l => (l.parent_phone || '').replace(/\D/g, '').endsWith(digits));
+            if (match) {
+                banner.style.display = 'block';
+                banner.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Təkrar müraciət aşkarlandı!</strong> Bu nömrə ilə mövcud profil var:
+                            <strong>${esc(match.parent_name)}</strong> (${esc(match.parent_phone)}) — Status: <em>${esc(match.status)}</em>.
+                            Yeni profil yaratmaq əvəzinə mövcud profilə yeni müraciət hadisəsi kimi əlavə edə bilərsiniz (ilk mənbə qorunacaq).
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <button type="button" class="btn-view" style="padding:7px 12px; background:#f59e0b; color:#000;" onclick="admSelectMergeLead(${match.id})">Mövcud Profilə Bağla</button>
+                            <button type="button" class="btn-view" style="padding:7px 12px;" onclick="admOpenModal(${match.id})">Profilə Bax</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                banner.style.display = 'none';
+                document.getElementById('adm-merge-lead-id').value = '';
+            }
+        };
+
+        window.admSelectMergeLead = (id) => {
+            document.getElementById('adm-merge-lead-id').value = id;
+            const match = admLeads.find(l => l.id == id);
+            if (match) {
+                const parts = (match.parent_name || '').split(' ');
+                document.getElementById('adm-p-fname').value = match.parent_first_name || parts[0] || '';
+                document.getElementById('adm-p-lname').value = match.parent_last_name || parts.slice(1).join(' ') || '';
+                document.getElementById('adm-p-email').value = match.parent_email || '';
+                document.getElementById('adm-p-phone2').value = match.parent_phone2 || '';
+                const banner = document.getElementById('adm-dup-banner');
+                if (banner) {
+                    banner.innerHTML = `<i class="fas fa-link"></i> <strong>Mövcud profil seçildi (#${id} — ${esc(match.parent_name)}).</strong> Formu göndərdikdə bu müraciət yeni hadisə kimi əlavə olunacaq, ilk mənbə və tarixçə qorunacaq. <button type="button" class="btn-view" style="padding:4px 10px; margin-left:10px;" onclick="document.getElementById('adm-merge-lead-id').value=''; admCheckDuplicatePhone(document.getElementById('adm-p-phone').value);">Ləğv et</button>`;
+                }
+            }
+        };
+
+        window.admResetCreateForm = () => {
+            document.getElementById('adm-create-form')?.reset();
+            document.getElementById('adm-merge-lead-id').value = '';
+            document.getElementById('adm-dup-banner').style.display = 'none';
+            document.querySelectorAll('#adm-sources-chips .adm-chip, #adm-interests-chips .adm-chip').forEach(c => {
+                c.classList.remove('selected');
+                const inp = c.querySelector('input');
+                if (inp) inp.checked = false;
+            });
+            document.getElementById('adm-students-container').innerHTML = '';
+            admAddStudentRow();
+            admUpdateBranchOptions();
+        };
+
+        window.admSubmitNewLead = async (e) => {
+            e.preventDefault();
+            const sources = Array.from(document.querySelectorAll('input[name="adm_source"]:checked')).map(x => x.value);
+            const interests = Array.from(document.querySelectorAll('input[name="adm_interest"]:checked')).map(x => x.value);
+            if (sources.length === 0) {
+                alert('Zəhmət olmasa ən azı bir Lead Source (Məlumat mənbəyi) seçin!');
+                return;
+            }
+            if (interests.length === 0) {
+                alert('Zəhmət olmasa ən azı bir maraqlanılan bölmə/proqram seçin!');
+                return;
+            }
+
+            const students = Array.from(document.querySelectorAll('#adm-students-container .adm-student-row')).map(row => ({
+                first_name: row.querySelector('.adm-st-fname')?.value?.trim() || '',
+                last_name: row.querySelector('.adm-st-lname')?.value?.trim() || '',
+                age_or_dob: row.querySelector('.adm-st-age')?.value?.trim() || ''
+            })).filter(s => s.first_name);
+
+            const actor = getActor();
+            const fname = document.getElementById('adm-p-fname').value.trim();
+            const lname = document.getElementById('adm-p-lname').value.trim();
+            const phone = document.getElementById('adm-p-phone').value.trim();
+            const mergeId = document.getElementById('adm-merge-lead-id').value;
+
+            const newEvent = {
+                date: new Date().toISOString(),
+                entry_channel: document.getElementById('adm-entry-channel').value,
+                sources: sources,
+                interests: interests,
+                institution: document.getElementById('adm-inst').value,
+                branch: document.getElementById('adm-branch').value,
+                grade: document.getElementById('adm-grade').value.trim(),
+                greeter_staff: document.getElementById('adm-greeter').value.trim(),
+                meeting_date: document.getElementById('adm-meeting-date').value,
+                meeting_result: document.getElementById('adm-meeting-result').value,
+                notes: document.getElementById('adm-notes').value.trim(),
+                actor_name: actor.name
+            };
+
+            if (mergeId) {
+                const existing = admLeads.find(l => l.id == mergeId);
+                if (existing) {
+                    const updatedPayload = Object.assign({}, existing.payload || existing);
+                    updatedPayload.students = [...(updatedPayload.students || []), ...students];
+                    updatedPayload.inquiry_history = [...(updatedPayload.inquiry_history || []), newEvent];
+                    // İlk mənbə (first_sources) toxunulmur! Yeni mənbələr əlavə tarixçədə saxlanır
+                    updatedPayload.all_sources = Array.from(new Set([...(updatedPayload.all_sources || updatedPayload.first_sources || []), ...sources]));
+                    updatedPayload.follow_up_date = document.getElementById('adm-followup-date').value || updatedPayload.follow_up_date;
+                    updatedPayload.follow_up_owner = document.getElementById('adm-followup-owner').value.trim() || updatedPayload.follow_up_owner;
+                    updatedPayload.updated_by = actor.name;
+                    updatedPayload.updated_by_role = actor.role;
+
+                    await fetch(`${ADM_API}/admission-leads?id=${mergeId}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ payload: updatedPayload, actor_name: actor.name, actor_role: actor.role })
+                    });
+                    admResetCreateForm();
+                    await loadAdmissionLeads();
+                    admSwitchSubTab('list');
+                    return;
+                }
+            }
+
+            const payload = {
+                parent_first_name: fname,
+                parent_last_name: lname,
+                parent_name: `${fname} ${lname}`.trim(),
+                parent_phone: phone,
+                parent_phone2: document.getElementById('adm-p-phone2').value.trim(),
+                parent_email: document.getElementById('adm-p-email').value.trim(),
+                students: students,
+                entry_channel: newEvent.entry_channel,
+                first_sources: sources,
+                all_sources: sources,
+                interest_institution: newEvent.institution,
+                interest_branch: newEvent.branch,
+                interest_sections: interests,
+                interest_grade: newEvent.grade,
+                greeter_staff: newEvent.greeter_staff,
+                meeting_date: newEvent.meeting_date,
+                meeting_result: newEvent.meeting_result,
+                follow_up_date: document.getElementById('adm-followup-date').value,
+                follow_up_owner: document.getElementById('adm-followup-owner').value.trim(),
+                notes: newEvent.notes,
+                status: document.getElementById('adm-init-status').value || 'Yeni Lead',
+                lost_reason: '',
+                contract_number: '',
+                contract_date: '',
+                contract_status: '',
+                contract_staff: '',
+                actual_institution: '',
+                actual_branch: '',
+                actual_section: '',
+                actual_grade: '',
+                created_by: actor.name,
+                created_by_role: actor.role,
+                inquiry_history: [newEvent]
+            };
+
+            const res = await fetch(`${ADM_API}/admission-leads`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ payload, actor_name: actor.name, actor_role: actor.role })
+            });
+
+            if (res.ok) {
+                admResetCreateForm();
+                await loadAdmissionLeads();
+                admSwitchSubTab('list');
+            } else {
+                alert('Xəta baş verdi. Zəhmət olmasa yenidən yoxlayın.');
+            }
+        };
+
+        function getFilteredAdmissionLeads() {
+            const from = document.getElementById('adm-f-from')?.value || '';
+            const to = document.getElementById('adm-f-to')?.value || '';
+            const inst = document.getElementById('adm-f-inst')?.value || 'all';
+            const branch = document.getElementById('adm-f-branch')?.value || 'all';
+            const section = document.getElementById('adm-f-section')?.value || 'all';
+            const src = document.getElementById('adm-f-source')?.value || 'all';
+            const st = document.getElementById('adm-f-status')?.value || 'all';
+            const staff = (document.getElementById('adm-f-staff')?.value || '').trim().toLowerCase();
+
+            const now = new Date();
+            return admLeads.filter(l => {
+                const dt = l.created_at ? new Date(l.created_at.replace(' ', 'T') + (l.created_at.includes('Z') ? '' : 'Z')) : new Date();
+                if (admPeriod === 'daily') {
+                    if (dt.toDateString() !== now.toDateString()) return false;
+                } else if (admPeriod === 'weekly') {
+                    if ((now - dt) > 7 * 86400000) return false;
+                } else if (admPeriod === 'monthly') {
+                    if (dt.getMonth() !== now.getMonth() || dt.getFullYear() !== now.getFullYear()) return false;
+                } else if (admPeriod === 'yearly') {
+                    if (dt.getFullYear() !== now.getFullYear()) return false;
+                }
+
+                if (from && dt < new Date(from + 'T00:00:00')) return false;
+                if (to && dt > new Date(to + 'T23:59:59')) return false;
+                if (inst !== 'all' && l.interest_institution !== inst && l.actual_institution !== inst) return false;
+                if (branch !== 'all' && l.interest_branch !== branch && l.actual_branch !== branch) return false;
+                if (section !== 'all' && !(l.interest_sections || []).includes(section) && l.actual_section !== section) return false;
+                if (src !== 'all' && !(l.first_sources || []).includes(src) && !(l.all_sources || []).includes(src)) return false;
+                if (st !== 'all' && l.status !== st) return false;
+                if (staff) {
+                    const hay = `${l.greeter_staff || ''} ${l.created_by || ''} ${l.contract_staff || ''} ${l.follow_up_owner || ''}`.toLowerCase();
+                    if (!hay.includes(staff)) return false;
+                }
+                return true;
+            });
+        }
+
+        window.admSetPeriod = (p, btn) => {
+            admPeriod = p;
+            document.querySelectorAll('[data-period]').forEach(b => b.classList.remove('selected'));
+            if (btn) btn.classList.add('selected');
+            admRenderDashboard();
+        };
+
+        function renderBarChart(elId, mapObj) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            const entries = Object.entries(mapObj).sort((a, b) => b[1] - a[1]);
+            if (entries.length === 0) {
+                el.innerHTML = '<div style="color:var(--text-muted); font-size:0.84rem;">Məlumat yoxdur</div>';
+                return;
+            }
+            const max = Math.max(...entries.map(e => e[1]), 1);
+            el.innerHTML = entries.map(([label, val]) => `
+                <div class="adm-bar-row">
+                    <div class="adm-bar-label" title="${esc(label)}">${esc(label)}</div>
+                    <div class="adm-bar-track"><div class="adm-bar-fill" style="width:${Math.round((val / max) * 100)}%"></div></div>
+                    <div class="adm-bar-val">${val}</div>
+                </div>
+            `).join('');
+        }
+
+        window.admRenderDashboard = () => {
+            const list = getFilteredAdmissionLeads();
+            const total = list.length;
+            const meetings = list.filter(l => l.meeting_result || l.status === 'Görüş keçirilib').length;
+            const followups = list.filter(l => l.status === 'Follow-up' || (l.follow_up_date && !['Müqavilə imzalanıb', 'Qeydiyyat tamamlandı', 'Lost / Maraqlı deyil'].includes(l.status))).length;
+            const regStage = list.filter(l => ['Qeydiyyat qərarı', 'Qeydiyyat prosesi', 'Müqavilə gözləmədə'].includes(l.status)).length;
+            const signed = list.filter(l => l.contract_status === 'İmzalanıb' || ['Müqavilə imzalanıb', 'Qeydiyyat tamamlandı'].includes(l.status)).length;
+            const lost = list.filter(l => l.status === 'Lost / Maraqlı deyil').length;
+            const conv = total > 0 ? Math.round((signed / total) * 100) : 0;
+
+            document.getElementById('adm-kpi-total').innerText = total;
+            document.getElementById('adm-kpi-meetings').innerText = meetings;
+            document.getElementById('adm-kpi-followup').innerText = followups;
+            document.getElementById('adm-kpi-reg').innerText = regStage;
+            document.getElementById('adm-kpi-contracts').innerText = signed;
+            document.getElementById('adm-kpi-conv').innerText = conv + '%';
+            document.getElementById('adm-kpi-lost').innerText = lost;
+
+            const srcMap = {}, brMap = {}, lostMap = {};
+            list.forEach(l => {
+                (l.first_sources || []).forEach(s => { srcMap[s] = (srcMap[s] || 0) + 1; });
+                const brKey = `${l.interest_institution || '-'} / ${l.interest_branch || '-'}`;
+                brMap[brKey] = (brMap[brKey] || 0) + 1;
+                if (l.status === 'Lost / Maraqlı deyil') {
+                    const lr = l.lost_reason || 'Qeyd edilməyib';
+                    lostMap[lr] = (lostMap[lr] || 0) + 1;
+                }
+            });
+
+            renderBarChart('adm-chart-sources', srcMap);
+            renderBarChart('adm-chart-branches', brMap);
+            renderBarChart('adm-chart-lost', lostMap);
+
+            const fuEl = document.getElementById('adm-pending-followups');
+            if (fuEl) {
+                const pending = list.filter(l => l.follow_up_date && !['Müqavilə imzalanıb', 'Qeydiyyat tamamlandı', 'Lost / Maraqlı deyil'].includes(l.status))
+                    .sort((a, b) => (a.follow_up_date || '').localeCompare(b.follow_up_date || ''));
+                if (pending.length === 0) {
+                    fuEl.innerHTML = '<div style="color:var(--text-muted); font-size:0.85rem;">Hazırda gözləyən follow-up yoxdur.</div>';
+                } else {
+                    fuEl.innerHTML = pending.slice(0, 12).map(l => `
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-bottom:1px solid var(--glass-border); gap:10px; flex-wrap:wrap;">
+                            <div><strong>${esc(l.parent_name)}</strong> (${esc(l.parent_phone)}) — <span style="color:var(--text-muted);">${esc(l.interest_branch)} | Məsul: ${esc(l.follow_up_owner || '-')}</span></div>
+                            <div style="display:flex; gap:10px; align-items:center;">
+                                <span class="adm-stage-badge adm-stage-progress">${esc(l.follow_up_date)}</span>
+                                <button class="btn-view" style="padding:6px 12px; font-size:0.78rem;" onclick="admOpenModal(${l.id})">Aç</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        };
+
+        function stageBadgeClass(st) {
+            if (st === 'Yeni Lead') return 'adm-stage-new';
+            if (['Müqavilə imzalanıb', 'Qeydiyyat tamamlandı'].includes(st)) return 'adm-stage-contract';
+            if (st === 'Lost / Maraqlı deyil') return 'adm-stage-lost';
+            return 'adm-stage-progress';
+        }
+
+        window.admRenderList = () => {
+            const tbody = document.getElementById('adm-leads-tbody');
+            if (!tbody) return;
+            const q = (document.getElementById('adm-search')?.value || '').trim().toLowerCase();
+            const stF = document.getElementById('adm-list-status')?.value || 'all';
+            const brF = document.getElementById('adm-list-branch')?.value || 'all';
+
+            const filtered = admLeads.filter(l => {
+                if (stF !== 'all' && l.status !== stF) return false;
+                if (brF !== 'all' && l.interest_branch !== brF && l.actual_branch !== brF) return false;
+                if (q) {
+                    const stNames = (l.students || []).map(s => `${s.first_name} ${s.last_name}`).join(' ');
+                    const hay = `${l.parent_name} ${l.parent_phone} ${stNames} ${l.contract_number || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:40px; color:var(--text-muted);">Müraciət tapılmadı</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(l => {
+                const studentsTxt = (l.students || []).map(s => `${esc(s.first_name)} ${esc(s.last_name || '')} (${esc(s.age_or_dob || '-')})`).join('<br>') || '-';
+                const firstSrc = (l.first_sources || []).join(', ') || '-';
+                const histBadge = (l.inquiry_history || []).length > 1 ? `<span style="background:rgba(245,158,11,0.2); color:#fcd34d; padding:2px 6px; border-radius:6px; font-size:0.7rem; margin-left:4px;">+${l.inquiry_history.length - 1} təkrar</span>` : '';
+                const contractTxt = l.contract_number ? `№ ${esc(l.contract_number)} (${esc(l.contract_status || '-')})` : (l.contract_status || '-');
+
+                return `
+                    <tr>
+                        <td><strong>#${l.id}</strong><br><span style="font-size:0.75rem; color:var(--text-muted);">${esc((l.created_at || '').slice(0, 16))}</span></td>
+                        <td><strong>${esc(l.parent_name)}</strong>${histBadge}<div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">${studentsTxt}</div></td>
+                        <td>${esc(l.parent_phone)}</td>
+                        <td><strong>${esc(l.interest_institution || '-')}</strong> / ${esc(l.interest_branch || '-')}<br><span style="font-size:0.75rem; color:var(--text-muted);">${esc((l.interest_sections || []).join(', '))}</span></td>
+                        <td style="max-width:190px; white-space:normal; font-size:0.8rem;">${esc(firstSrc)}</td>
+                        <td style="font-size:0.8rem;">${esc(l.entry_channel || '-')}</td>
+                        <td style="font-size:0.8rem;">${esc(l.meeting_result || '-')}<br><span style="color:#fcd34d; font-size:0.75rem;">${l.follow_up_date ? 'FU: ' + esc(l.follow_up_date) : ''}</span></td>
+                        <td><span class="adm-stage-badge ${stageBadgeClass(l.status)}">${esc(l.status)}</span></td>
+                        <td style="font-size:0.8rem;">${contractTxt}</td>
+                        <td><button class="btn-view" style="padding:8px 14px; font-size:0.8rem;" onclick="admOpenModal(${l.id})"><i class="fas fa-folder-open"></i> İdarə et</button></td>
+                    </tr>
+                `;
+            }).join('');
+        };
+
+        window.admOpenModal = async (id) => {
+            const lead = admLeads.find(l => l.id == id);
+            if (!lead) return;
+            const modal = document.getElementById('admission-lead-modal');
+            const title = document.getElementById('adm-modal-title');
+            const body = document.getElementById('adm-modal-body');
+
+            title.innerText = `Lead #${lead.id} — ${lead.parent_name}`;
+
+            let auditLogs = [];
+            try {
+                const aRes = await fetch(`${ADM_API}/admission-audit?lead_id=${id}`, { cache: 'no-store' });
+                if (aRes.ok) auditLogs = await aRes.json();
+            } catch (e) {}
+
+            const studentsHtml = (lead.students || []).map((s, idx) =>
+                `<div style="padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.06);">${idx + 1}. <strong>${esc(s.first_name)} ${esc(s.last_name)}</strong> — ${esc(s.age_or_dob || '-')}</div>`
+            ).join('') || 'Şagird əlavə edilməyib';
+
+            const histHtml = (lead.inquiry_history || []).map((h, i) => `
+                <div style="padding:8px 12px; background:rgba(255,255,255,0.03); border-radius:10px; margin-bottom:6px; font-size:0.82rem;">
+                    <strong>#${i + 1} (${esc((h.date || '').slice(0, 16))})</strong> — Kanal: ${esc(h.entry_channel)} | Mənbə: ${esc((h.sources || []).join(', '))} | Maraq: ${esc((h.interests || []).join(', '))}
+                </div>
+            `).join('');
+
+            const auditHtml = auditLogs.length ? auditLogs.map(a => `
+                <div style="padding:7px 10px; border-bottom:1px solid rgba(255,255,255,0.05); font-size:0.78rem; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                    <span><strong>${esc(a.actor_name)}</strong> (${esc(a.actor_role || '-')}) — <em>${esc(a.action)}</em>: <code>${esc(a.field_name)}</code> [${esc(a.old_value)} → <strong>${esc(a.new_value)}</strong>]</span>
+                    <span style="color:var(--text-muted);">${esc(a.created_at)}</span>
+                </div>
+            `).join('') : '<div style="color:var(--text-muted); font-size:0.82rem;">Audit qeydi yoxdur.</div>';
+
+            body.innerHTML = `
+                <div class="data-group">
+                    <h4>1. Valideyn, Şagirdlər & İlkin Maraq (Qorunur)</h4>
+                    <div class="data-grid">
+                        <div class="data-item"><span class="data-label">Valideyn</span><span class="data-value">${esc(lead.parent_name)}</span></div>
+                        <div class="data-item"><span class="data-label">Telefon / Əlavə / Email</span><span class="data-value">${esc(lead.parent_phone)} ${lead.parent_phone2 ? '| ' + esc(lead.parent_phone2) : ''} ${lead.parent_email ? '| ' + esc(lead.parent_email) : ''}</span></div>
+                        <div class="data-item"><span class="data-label">İlk Mənbə (Lead Source)</span><span class="data-value">${esc((lead.first_sources || []).join(', '))}</span></div>
+                        <div class="data-item"><span class="data-label">Daxilolma Kanalı & Yaradan</span><span class="data-value">${esc(lead.entry_channel)} (${esc(lead.created_by || '-')})</span></div>
+                        <div class="data-item"><span class="data-label">İlkin Maraq Seçimi</span><span class="data-value">${esc(lead.interest_institution)} / ${esc(lead.interest_branch)} — ${esc((lead.interest_sections || []).join(', '))} (${esc(lead.interest_grade || '-')})</span></div>
+                    </div>
+                    <div style="margin-top:12px;">
+                        <span class="data-label">Şagird(lər)</span>
+                        <div style="margin-top:4px; font-size:0.88rem;">${studentsHtml}</div>
+                    </div>
+                </div>
+
+                <div class="data-group">
+                    <h4>2. Mənbə & Müraciət Tarixçəsi</h4>
+                    ${histHtml || '<div style="font-size:0.82rem; color:var(--text-muted);">Tarixçə yoxdur</div>'}
+                </div>
+
+                <div class="data-group">
+                    <h4>3. Status, Görüş & Follow-up Yeniləmə</h4>
+                    <div class="adm-form-grid">
+                        <div class="adm-field"><label>Müraciət Statusu</label>
+                            <select id="adm-m-status" class="adm-select" onchange="document.getElementById('adm-m-lost-wrap').style.display=(this.value==='Lost / Maraqlı deyil'?'flex':'none')">
+                                ${ADM_STATUSES.map(st => `<option value="${esc(st)}" ${lead.status === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="adm-field" id="adm-m-lost-wrap" style="display:${lead.status === 'Lost / Maraqlı deyil' ? 'flex' : 'none'};"><label>İtki Səbəbi (Lost)</label>
+                            <select id="adm-m-lost" class="adm-select">
+                                <option value="">Seçin...</option>
+                                ${ADM_LOST_REASONS.map(r => `<option value="${esc(r)}" ${lead.lost_reason === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="adm-field"><label>Qarşılayan Əməkdaş</label><input type="text" id="adm-m-greeter" class="adm-input" value="${esc(lead.greeter_staff || '')}"></div>
+                        <div class="adm-field"><label>Görüş Nəticəsi</label><input type="text" id="adm-m-mres" class="adm-input" value="${esc(lead.meeting_result || '')}"></div>
+                        <div class="adm-field"><label>Növbəti Follow-up Tarixi</label><input type="date" id="adm-m-fudate" class="adm-input" value="${esc(lead.follow_up_date || '')}"></div>
+                        <div class="adm-field"><label>Follow-up Məsul</label><input type="text" id="adm-m-fuowner" class="adm-input" value="${esc(lead.follow_up_owner || '')}"></div>
+                    </div>
+                </div>
+
+                <div class="data-group">
+                    <h4>4. Müqavilə Mərhələsi (Contract Management — Kağız müqavilənin CRM qeydiyyatı)</h4>
+                    <div class="adm-form-grid">
+                        <div class="adm-field"><label>Faktiki Müəssisə</label><input type="text" id="adm-m-act-inst" class="adm-input" value="${esc(lead.actual_institution || lead.interest_institution || '')}"></div>
+                        <div class="adm-field"><label>Faktiki Filial</label><input type="text" id="adm-m-act-branch" class="adm-input" value="${esc(lead.actual_branch || lead.interest_branch || '')}"></div>
+                        <div class="adm-field"><label>Faktiki Bölmə</label><input type="text" id="adm-m-act-sec" class="adm-input" value="${esc(lead.actual_section || (lead.interest_sections || [])[0] || '')}"></div>
+                        <div class="adm-field"><label>Faktiki Sinif / Qrup</label><input type="text" id="adm-m-act-grade" class="adm-input" value="${esc(lead.actual_grade || lead.interest_grade || '')}"></div>
+                        <div class="adm-field"><label>Müqavilə Nömrəsi</label><input type="text" id="adm-m-cnum" class="adm-input" value="${esc(lead.contract_number || '')}" placeholder="Məs: EVR-2026-001"></div>
+                        <div class="adm-field"><label>Bağlanma Tarixi</label><input type="date" id="adm-m-cdate" class="adm-input" value="${esc(lead.contract_date || '')}"></div>
+                        <div class="adm-field"><label>Müqavilə Statusu</label>
+                            <select id="adm-m-cstatus" class="adm-select">
+                                <option value="">Seçilməyib</option>
+                                <option value="Gözləmədə" ${lead.contract_status === 'Gözləmədə' ? 'selected' : ''}>Gözləmədə</option>
+                                <option value="İmzalanıb" ${lead.contract_status === 'İmzalanıb' ? 'selected' : ''}>İmzalanıb</option>
+                                <option value="İmtina edilib" ${lead.contract_status === 'İmtina edilib' ? 'selected' : ''}>İmtina edilib</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; gap:12px;">
+                    <button class="btn-view" onclick="admCloseModal()">Bağla</button>
+                    <button class="adm-tab-btn active" onclick="admSaveModal(${lead.id})"><i class="fas fa-save"></i> Dəyişiklikləri Yadda Saxla</button>
+                </div>
+
+                <div class="data-group">
+                    <h4>5. Audit Tarixçəsi (Audit Log)</h4>
+                    <div style="max-height:220px; overflow-y:auto;">${auditHtml}</div>
+                </div>
+            `;
+
+            modal.classList.add('active');
+        };
+
+        window.admCloseModal = () => {
+            document.getElementById('admission-lead-modal')?.classList.remove('active');
+        };
+
+        window.admSaveModal = async (id) => {
+            const lead = admLeads.find(l => l.id == id);
+            if (!lead) return;
+            const actor = getActor();
+
+            const status = document.getElementById('adm-m-status').value;
+            const lostReason = document.getElementById('adm-m-lost').value;
+            if (status === 'Lost / Maraqlı deyil' && !lostReason) {
+                alert('Lost statusu seçildikdə itki səbəbini qeyd etmək məcburidir!');
+                return;
+            }
+
+            const cStatus = document.getElementById('adm-m-cstatus').value;
+            const updated = Object.assign({}, lead.payload || lead);
+            updated.status = status;
+            updated.lost_reason = lostReason;
+            updated.greeter_staff = document.getElementById('adm-m-greeter').value.trim();
+            updated.meeting_result = document.getElementById('adm-m-mres').value.trim();
+            updated.follow_up_date = document.getElementById('adm-m-fudate').value;
+            updated.follow_up_owner = document.getElementById('adm-m-fuowner').value.trim();
+
+            updated.actual_institution = document.getElementById('adm-m-act-inst').value.trim();
+            updated.actual_branch = document.getElementById('adm-m-act-branch').value.trim();
+            updated.actual_section = document.getElementById('adm-m-act-sec').value.trim();
+            updated.actual_grade = document.getElementById('adm-m-act-grade').value.trim();
+            updated.contract_number = document.getElementById('adm-m-cnum').value.trim();
+            updated.contract_date = document.getElementById('adm-m-cdate').value;
+            updated.contract_status = cStatus;
+            if (cStatus || updated.contract_number) {
+                updated.contract_staff = updated.contract_staff || actor.name;
+            }
+            updated.updated_by = actor.name;
+            updated.updated_by_role = actor.role;
+
+            const res = await fetch(`${ADM_API}/admission-leads?id=${id}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ payload: updated, actor_name: actor.name, actor_role: actor.role })
+            });
+
+            if (res.ok) {
+                admCloseModal();
+                await loadAdmissionLeads();
+            } else {
+                alert('Yadda saxlama zamanı xəta baş verdi.');
+            }
+        };
+
+        window.admExportExcel = () => {
+            const list = getFilteredAdmissionLeads();
+            const headers = ['ID', 'Tarix', 'Valideyn', 'Telefon', 'Email', 'Şagirdlər', 'Müəssisə', 'Filial', 'Bölmə', 'Sinif', 'İlk Mənbə', 'Daxilolma Kanalı', 'Görüş Nəticəsi', 'Status', 'İtki Səbəbi', 'Müqavilə №', 'Müqavilə Tarixi', 'Müqavilə Statusu', 'Daxil Edən'];
+            const rows = list.map(l => [
+                l.id,
+                l.created_at || '',
+                l.parent_name || '',
+                l.parent_phone || '',
+                l.parent_email || '',
+                (l.students || []).map(s => `${s.first_name} ${s.last_name || ''} (${s.age_or_dob || ''})`).join('; '),
+                l.actual_institution || l.interest_institution || '',
+                l.actual_branch || l.interest_branch || '',
+                l.actual_section || (l.interest_sections || []).join('; '),
+                l.actual_grade || l.interest_grade || '',
+                (l.first_sources || []).join('; '),
+                l.entry_channel || '',
+                l.meeting_result || '',
+                l.status || '',
+                l.lost_reason || '',
+                l.contract_number || '',
+                l.contract_date || '',
+                l.contract_status || '',
+                l.created_by || ''
+            ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+
+            const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Evrika_Admission_Leads_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        };
+    })();
 </script>
 
 </body>
