@@ -1071,12 +1071,10 @@ fbq('track', 'PageView');
                 <select id="adm-f-section" class="adm-select" onchange="admRenderDashboard()">
                   <option value="all">Hamısı</option>
                   <option value="Azərbaycan bölməsi">Azərbaycan bölməsi</option>
+                  <option value="Rus bölməsi">Rus bölməsi</option>
+                  <option value="İngilis bölməsi">İngilis bölməsi</option>
                   <option value="Türk bölməsi">Türk bölməsi</option>
                   <option value="Çin bölməsi">Çin bölməsi</option>
-                  <option value="Montessori">Montessori</option>
-                  <option value="İbtidai təhsil">İbtidai təhsil</option>
-                  <option value="Orta təhsil">Orta təhsil</option>
-                  <option value="Yuxarı siniflər">Yuxarı siniflər</option>
                 </select>
               </div>
               <div class="adm-field"><label>Sinif</label>
@@ -8393,6 +8391,12 @@ fbq('track', 'PageView');
             'Evrika Montessori Kids': ['Montessori']
         };
 
+        const ADM_INTEREST_MAP = {
+            'Evrika Beynəlxalq Elm və Texnologiya Liseyi': ['Azərbaycan bölməsi', 'Rus bölməsi', 'İngilis bölməsi', 'Çin bölməsi'],
+            'Evrika Beynəlxalq Elm və Texnologiya Liseyi — Liseyin Gənclik filialı': ['Azərbaycan bölməsi', 'Rus bölməsi', 'İngilis bölməsi', 'Türk bölməsi'],
+            'Evrika Montessori Kids': ['Azərbaycan bölməsi', 'Rus bölməsi', 'İngilis bölməsi', 'Türk bölməsi']
+        };
+
         let admLeads = [];
         let admPeriod = 'all';
         let admInitialized = false;
@@ -8570,13 +8574,27 @@ fbq('track', 'PageView');
             }
         }
 
+        window.admUpdateInterestOptions = () => {
+            const inst = document.getElementById('adm-inst')?.value || '';
+            const intBox = document.getElementById('adm-interests-chips');
+            if (!intBox) return;
+            const list = ADM_INTEREST_MAP[inst];
+            if (!list) {
+                intBox.innerHTML = '<div style="grid-column:1/-1; color:#64748b; font-size:13px; padding:6px 2px;">Bölmələri görmək üçün əvvəlcə <b>Maraqlanılan müəssisə</b> seçin.</div>';
+                return;
+            }
+            intBox.innerHTML = list.map(i => `<label><input type="checkbox" name="adm_interest" value="${esc(i)}"> ${esc(i)}</label>`).join('');
+        };
+
         window.admUpdateBranchOptions = () => {
             const inst = document.getElementById('adm-inst')?.value || '';
             const brSel = document.getElementById('adm-branch');
-            if (!brSel) return;
-            const list = ADM_BRANCH_MAP[inst] || ['Mərkəzi korpus', 'Gənclik filialı', 'Montessori'];
-            brSel.innerHTML = '<option value="">Seçin</option>' + list.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
-            if (brSel._syncDd) brSel._syncDd();
+            if (brSel) {
+                const list = ADM_BRANCH_MAP[inst] || ['Mərkəzi korpus', 'Gənclik filialı', 'Montessori'];
+                brSel.innerHTML = '<option value="">Seçin</option>' + list.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
+                if (brSel._syncDd) brSel._syncDd();
+            }
+            admUpdateInterestOptions();
         };
 
         window.admCalcStudentAge = (inputEl) => {
