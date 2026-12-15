@@ -1136,14 +1136,8 @@ fbq('track', 'PageView');
               </select>
             </div>
             <div class="adm-field"><label>Filial <span class="req">*</span></label><select id="adm-branch" class="adm-select"></select></div>
-            <div class="adm-full adm-field"><label>Sinif / qrup <span class="req">*</span></label>
-              <select id="adm-grade" class="adm-select">
-                <option value="">Seçin</option>
-                <option>Məktəbəqədər</option>
-                <option>1-ci sinif</option><option>2-ci sinif</option><option>3-cü sinif</option><option>4-cü sinif</option>
-                <option>5-ci sinif</option><option>6-cı sinif</option><option>7-ci sinif</option><option>8-ci sinif</option>
-                <option>9-cu sinif</option><option>10-cu sinif</option><option>11-ci sinif</option>
-              </select>
+            <div class="adm-full adm-field"><label>Faktiki təhsil aldığı müəssisə və sinif <span class="req">*</span></label>
+              <input type="text" id="adm-grade" class="adm-input" required placeholder="Məsələn: 132-134 nömrəli məktəb, 5-ci sinif">
             </div>
 
             <div class="adm-full adm-field" style="background:#f8fafc; padding:14px; border-radius:12px; border:1px solid #e2e7ee;">
@@ -8569,7 +8563,7 @@ fbq('track', 'PageView');
         }
 
         function admEnhanceSelects() {
-            ['adm-p-country', 'adm-inst', 'adm-branch', 'adm-grade', 'adm-meeting-result'].forEach(admEnhanceSelect);
+            ['adm-p-country', 'adm-inst', 'adm-branch', 'adm-meeting-result'].forEach(admEnhanceSelect);
             if (!window._admDdClickBound) {
                 window._admDdClickBound = true;
                 document.addEventListener('click', () => {
@@ -8737,7 +8731,7 @@ fbq('track', 'PageView');
             document.getElementById('adm-students-container').innerHTML = '';
             admAddStudentRow();
             admUpdateBranchOptions();
-            ['adm-p-country', 'adm-inst', 'adm-branch', 'adm-grade', 'adm-meeting-result'].forEach(id => {
+            ['adm-p-country', 'adm-inst', 'adm-branch', 'adm-meeting-result'].forEach(id => {
                 const el = document.getElementById(id);
                 if (id === 'adm-p-country' && el) el.value = '+994';
                 if (el && el._syncDd) el._syncDd();
@@ -8746,8 +8740,8 @@ fbq('track', 'PageView');
 
         window.admSubmitNewLead = async (e) => {
             e.preventDefault();
-            if (!document.getElementById('adm-inst').value || !document.getElementById('adm-branch').value || !document.getElementById('adm-grade').value || !document.getElementById('adm-meeting-result').value) {
-                alert('Zəhmət olmasa Müəssisə, Filial, Sinif/qrup və Görüşün nəticəsi sahələrini seçin.');
+            if (!document.getElementById('adm-inst').value || !document.getElementById('adm-branch').value || !document.getElementById('adm-grade').value.trim() || !document.getElementById('adm-meeting-result').value) {
+                alert('Zəhmət olmasa Müəssisə, Filial, Faktiki təhsil aldığı müəssisə/sinif və Görüşün nəticəsi sahələrini doldurun.');
                 return;
             }
             const sources = Array.from(document.querySelectorAll('input[name="adm_source"]:checked')).map(x => x.value);
