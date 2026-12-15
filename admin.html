@@ -1739,19 +1739,24 @@ fbq('track', 'PageView');
     <!-- Kuponlar View -->
     <div id="view-kupon" class="content" style="display: none;">
       <div class="stat-card">
-         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 25px; flex-wrap:wrap; gap:15px;">
+         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px; flex-wrap:wrap; gap:15px;">
            <div>
              <h3 style="font-weight: 800; font-size: 1.2rem; margin:0;"><i class="fas fa-ticket-alt" style="color:var(--burgundy); margin-right: 10px;"></i> Kupon Alanlar (Ödənişlər & Müraciətlər)</h3>
              <p style="color:var(--text-muted); font-size:0.85rem; margin-top:5px;">İmtahana giriş kuponu alan və ödəniş edən müraciətçilərin tam siyahısı</p>
            </div>
            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-             <input type="text" id="filter-kupon-search" oninput="renderKupon()" placeholder="Axtar (Ad, nömrə, sifariş)..." class="admin-input" style="width:230px; padding:8px 12px;">
-             <select id="filter-kupon-status" onchange="renderKupon()" style="padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--glass-border); width: 170px;">
+             <input type="text" id="filter-kupon-search" oninput="renderKupon()" placeholder="Axtar (Ad, nömrə, sifariş)..." class="admin-input" style="width:210px; padding:8px 12px;">
+             <select id="filter-kupon-kind" onchange="renderKupon(); updateKuponBulkCount();" style="padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--glass-border); width: 210px;">
+               <option value="all">Bütün Kuponlar</option>
+               <option value="event">Event Kuponları (55 AZN)</option>
+               <option value="registration">Qeydiyyat Kuponları (30–35 AZN)</option>
+             </select>
+             <select id="filter-kupon-status" onchange="renderKupon()" style="padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--glass-border); width: 165px;">
                <option value="all">Bütün Statuslar</option>
                <option value="paid" selected>Yalnız Ödənilib</option>
                <option value="pending">Ödəniş Gözləyən</option>
              </select>
-             <select id="filter-kupon-branch" onchange="renderKupon()" style="padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--glass-border); width: 180px;">
+             <select id="filter-kupon-branch" onchange="renderKupon()" style="padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--glass-border); width: 170px;">
                <option value="all">Bütün Filiallar</option>
                <option value="lisey1">Nərimanov filialı</option>
                <option value="lisey2">Gənclik filialı</option>
@@ -1759,24 +1764,84 @@ fbq('track', 'PageView');
                <option value="victory">Victory</option>
                <option value="zumrud">Zümrüd</option>
              </select>
+             <button type="button" onclick="toggleKuponBulkPanel()" class="btn-view" style="background:linear-gradient(135deg,#8B1A2B,#b91c3b); color:#fff; border:none; padding:9px 15px; font-size:0.82rem;">
+               <i class="fas fa-paper-plane"></i> Toplu Göndər
+             </button>
              <span id="kupon-locked-branch-badge" style="display:none; padding: 8px 14px; border-radius: 8px; background: rgba(16,185,129,0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.3); font-size: 0.8rem; font-weight: 700;"></span>
            </div>
          </div>
+
+         <!-- Bulk Send Panel -->
+         <div id="kupon-bulk-panel" style="display:none; margin-bottom:22px; padding:18px 20px; border-radius:16px; background:rgba(139,26,43,0.06); border:1px solid rgba(139,26,43,0.28);">
+           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+             <div>
+               <h4 style="margin:0; font-size:1rem; font-weight:800;"><i class="fas fa-bullhorn" style="color:#8B1A2B; margin-right:7px;"></i> Toplu Göndərmə (E-mail & WhatsApp)</h4>
+               <p style="margin:3px 0 0; font-size:0.8rem; color:var(--text-muted);">Göndərməzdən əvvəl hansı kupon qrupuna göndəriləcəyini seçin.</p>
+             </div>
+             <span id="kupon-bulk-summary" style="padding:6px 12px; border-radius:999px; background:rgba(59,130,246,0.14); color:#3b82f6; font-size:0.8rem; font-weight:800;">0 nəfər</span>
+           </div>
+
+           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px;">
+             <div>
+               <label style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">Kupon Qrupunu Seçin *</label>
+               <select id="kupon-bulk-group" class="admin-input" onchange="updateKuponBulkCount()" style="padding:9px 12px;">
+                 <option value="event">Event Kuponları (55 AZN)</option>
+                 <option value="registration">Qeydiyyat Kuponları (30–35 AZN)</option>
+                 <option value="selected">Cədvəldə Seçilmişlər</option>
+                 <option value="all">Cari Filtrlənmiş Siyahı (Hamısı)</option>
+               </select>
+             </div>
+             <div>
+               <label style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">E-mail Mövzusu</label>
+               <input type="text" id="kupon-bulk-subject" class="admin-input" value="Evrika Liseyi — Kupon və Tədbir Məlumatı" style="padding:9px 12px;">
+             </div>
+           </div>
+
+           <div style="margin-bottom:12px;">
+             <label style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">Mesaj Mətni <span style="font-weight:400;">(Dəyişənlər: {AD}, {NOV}, {MEBLEG}, {SIFARIS}, {FILIAL}, {TARIX})</span></label>
+             <textarea id="kupon-bulk-message" class="admin-input" rows="3" style="width:100%; padding:10px 12px;">Hörmətli {AD}, Evrika Liseyi üzrə {NOV} kuponunuz ({MEBLEG} AZN, Sifariş №: {SIFARIS}) təsdiqlənmişdir. Ətraflı məlumat üçün bizimlə əlaqə saxlaya bilərsiniz.</textarea>
+           </div>
+
+           <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+             <button type="button" id="kupon-bulk-email-btn" onclick="sendKuponBulkEmail()" class="btn-view" style="background:#2563eb; color:#fff; border:none; padding:10px 18px; font-size:0.84rem;">
+               <i class="fas fa-envelope"></i> Toplu E-mail Göndər
+             </button>
+             <button type="button" onclick="openKuponBulkWhatsAppQueue()" class="btn-view" style="background:#16a34a; color:#fff; border:none; padding:10px 18px; font-size:0.84rem;">
+               <i class="fab fa-whatsapp"></i> Toplu WhatsApp Siyahısı Aç
+             </button>
+             <span id="kupon-bulk-status" style="font-size:0.84rem; font-weight:700;"></span>
+           </div>
+
+           <div id="kupon-bulk-wa-queue" style="display:none; margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.1); max-height:260px; overflow-y:auto;"></div>
+         </div>
+
          <div class="table-wrapper">
            <table style="width: 100%; border-collapse: collapse;">
              <thead style="background: rgba(255,255,255,0.02);">
                <tr>
+                 <th style="padding: 15px 12px; width: 38px; border-bottom: 1px solid var(--glass-border);"><input type="checkbox" id="kupon-select-all" onchange="toggleKuponSelectAll(this.checked)" title="Hamısını seç"></th>
                  <th style="padding: 15px 20px; color: var(--text-muted); font-size: 0.7rem; border-bottom: 1px solid var(--glass-border);">KART SAHİBİ / TƏSVİR</th>
                  <th style="padding: 15px 20px; color: var(--text-muted); font-size: 0.7rem; border-bottom: 1px solid var(--glass-border);">MƏBLƏĞ / SİFARİŞ №</th>
                  <th style="padding: 15px 20px; color: var(--text-muted); font-size: 0.7rem; border-bottom: 1px solid var(--glass-border);">ƏLAQƏ</th>
                  <th style="padding: 15px 20px; color: var(--text-muted); font-size: 0.7rem; border-bottom: 1px solid var(--glass-border);">TARİX</th>
-                 <th style="padding: 15px 20px; color: var(--text-muted); font-size: 0.7rem; border-bottom: 1px solid var(--glass-border);">DETALLAR</th>
+                 <th style="padding: 15px 20px; color: var(--text-muted); font-size: 0.7rem; border-bottom: 1px solid var(--glass-border);">DETALLAR & PAYLAŞIM</th>
                </tr>
              </thead>
              <tbody id="kupon-tbody">
              </tbody>
            </table>
          </div>
+      </div>
+    </div>
+
+    <!-- Single Kupon Share Modal -->
+    <div id="kupon-share-modal" class="modal-overlay" onclick="if(event.target===this) closeKuponShareModal()">
+      <div class="modal" style="max-width:620px; width:94%;">
+        <div class="modal-header">
+          <h3 id="kupon-share-title"><i class="fas fa-share-alt" style="color:#8B1A2B; margin-right:8px;"></i> Kuponu Paylaş</h3>
+          <button class="modal-close" onclick="closeKuponShareModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="kupon-share-body" style="display:grid; gap:14px;"></div>
       </div>
     </div>
 
@@ -5509,6 +5574,31 @@ fbq('track', 'PageView');
         }).join('');
     };
 
+    window.getKuponKind = (item) => {
+        const amt = parseFloat(String(item.epoint_amount || item.amount || 0).replace(/[^0-9.]/g, '')) || 0;
+        const srcStr = `${item.source || ''} ${item.form_type || ''} ${item.event_name || ''} ${item.coupon_code || ''} ${item.description || ''}`;
+        if (item.event_name || /event|fest|tədbir/i.test(srcStr) || amt === 55) return 'event';
+        return 'registration';
+    };
+
+    window.getKuponMeta = (p) => {
+        const MAP = {
+          'lisey1':'Nərimanov filialı', 'lisey2':'Gənclik filialı', 'montessori':'Montessori',
+          'victory':'Victory', 'zumrud':'Zümrüd'
+        };
+        const fullName = p.fullName || p['Ad Soyad'] || p.name || (p['[2.Şagird] Adı'] ? p['[2.Şagird] Adı'] + ' ' + (p['[2.Şagird] Soyadı']||'') : 'Adsız');
+        const amount = parseFloat(String(p.epoint_amount || p.amount || 0).replace(/[^0-9.]/g,'')) || 0;
+        const phone = p.phone || p.tel || p['[1.Əlaqə] Əlaqə Nömrəsi'] || '-';
+        const email = p.email || p.parent_email || p['[1.Əlaqə] E-mail'] || '';
+        const date = formatDateStr(p.paid_at || p.epoint_date || p.submissionDate || p.created_at);
+        const orderNum = p.order_id ? (String(p.order_id).startsWith('EV-') ? p.order_id : `EV-${String(p.order_id).padStart(4, '0')}`) : (p._db_id_ ? `EV-${String(p._db_id_).padStart(4, '0')}` : '---');
+        const s = getGranularSource(p);
+        const branchLabel = MAP[s] || String(s).replace('Qeydiyyat - ', '') || 'Evrika';
+        const kind = window.getKuponKind(p);
+        const kindLabel = kind === 'event' ? 'Event Kuponu (55 AZN)' : `Qeydiyyat Kuponu (${amount || 30} AZN)`;
+        return { id: p._db_id_ || p.id || orderNum, fullName, amount, phone, email, date, orderNum, branchLabel, kind, kindLabel };
+    };
+
     window.renderKupon = () => {
         const tb = document.getElementById('kupon-tbody');
         if(!tb) return;
@@ -5541,6 +5631,7 @@ fbq('track', 'PageView');
 
         const branchFilter = isBranchLocked ? activeBranch : (branchEl ? branchEl.value : 'all');
         const statusFilter = document.getElementById('filter-kupon-status') ? document.getElementById('filter-kupon-status').value : 'paid';
+        const kindFilter = document.getElementById('filter-kupon-kind') ? document.getElementById('filter-kupon-kind').value : 'all';
         const searchVal = document.getElementById('filter-kupon-search') ? document.getElementById('filter-kupon-search').value.trim().toLowerCase() : '';
         
         const sourceList = rawData || [];
@@ -5555,6 +5646,10 @@ fbq('track', 'PageView');
             coupons = coupons.filter(i => isPaidApplication(i));
         } else if (statusFilter === 'pending') {
             coupons = coupons.filter(i => !isPaidApplication(i));
+        }
+
+        if (kindFilter !== 'all') {
+            coupons = coupons.filter(i => window.getKuponKind(i) === kindFilter);
         }
         
         if (branchFilter !== 'all') {
@@ -5584,43 +5679,247 @@ fbq('track', 'PageView');
             return (b._db_id_ || 0) - (a._db_id_ || 0);
         });
 
+        window._renderedKupons = coupons;
+        if (typeof window.updateKuponBulkCount === 'function') window.updateKuponBulkCount();
+
         if (coupons.length === 0) {
-            tb.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:35px; color:var(--text-muted);"><i class="fas fa-info-circle" style="margin-right:8px;"></i> Məlumat tapılmadı.</td></tr>`;
+            tb.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:35px; color:var(--text-muted);"><i class="fas fa-info-circle" style="margin-right:8px;"></i> Məlumat tapılmadı.</td></tr>`;
             return;
         }
 
-        tb.innerHTML = coupons.map((p) => {
-            const fullName = p.fullName || p['Ad Soyad'] || p.name || (p['[2.Şagird] Adı'] ? p['[2.Şagird] Adı'] + ' ' + (p['[2.Şagird] Soyadı']||'') : 'Adsız');
-            const amount = p.epoint_amount || p.amount || 0;
-            const phone = p.phone || p.tel || p['[1.Əlaqə] Əlaqə Nömrəsi'] || '-';
-            const date = formatDateStr(p.paid_at || p.epoint_date || p.submissionDate || p.created_at);
+        tb.innerHTML = coupons.map((p, idx) => {
+            const meta = window.getKuponMeta(p);
             const isPaid = isPaidApplication(p);
-            const orderNum = p.order_id ? (String(p.order_id).startsWith('EV-') ? p.order_id : `EV-${String(p.order_id).padStart(4, '0')}`) : (p._db_id_ ? `EV-${String(p._db_id_).padStart(4, '0')}` : '---');
-            
-            const s = getGranularSource(p);
-            const sourceLabel = MAP[s] || String(s).replace('Qeydiyyat - ', '') || 'Email';
-            
+            const kindBadge = meta.kind === 'event'
+              ? `<span style="background:rgba(245,158,11,0.16); color:#f59e0b; padding:2px 7px; border-radius:6px; font-size:0.68rem; font-weight:800; margin-left:6px;">Event 55₼</span>`
+              : `<span style="background:rgba(59,130,246,0.16); color:#60a5fa; padding:2px 7px; border-radius:6px; font-size:0.68rem; font-weight:800; margin-left:6px;">Qeydiyyat</span>`;
+
             return `<tr>
+              <td style="padding:12px;"><input type="checkbox" class="kupon-row-chk" value="${idx}" onchange="updateKuponBulkCount()" style="width:16px; height:16px; cursor:pointer;"></td>
               <td>
-                 <div style="font-weight:800; color:white; font-size:0.9rem;">${fullName}</div>
-                 <div style="font-size:0.7rem; color:var(--text-muted); margin-top:3px;">${p.description || 'Sınaq / Təhsil Ödənişi'} <span style="color:var(--warning); margin-left:5px;">• ${sourceLabel}</span></div>
+                 <div style="font-weight:800; color:white; font-size:0.9rem;">${meta.fullName}${kindBadge}</div>
+                 <div style="font-size:0.7rem; color:var(--text-muted); margin-top:3px;">${p.description || 'Sınaq / Təhsil Ödənişi'} <span style="color:var(--warning); margin-left:5px;">• ${meta.branchLabel}</span></div>
               </td>
               <td>
-                 <div style="color:${isPaid ? 'var(--success)' : 'var(--warning)'}; font-weight:800; font-size:1rem;">${parseFloat(String(amount).replace(/[^0-9.]/g,'')) || 0} ₼</div>
-                 <div style="font-size:0.7rem; font-family:monospace; color:white; margin-top:3px;">Sifariş №: ${orderNum}</div>
+                 <div style="color:${isPaid ? 'var(--success)' : 'var(--warning)'}; font-weight:800; font-size:1rem;">${meta.amount} ₼</div>
+                 <div style="font-size:0.7rem; font-family:monospace; color:white; margin-top:3px;">Sifariş №: ${meta.orderNum}</div>
               </td>
-              <td><div style="font-weight:600; font-size:0.85rem;">${phone}</div></td>
-              <td><div style="color:var(--text-muted); font-size:0.8rem; font-weight:600;">${date}</div></td>
+              <td><div style="font-weight:600; font-size:0.85rem;">${meta.phone}</div>${meta.email ? `<div style="font-size:0.72rem; color:var(--text-muted);">${meta.email}</div>` : ''}</td>
+              <td><div style="color:var(--text-muted); font-size:0.8rem; font-weight:600;">${meta.date}</div></td>
               <td>
-                <div style="display:flex; gap:10px; align-items:center;">
-                  <button class="btn-view" style="padding:10px 15px; font-size:0.75rem;" onclick="openFinanceDetails('${p._db_id_ || p.order_id || p.epoint_transaction}')"><i class="fas fa-eye" style="margin-right:5px;"></i> Detallar</button>
+                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                  <button class="btn-view" style="padding:8px 12px; font-size:0.75rem;" onclick="openFinanceDetails('${p._db_id_ || p.order_id || p.epoint_transaction}')"><i class="fas fa-eye" style="margin-right:4px;"></i> Detallar</button>
+                  <button class="btn-view" style="padding:8px 11px; font-size:0.75rem; background:rgba(139,26,43,0.18); color:#fda4af; border-color:rgba(139,26,43,0.4);" onclick="openKuponShareModal(${idx})" title="Paylaş (E-mail / WhatsApp)"><i class="fas fa-share-alt" style="margin-right:4px;"></i> Paylaş</button>
+                  <button class="btn-view" style="padding:8px 10px; font-size:0.75rem; background:rgba(22,163,74,0.16); color:#4ade80; border-color:rgba(22,163,74,0.35);" onclick="quickKuponWhatsApp(${idx})" title="WhatsApp ilə göndər"><i class="fab fa-whatsapp"></i></button>
+                  <button class="btn-view" style="padding:8px 10px; font-size:0.75rem; background:rgba(37,99,235,0.16); color:#60a5fa; border-color:rgba(37,99,235,0.35);" onclick="openKuponShareModal(${idx})" title="E-mail ilə göndər"><i class="fas fa-envelope"></i></button>
                   ${(p.status === 'QR İstifadə Edilib' || p.status === 'İştirak Etdi') ? 
-                    `<div style="color:var(--success); font-size:0.8rem; font-weight:800; background:rgba(34,197,94,0.1); padding:8px 12px; border-radius:8px;"><i class="fas fa-check-circle"></i> İçəri Keçib</div>` : 
-                    (isPaid ? `<button class="btn-view" style="background:var(--success); color:white; border:none; padding:10px 15px; font-size:0.75rem;" onclick="markQrScanned('${p._db_id_}')"><i class="fas fa-qrcode" style="margin-right:5px;"></i> İçəri Keçir</button>` : '')}
+                    `<div style="color:var(--success); font-size:0.76rem; font-weight:800; background:rgba(34,197,94,0.1); padding:7px 10px; border-radius:8px;"><i class="fas fa-check-circle"></i> İçəri Keçib</div>` : 
+                    (isPaid ? `<button class="btn-view" style="background:var(--success); color:white; border:none; padding:8px 12px; font-size:0.75rem;" onclick="markQrScanned('${p._db_id_}')"><i class="fas fa-qrcode" style="margin-right:4px;"></i> İçəri Keçir</button>` : '')}
                 </div>
               </td>
             </tr>`;
         }).join('');
+    };
+
+    window.toggleKuponBulkPanel = () => {
+        const el = document.getElementById('kupon-bulk-panel');
+        if (!el) return;
+        el.style.display = (el.style.display === 'none' ? 'block' : 'none');
+        window.updateKuponBulkCount();
+    };
+
+    window.toggleKuponSelectAll = (checked) => {
+        document.querySelectorAll('.kupon-row-chk').forEach(c => { c.checked = checked; });
+        window.updateKuponBulkCount();
+    };
+
+    window.getKuponBulkTargets = () => {
+        const group = document.getElementById('kupon-bulk-group')?.value || 'event';
+        const list = window._renderedKupons || [];
+        if (group === 'selected') {
+            const idxs = Array.from(document.querySelectorAll('.kupon-row-chk:checked')).map(c => parseInt(c.value, 10));
+            return idxs.map(i => list[i]).filter(Boolean);
+        }
+        if (group === 'event') return list.filter(i => window.getKuponKind(i) === 'event');
+        if (group === 'registration') return list.filter(i => window.getKuponKind(i) === 'registration');
+        return list;
+    };
+
+    window.updateKuponBulkCount = () => {
+        const targets = window.getKuponBulkTargets();
+        const emailCnt = targets.filter(i => (window.getKuponMeta(i).email || '').includes('@')).length;
+        const waCnt = targets.filter(i => (window.getKuponMeta(i).phone || '').replace(/\D/g, '').length >= 7).length;
+        const el = document.getElementById('kupon-bulk-summary');
+        if (el) el.innerText = `${targets.length} nəfər (E-mail: ${emailCnt} | WhatsApp: ${waCnt})`;
+    };
+
+    function formatKuponTemplate(tpl, meta) {
+        return String(tpl || '')
+            .replace(/\{AD\}/g, meta.fullName)
+            .replace(/\{NOV\}/g, meta.kindLabel)
+            .replace(/\{MEBLEG\}/g, String(meta.amount))
+            .replace(/\{SIFARIS\}/g, meta.orderNum)
+            .replace(/\{FILIAL\}/g, meta.branchLabel)
+            .replace(/\{TARIX\}/g, meta.date);
+    }
+
+    window.sendKuponBulkEmail = async () => {
+        const targets = window.getKuponBulkTargets().filter(i => (window.getKuponMeta(i).email || '').includes('@'));
+        const statusEl = document.getElementById('kupon-bulk-status');
+        const btn = document.getElementById('kupon-bulk-email-btn');
+        if (targets.length === 0) {
+            if (statusEl) { statusEl.style.color = '#ef4444'; statusEl.innerText = 'Seçilmiş qrupda e-mail ünvanı olan müraciətçi tapılmadı.'; }
+            return;
+        }
+        const subject = document.getElementById('kupon-bulk-subject')?.value || '';
+        const tpl = document.getElementById('kupon-bulk-message')?.value || '';
+        if (!confirm(`${targets.length} nəfərə toplu e-mail göndərilsin?`)) return;
+
+        if (btn) btn.disabled = true;
+        let sent = 0, fail = 0;
+        for (let i = 0; i < targets.length; i++) {
+            const meta = window.getKuponMeta(targets[i]);
+            if (statusEl) { statusEl.style.color = '#3b82f6'; statusEl.innerText = `Göndərilir: ${i + 1} / ${targets.length} (${meta.email})...`; }
+            try {
+                const res = await fetch('/api/send-kupon-share', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        toEmail: meta.email,
+                        fullName: meta.fullName,
+                        kindLabel: meta.kindLabel,
+                        amount: meta.amount,
+                        orderNum: meta.orderNum,
+                        branchLabel: meta.branchLabel,
+                        phone: meta.phone,
+                        date: meta.date,
+                        customSubject: subject,
+                        customMessage: formatKuponTemplate(tpl, meta)
+                    })
+                });
+                if (res.ok) sent++; else fail++;
+            } catch (_) { fail++; }
+        }
+        if (btn) btn.disabled = false;
+        if (statusEl) {
+            statusEl.style.color = fail === 0 ? '#10b981' : '#f59e0b';
+            statusEl.innerText = `✓ Tamamlandı: ${sent} göndərildi` + (fail ? `, ${fail} uğursuz` : '');
+        }
+    };
+
+    window.openKuponBulkWhatsAppQueue = () => {
+        const targets = window.getKuponBulkTargets().filter(i => (window.getKuponMeta(i).phone || '').replace(/\D/g, '').length >= 7);
+        const qBox = document.getElementById('kupon-bulk-wa-queue');
+        if (!qBox) return;
+        if (targets.length === 0) {
+            qBox.style.display = 'block';
+            qBox.innerHTML = '<div style="color:#ef4444; font-size:0.84rem;">Seçilmiş qrupda telefon nömrəsi olan müraciətçi tapılmadı.</div>';
+            return;
+        }
+        const tpl = document.getElementById('kupon-bulk-message')?.value || '';
+        qBox.style.display = 'block';
+        qBox.innerHTML = `<div style="font-size:0.8rem; font-weight:700; margin-bottom:8px; color:var(--text-muted);">WhatsApp Toplu Növbə (${targets.length} nəfər):</div>` +
+            targets.map((item, idx) => {
+                const meta = window.getKuponMeta(item);
+                let digits = meta.phone.replace(/\D/g, '');
+                if (digits.startsWith('0') && digits.length === 10) digits = '994' + digits.slice(1);
+                const msg = formatKuponTemplate(tpl, meta);
+                const url = `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+                return `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-bottom:1px solid rgba(255,255,255,0.06); gap:10px; flex-wrap:wrap; font-size:0.82rem;">
+                    <div><strong>${idx + 1}. ${meta.fullName}</strong> (${meta.phone}) — <span style="color:var(--text-muted);">${meta.kindLabel}</span></div>
+                    <a href="${url}" target="_blank" onclick="this.innerText='✓ Açıldı'; this.style.opacity='0.6';" style="padding:6px 12px; border-radius:8px; background:#16a34a; color:#fff; font-weight:700; text-decoration:none; font-size:0.78rem;"><i class="fab fa-whatsapp"></i> Göndər</a>
+                </div>`;
+            }).join('');
+    };
+
+    window.quickKuponWhatsApp = (idx) => {
+        const item = (window._renderedKupons || [])[idx];
+        if (!item) return;
+        const meta = window.getKuponMeta(item);
+        let digits = meta.phone.replace(/\D/g, '');
+        if (digits.startsWith('0') && digits.length === 10) digits = '994' + digits.slice(1);
+        if (!digits || digits.length < 7) return alert('Düzgün telefon nömrəsi yoxdur.');
+        const msg = `Hörmətli ${meta.fullName}, Evrika Liseyi üzrə ${meta.kindLabel} (${meta.amount} AZN, Sifariş №: ${meta.orderNum}, Tarix: ${meta.date}) məlumatlarınız təsdiqlənmişdir.`;
+        window.open(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`, '_blank');
+    };
+
+    window.openKuponShareModal = (idx) => {
+        const item = (window._renderedKupons || [])[idx];
+        if (!item) return;
+        const meta = window.getKuponMeta(item);
+        window._activeKuponShareMeta = meta;
+        const modal = document.getElementById('kupon-share-modal');
+        const body = document.getElementById('kupon-share-body');
+        document.getElementById('kupon-share-title').innerHTML = `<i class="fas fa-share-alt" style="color:#8B1A2B; margin-right:8px;"></i> ${meta.fullName} — Paylaşım`;
+
+        const defaultMsg = `Hörmətli ${meta.fullName}, Evrika Liseyi üzrə ${meta.kindLabel} (${meta.amount} AZN, Sifariş №: ${meta.orderNum}, Filial: ${meta.branchLabel}, Tarix: ${meta.date}) məlumatlarınız təsdiqlənmişdir.`;
+
+        body.innerHTML = `
+          <div style="background:rgba(255,255,255,0.03); padding:12px 14px; border-radius:10px; border:1px solid var(--glass-border); font-size:0.85rem;">
+            <strong>${meta.kindLabel}</strong> · Sifariş №: <code>${meta.orderNum}</code> · ${meta.branchLabel}
+          </div>
+          <div>
+            <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">Mesaj Mətni</label>
+            <textarea id="ks-msg" class="admin-input" rows="3" style="width:100%; padding:10px;">${defaultMsg}</textarea>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input type="email" id="ks-email" class="admin-input" value="${meta.email}" placeholder="E-mail ünvanı..." style="flex:1; min-width:190px; padding:9px 12px;">
+            <button type="button" id="ks-email-btn" onclick="sendSingleKuponEmail()" class="btn-view" style="background:#2563eb; color:#fff; border:none; padding:9px 16px;"><i class="fas fa-envelope"></i> E-mailə Göndər</button>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input type="tel" id="ks-wa" class="admin-input" value="${meta.phone !== '-' ? meta.phone : ''}" placeholder="WhatsApp nömrəsi..." style="flex:1; min-width:190px; padding:9px 12px;">
+            <button type="button" onclick="sendSingleKuponWhatsApp()" class="btn-view" style="background:#16a34a; color:#fff; border:none; padding:9px 16px;"><i class="fab fa-whatsapp"></i> WhatsApp-da Aç</button>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('ks-msg').value); document.getElementById('ks-status').innerText='✓ Kopyalandı!';" class="btn-view" style="padding:8px 14px; font-size:0.8rem;"><i class="fas fa-copy"></i> Mətni Kopyala</button>
+            <span id="ks-status" style="font-size:0.84rem; font-weight:700; color:#10b981;"></span>
+          </div>
+        `;
+        modal.classList.add('active');
+    };
+
+    window.closeKuponShareModal = () => {
+        document.getElementById('kupon-share-modal')?.classList.remove('active');
+    };
+
+    window.sendSingleKuponEmail = async () => {
+        const meta = window._activeKuponShareMeta || {};
+        const toEmail = (document.getElementById('ks-email')?.value || '').trim();
+        const msg = document.getElementById('ks-msg')?.value || '';
+        const statusEl = document.getElementById('ks-status');
+        const btn = document.getElementById('ks-email-btn');
+        if (!toEmail || !toEmail.includes('@')) {
+            if (statusEl) { statusEl.style.color = '#ef4444'; statusEl.innerText = 'Düzgün e-mail daxil edin!'; }
+            return;
+        }
+        if (btn) btn.disabled = true;
+        if (statusEl) { statusEl.style.color = '#3b82f6'; statusEl.innerText = 'Göndərilir...'; }
+        try {
+            const res = await fetch('/api/send-kupon-share', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ...meta, toEmail, customMessage: msg })
+            });
+            if (res.ok) {
+                if (statusEl) { statusEl.style.color = '#10b981'; statusEl.innerText = `✓ ${toEmail} ünvanına göndərildi!`; }
+            } else {
+                const j = await res.json().catch(() => ({}));
+                if (statusEl) { statusEl.style.color = '#ef4444'; statusEl.innerText = j.message || 'Xəta baş verdi.'; }
+            }
+        } catch (e) {
+            if (statusEl) { statusEl.style.color = '#ef4444'; statusEl.innerText = e.message; }
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    };
+
+    window.sendSingleKuponWhatsApp = () => {
+        const raw = (document.getElementById('ks-wa')?.value || '').trim();
+        const msg = document.getElementById('ks-msg')?.value || '';
+        let digits = raw.replace(/\D/g, '');
+        if (digits.startsWith('0') && digits.length === 10) digits = '994' + digits.slice(1);
+        if (!digits || digits.length < 7) return alert('Düzgün WhatsApp nömrəsi daxil edin.');
+        window.open(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
     window.markQrScanned = async (dbId) => {
