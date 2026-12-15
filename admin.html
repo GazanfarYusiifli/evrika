@@ -5045,9 +5045,239 @@ fbq('track', 'PageView');
               <div><div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">E-mail</div><div style="font-size:0.92rem; font-weight:700; color:#e2e8f0; margin-top:4px;">${email}</div></div>
             </div>
           </div>
+
+          <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:16px;">
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+              <button type="button" onclick="document.getElementById('ev-share-panel').style.display=(document.getElementById('ev-share-panel').style.display==='none'?'flex':'none')" style="flex:1; min-width:160px; padding:11px 16px; border-radius:10px; border:0; background:linear-gradient(135deg,#8B1A2B,#b91c3b); color:#fff; font-weight:800; font-size:0.86rem; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px;">
+                <i class="fas fa-share-alt"></i> Paylaş (Share)
+              </button>
+              <button type="button" onclick="window.shareEventPdf()" style="padding:11px 15px; border-radius:10px; border:1px solid rgba(59,130,246,0.4); background:rgba(59,130,246,0.14); color:#60a5fa; font-weight:800; font-size:0.84rem; cursor:pointer; display:inline-flex; align-items:center; gap:7px;">
+                <i class="fas fa-file-pdf"></i> PDF / Çap et
+              </button>
+              <button type="button" onclick="window.shareEventImage()" style="padding:11px 15px; border-radius:10px; border:1px solid rgba(16,185,129,0.4); background:rgba(16,185,129,0.14); color:#34d399; font-weight:800; font-size:0.84rem; cursor:pointer; display:inline-flex; align-items:center; gap:7px;">
+                <i class="fas fa-image"></i> Şəkil (PNG)
+              </button>
+            </div>
+
+            <div id="ev-share-panel" style="display:none; flex-direction:column; gap:12px; margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.08);">
+              <div style="font-size:0.78rem; font-weight:800; color:#f8fafc; text-transform:uppercase; letter-spacing:0.5px;">Paylaşım Kanalını Seçin</div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:rgba(15,23,42,0.55); padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.08);">
+                <i class="fas fa-envelope" style="color:#60a5fa; font-size:1rem;"></i>
+                <input type="email" id="ev-share-email-input" value="${email !== '-' ? String(email).replace(/"/g, '&quot;') : ''}" placeholder="E-mail ünvanını daxil edin..." style="flex:1; min-width:190px; padding:8px 11px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#fff; font-size:0.85rem; outline:none;">
+                <button type="button" id="ev-share-email-btn" onclick="window.shareEventEmail()" style="padding:8px 14px; border-radius:8px; border:0; background:#3b82f6; color:#fff; font-weight:800; font-size:0.82rem; cursor:pointer; white-space:nowrap;">
+                  E-mailə Göndər
+                </button>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:rgba(15,23,42,0.55); padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.08);">
+                <i class="fab fa-whatsapp" style="color:#22c55e; font-size:1.1rem;"></i>
+                <input type="tel" id="ev-share-wa-input" value="${phone !== '-' ? String(phone).replace(/"/g, '&quot;') : (mentorPhone !== '-' ? String(mentorPhone).replace(/"/g, '&quot;') : '')}" placeholder="WhatsApp nömrəsi (məs: +994501234567)" style="flex:1; min-width:190px; padding:8px 11px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#fff; font-size:0.85rem; outline:none;">
+                <button type="button" onclick="window.shareEventWhatsApp()" style="padding:8px 14px; border-radius:8px; border:0; background:#16a34a; color:#fff; font-weight:800; font-size:0.82rem; cursor:pointer; white-space:nowrap;">
+                  WhatsApp-da Aç
+                </button>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <button type="button" onclick="window.shareEventCopy()" style="padding:7px 13px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#e2e8f0; font-weight:700; font-size:0.8rem; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                  <i class="fas fa-copy"></i> Mətni Kopyala
+                </button>
+                <span id="ev-share-status" style="font-size:0.82rem; font-weight:700;"></span>
+              </div>
+            </div>
+          </div>
         </div>
       `;
+
+      window._currentEventShareData = {
+        evName, cat, payStatus, dt, festCode, verifyUrl, qrImgUrl,
+        team, school, pCount, participants, mentor, mentorPhone, guardian, phone, email
+      };
+
       document.getElementById('pv-detail-modal').classList.add('active');
+    };
+
+    window.getEventShareText = () => {
+      const d = window._currentEventShareData || {};
+      return [
+        `🏆 ${d.evName || 'EVRİKA FEST 2027'} — Qeydiyyat Detalları`,
+        `📌 Kateqoriya: ${d.cat} • 55 AZN`,
+        `🎟️ Kupon Kodu: ${d.festCode}`,
+        `💳 Ödəniş Statusu: ${d.payStatus} (${d.dt})`,
+        `👥 Komanda: ${d.team}`,
+        `🏫 Məktəb: ${d.school}`,
+        `🧑‍🚀 İştirakçı (${d.pCount} nəfər): ${d.participants}`,
+        `👨‍🏫 Mentor: ${d.mentor} (${d.mentorPhone})`,
+        `📞 Əlaqə: ${d.guardian} • ${d.phone} • ${d.email}`,
+        `🔗 QR Yoxla: ${d.verifyUrl}`
+      ].join('\n');
+    };
+
+    window.shareEventEmail = async () => {
+      const d = window._currentEventShareData || {};
+      const toEmail = (document.getElementById('ev-share-email-input')?.value || '').trim();
+      const statusEl = document.getElementById('ev-share-status');
+      const btn = document.getElementById('ev-share-email-btn');
+      if (!toEmail || !toEmail.includes('@')) {
+        if (statusEl) { statusEl.style.color = '#f87171'; statusEl.innerText = 'Düzgün e-mail ünvanı daxil edin!'; }
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.innerText = 'Göndərilir...'; }
+      if (statusEl) { statusEl.style.color = '#93c5fd'; statusEl.innerText = 'E-mail göndərilir...'; }
+      try {
+        const res = await fetch('/api/send-event-share', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ toEmail, ...d })
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.success) {
+          if (statusEl) { statusEl.style.color = '#34d399'; statusEl.innerText = `✓ ${toEmail} ünvanına göndərildi!`; }
+        } else {
+          if (statusEl) { statusEl.style.color = '#f87171'; statusEl.innerText = json.message || 'E-mail göndərilmədi.'; }
+        }
+      } catch (err) {
+        if (statusEl) { statusEl.style.color = '#f87171'; statusEl.innerText = 'Şəbəkə xətası: ' + err.message; }
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerText = 'E-mailə Göndər'; }
+      }
+    };
+
+    window.shareEventWhatsApp = () => {
+      const rawPhone = (document.getElementById('ev-share-wa-input')?.value || '').trim();
+      const statusEl = document.getElementById('ev-share-status');
+      let digits = rawPhone.replace(/\D/g, '');
+      if (digits.startsWith('0') && digits.length === 10) digits = '994' + digits.slice(1);
+      if (!digits || digits.length < 7) {
+        if (statusEl) { statusEl.style.color = '#f87171'; statusEl.innerText = 'Düzgün WhatsApp nömrəsi daxil edin!'; }
+        return;
+      }
+      const url = `https://wa.me/${digits}?text=${encodeURIComponent(window.getEventShareText())}`;
+      window.open(url, '_blank');
+      if (statusEl) { statusEl.style.color = '#34d399'; statusEl.innerText = '✓ WhatsApp açıldı!'; }
+    };
+
+    window.shareEventCopy = async () => {
+      const statusEl = document.getElementById('ev-share-status');
+      try {
+        await navigator.clipboard.writeText(window.getEventShareText());
+        if (statusEl) { statusEl.style.color = '#34d399'; statusEl.innerText = '✓ Mətn kopyalandı!'; }
+      } catch (e) {
+        if (statusEl) { statusEl.style.color = '#f87171'; statusEl.innerText = 'Kopyalama mümkün olmadı.'; }
+      }
+    };
+
+    window.shareEventPdf = () => {
+      const d = window._currentEventShareData || {};
+      const win = window.open('', '_blank', 'width=800,height=900');
+      if (!win) { alert('Pop-up bloklanıb. Zəhmət olmasa icazə verin.'); return; }
+      win.document.write(`<!DOCTYPE html><html lang="az"><head><meta charset="utf-8"><title>${d.festCode} — ${d.evName}</title>
+        <style>
+          body{font-family:Arial,sans-serif;margin:0;padding:30px;color:#0f172a;background:#fff}
+          .card{max-width:680px;margin:0 auto;border:1px solid #cbd5e1;border-radius:14px;overflow:hidden}
+          .hdr{background:#8B1A2B;color:#fff;padding:22px 26px}
+          .hdr h1{margin:6px 0 0;font-size:20px}
+          .sec{padding:22px 26px}
+          .top{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin-bottom:16px}
+          .qr{display:flex;justify-content:space-between;align-items:center;border:1px dashed #94a3b8;border-radius:10px;padding:14px;margin-bottom:16px}
+          table{width:100%;border-collapse:collapse;font-size:14px}
+          td{padding:8px 0;border-bottom:1px solid #f1f5f9}
+          td:first-child{color:#64748b;width:42%}
+          td:last-child{font-weight:bold}
+          @media print{body{padding:0}.card{border:none}}
+        </style></head><body>
+        <div class="card">
+          <div class="hdr"><div style="font-size:11px;opacity:.85">EVRİKA TƏHSİL EKOSİSTEMİ</div><h1>${d.evName} — Qeydiyyat Detalları</h1></div>
+          <div class="sec">
+            <div class="top"><div><div style="font-size:11px;color:#64748b">KATEQORİYA</div><div style="font-size:17px;font-weight:bold">${d.cat} • 55 AZN</div></div><div style="text-align:right"><b>${d.payStatus}</b><div style="font-size:12px;color:#64748b">${d.dt}</div></div></div>
+            <div class="qr"><div><div style="font-size:11px;color:#64748b">GİRİŞ KUPONU</div><div style="font-size:20px;font-weight:bold;color:#0369a1">${d.festCode}</div><div style="font-size:12px;color:#475569;margin-top:4px">${d.verifyUrl}</div></div><img src="${d.qrImgUrl}" width="100" height="100"></div>
+            <table>
+              <tr><td>Komandanın adı</td><td>${d.team}</td></tr>
+              <tr><td>Məktəbin adı</td><td>${d.school}</td></tr>
+              <tr><td>İştirakçı sayı</td><td>${d.pCount} nəfər</td></tr>
+              <tr><td>İştirakçılar</td><td>${d.participants}</td></tr>
+              <tr><td>Mentor</td><td>${d.mentor} (${d.mentorPhone})</td></tr>
+              <tr><td>Valideyn / Əlaqə</td><td>${d.guardian} • ${d.phone}</td></tr>
+              <tr><td>E-mail</td><td>${d.email}</td></tr>
+            </table>
+          </div>
+        </div>
+        <script>window.onload=()=>{setTimeout(()=>window.print(),400);};<\/script>
+      </body></html>`);
+      win.document.close();
+    };
+
+    window.shareEventImage = async () => {
+      const d = window._currentEventShareData || {};
+      const statusEl = document.getElementById('ev-share-status');
+      const canvas = document.createElement('canvas');
+      canvas.width = 820;
+      canvas.height = 640;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#8B1A2B';
+      ctx.fillRect(0, 0, canvas.width, 105);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 14px Arial';
+      ctx.fillText('EVRİKA TƏHSİL EKOSİSTEMİ · EVRİKA CRM', 36, 36);
+      ctx.font = 'bold 26px Arial';
+      ctx.fillText(`${d.evName || 'EVRİKA FEST 2027'} — Qeydiyyat Detalları`, 36, 74);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(36, 128, 748, 74);
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.strokeRect(36, 128, 748, 74);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 20px Arial';
+      ctx.fillText(`${d.cat || '-'} • 55 AZN`, 54, 162);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '14px Arial';
+      ctx.fillText(`Kupon: ${d.festCode || '-'}   |   Status: ${d.payStatus || '-'}   |   Tarix: ${d.dt || '-'}`, 54, 186);
+
+      const rows = [
+        ['Komandanın adı:', d.team],
+        ['Məktəbin adı:', d.school],
+        ['İştirakçı sayı:', `${d.pCount || '-'} nəfər`],
+        ['İştirakçılar:', String(d.participants || '-').slice(0, 68)],
+        ['Mentor:', `${d.mentor || '-'} (${d.mentorPhone || '-'})`],
+        ['Valideyn / Əlaqə:', `${d.guardian || '-'} • ${d.phone || '-'}`],
+        ['E-mail:', d.email || '-']
+      ];
+      let y = 248;
+      rows.forEach(([lbl, val]) => {
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 15px Arial';
+        ctx.fillText(lbl, 36, y);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 15px Arial';
+        ctx.fillText(String(val || '-'), 220, y);
+        ctx.strokeStyle = '#f1f5f9';
+        ctx.beginPath(); ctx.moveTo(36, y + 14); ctx.lineTo(610, y + 14); ctx.stroke();
+        y += 46;
+      });
+
+      const downloadCanvas = () => {
+        const a = document.createElement('a');
+        a.download = `${(d.festCode || 'Evrika_Event').replace(/[^a-zA-Z0-9_-]/g, '_')}_detallar.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        if (statusEl) { statusEl.style.color = '#34d399'; statusEl.innerText = '✓ Şəkil (PNG) yükləndi!'; }
+      };
+
+      const qrImg = new Image();
+      qrImg.crossOrigin = 'anonymous';
+      qrImg.onload = () => {
+        ctx.drawImage(qrImg, 635, 235, 145, 145);
+        ctx.fillStyle = '#0369a1';
+        ctx.font = 'bold 16px Arial';
+        ctx.fillText(d.festCode || '', 660, 404);
+        downloadCanvas();
+      };
+      qrImg.onerror = () => downloadCanvas();
+      qrImg.src = d.qrImgUrl;
     };
 
     window.renderEventsTable = () => {
