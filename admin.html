@@ -1054,8 +1054,9 @@ fbq('track', 'PageView');
               <div class="adm-field"><label>Müəssisə</label>
                 <select id="adm-f-inst" class="adm-select" onchange="admRenderDashboard()">
                   <option value="all">Hamısı</option>
-                  <option value="Evrika Liseyi">Evrika Liseyi</option>
-                  <option value="Evrika Montessori Kids Academy">Evrika Montessori Kids Academy</option>
+                  <option value="Evrika Beynəlxalq Elm və Texnologiya Liseyi">Evrika Beynəlxalq Elm və Texnologiya Liseyi</option>
+                  <option value="Evrika Beynəlxalq Elm və Texnologiya Liseyi — Liseyin Gənclik filialı">Evrika Beynəlxalq Elm və Texnologiya Liseyi — Liseyin Gənclik filialı</option>
+                  <option value="Evrika Montessori Kids">Evrika Montessori Kids</option>
                 </select>
               </div>
               <div class="adm-field"><label>Filial</label>
@@ -1130,8 +1131,9 @@ fbq('track', 'PageView');
             <div class="adm-field"><label>Maraqlanılan müəssisə <span class="req">*</span></label>
               <select id="adm-inst" class="adm-select" onchange="admUpdateBranchOptions()">
                 <option value="">Seçin</option>
-                <option value="Evrika Liseyi">Evrika Liseyi</option>
-                <option value="Evrika Montessori Kids Academy">Evrika Montessori Kids Academy</option>
+                <option value="Evrika Beynəlxalq Elm və Texnologiya Liseyi">Evrika Beynəlxalq Elm və Texnologiya Liseyi</option>
+                <option value="Evrika Beynəlxalq Elm və Texnologiya Liseyi — Liseyin Gənclik filialı">Evrika Beynəlxalq Elm və Texnologiya Liseyi — Liseyin Gənclik filialı</option>
+                <option value="Evrika Montessori Kids">Evrika Montessori Kids</option>
               </select>
             </div>
             <div class="adm-field"><label>Filial <span class="req">*</span></label><select id="adm-branch" class="adm-select"></select></div>
@@ -8386,8 +8388,9 @@ fbq('track', 'PageView');
         ];
 
         const ADM_BRANCH_MAP = {
-            'Evrika Liseyi': ['Mərkəzi korpus', 'Gənclik filialı'],
-            'Evrika Montessori Kids Academy': ['Montessori']
+            'Evrika Beynəlxalq Elm və Texnologiya Liseyi': ['Mərkəzi korpus'],
+            'Evrika Beynəlxalq Elm və Texnologiya Liseyi — Liseyin Gənclik filialı': ['Gənclik filialı'],
+            'Evrika Montessori Kids': ['Montessori']
         };
 
         let admLeads = [];
