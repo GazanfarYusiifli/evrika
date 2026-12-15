@@ -20,8 +20,6 @@ export default async function handler(req, res) {
     payStatus,
     dt,
     festCode,
-    verifyUrl,
-    qrImgUrl,
     team,
     school,
     pCount,
@@ -30,7 +28,9 @@ export default async function handler(req, res) {
     mentorPhone,
     guardian,
     phone,
-    email
+    email,
+    pdfBase64,
+    pdfFilename
   } = req.body || {};
 
   const targetEmail = String(toEmail || '').trim();
@@ -81,12 +81,6 @@ export default async function handler(req, res) {
             </div>
           </div>
 
-          <div style="text-align: center; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 16px; margin-bottom: 18px;">
-            ${qrImgUrl ? `<img src="${esc(qrImgUrl)}" alt="${esc(festCode)}" style="width: 130px; height: 130px; display: block; margin: 0 auto 10px;">` : ''}
-            <div style="font-size: 18px; font-weight: bold; color: #0369a1; letter-spacing: 1px;">${esc(festCode)}</div>
-            ${verifyUrl ? `<div style="margin-top: 8px;"><a href="${esc(verifyUrl)}" style="color: #2563eb; font-size: 13px; font-weight: bold; text-decoration: none;">QR Yoxla (Verify) →</a></div>` : ''}
-          </div>
-
           <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
             <tr><td style="padding: 8px 0; color: #64748b; width: 42%;">Komandanın adı:</td><td style="padding: 8px 0; font-weight: bold;">${esc(team)}</td></tr>
             <tr><td style="padding: 8px 0; color: #64748b;">Məktəbin adı:</td><td style="padding: 8px 0; font-weight: bold;">${esc(school)}</td></tr>
@@ -105,9 +99,20 @@ export default async function handler(req, res) {
     `
   };
 
+  if (pdfBase64 && typeof pdfBase64 === 'string') {
+    const cleanB64 = pdfBase64.replace(/^data:application\/pdf;base64,/, '');
+    mailOptions.attachments = [
+      {
+        filename: pdfFilename || `${(festCode || 'Evrika_Event').replace(/[^a-zA-Z0-9_-]/g, '_')}_detallar.pdf`,
+        content: Buffer.from(cleanB64, 'base64'),
+        contentType: 'application/pdf'
+      }
+    ];
+  }
+
   try {
     await transporter.sendMail(mailOptions);
-    return res.status(200).json({ success: true, message: 'E-mail uğurla göndərildi!' });
+    return res.status(200).json({ success: true, message: 'PDF və detallar e-mailə uğurla göndərildi!' });
   } catch (err) {
     console.error('send-event-share error:', err);
     return res.status(500).json({ message: 'E-mail göndərilə bilmədi: ' + err.message });

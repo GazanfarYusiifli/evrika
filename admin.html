@@ -5052,7 +5052,7 @@ fbq('track', 'PageView');
                 <i class="fas fa-share-alt"></i> Paylaş (Share)
               </button>
               <button type="button" onclick="window.shareEventPdf()" style="padding:11px 15px; border-radius:10px; border:1px solid rgba(59,130,246,0.4); background:rgba(59,130,246,0.14); color:#60a5fa; font-weight:800; font-size:0.84rem; cursor:pointer; display:inline-flex; align-items:center; gap:7px;">
-                <i class="fas fa-file-pdf"></i> PDF / Çap et
+                <i class="fas fa-file-pdf"></i> PDF Yüklə
               </button>
               <button type="button" onclick="window.shareEventImage()" style="padding:11px 15px; border-radius:10px; border:1px solid rgba(16,185,129,0.4); background:rgba(16,185,129,0.14); color:#34d399; font-weight:800; font-size:0.84rem; cursor:pointer; display:inline-flex; align-items:center; gap:7px;">
                 <i class="fas fa-image"></i> Şəkil (PNG)
@@ -5102,15 +5102,96 @@ fbq('track', 'PageView');
       return [
         `🏆 ${d.evName || 'EVRİKA FEST 2027'} — Qeydiyyat Detalları`,
         `📌 Kateqoriya: ${d.cat} • 55 AZN`,
-        `🎟️ Kupon Kodu: ${d.festCode}`,
+        `🎟️ Qeydiyyat Kodu: ${d.festCode}`,
         `💳 Ödəniş Statusu: ${d.payStatus} (${d.dt})`,
         `👥 Komanda: ${d.team}`,
         `🏫 Məktəb: ${d.school}`,
         `🧑‍🚀 İştirakçı (${d.pCount} nəfər): ${d.participants}`,
         `👨‍🏫 Mentor: ${d.mentor} (${d.mentorPhone})`,
-        `📞 Əlaqə: ${d.guardian} • ${d.phone} • ${d.email}`,
-        `🔗 QR Yoxla: ${d.verifyUrl}`
+        `📞 Əlaqə: ${d.guardian} • ${d.phone} • ${d.email}`
       ].join('\n');
+    };
+
+    window.buildEventCardCanvas = () => {
+      const d = window._currentEventShareData || {};
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 860;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#8B1A2B';
+      ctx.fillRect(0, 0, canvas.width, 138);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px Arial';
+      ctx.fillText('EVRİKA TƏHSİL EKOSİSTEMİ · EVRİKA CRM', 48, 48);
+      ctx.font = 'bold 34px Arial';
+      ctx.fillText(`${d.evName || 'EVRİKA FEST 2027'} — Qeydiyyat Detalları`, 48, 98);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(48, 168, 1104, 96);
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(48, 168, 1104, 96);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 26px Arial';
+      ctx.fillText(`${d.cat || '-'} • 55 AZN`, 72, 212);
+      ctx.fillStyle = '#475569';
+      ctx.font = '20px Arial';
+      ctx.fillText(`Kod: ${d.festCode || '-'}   |   Status: ${d.payStatus || '-'}   |   Tarix: ${d.dt || '-'}`, 72, 246);
+
+      const rows = [
+        ['Komandanın adı:', d.team],
+        ['Məktəbin adı:', d.school],
+        ['İştirakçı sayı:', `${d.pCount || '-'} nəfər`],
+        ['İştirakçılar:', String(d.participants || '-')],
+        ['Mentor:', `${d.mentor || '-'} (${d.mentorPhone || '-'})`],
+        ['Valideyn / Əlaqə:', `${d.guardian || '-'} • ${d.phone || '-'}`],
+        ['E-mail:', d.email || '-']
+      ];
+      let y = 330;
+      rows.forEach(([lbl, val]) => {
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 21px Arial';
+        ctx.fillText(lbl, 48, y);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 21px Arial';
+        const valStr = String(val || '-');
+        ctx.fillText(valStr.length > 62 ? valStr.slice(0, 60) + '…' : valStr, 310, y);
+        ctx.strokeStyle = '#f1f5f9';
+        ctx.beginPath(); ctx.moveTo(48, y + 20); ctx.lineTo(1152, y + 20); ctx.stroke();
+        y += 66;
+      });
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '16px Arial';
+      ctx.fillText('© 2026 Evrika Təhsil Ekosistemi · EVRIKA CRM', 48, 825);
+      return canvas;
+    };
+
+    window.ensureJsPdfLoaded = () => {
+      if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+        s.onload = () => (window.jspdf && window.jspdf.jsPDF) ? resolve(window.jspdf.jsPDF) : reject(new Error('jsPDF yüklənmədi'));
+        s.onerror = () => reject(new Error('jsPDF CDN xətası'));
+        document.head.appendChild(s);
+      });
+    };
+
+    window.buildEventPdfDoc = async () => {
+      const jsPDF = await window.ensureJsPdfLoaded();
+      const canvas = window.buildEventCardCanvas();
+      const imgData = canvas.toDataURL('image/jpeg', 0.94);
+      const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+      const pdfW = doc.internal.pageSize.getWidth();
+      const pdfH = (canvas.height * pdfW) / canvas.width;
+      const yOffset = Math.max(0, (doc.internal.pageSize.getHeight() - pdfH) / 2);
+      doc.addImage(imgData, 'JPEG', 0, yOffset, pdfW, pdfH);
+      return doc;
     };
 
     window.shareEventEmail = async () => {
@@ -5122,17 +5203,26 @@ fbq('track', 'PageView');
         if (statusEl) { statusEl.style.color = '#f87171'; statusEl.innerText = 'Düzgün e-mail ünvanı daxil edin!'; }
         return;
       }
-      if (btn) { btn.disabled = true; btn.innerText = 'Göndərilir...'; }
-      if (statusEl) { statusEl.style.color = '#93c5fd'; statusEl.innerText = 'E-mail göndərilir...'; }
+      if (btn) { btn.disabled = true; btn.innerText = 'PDF hazırlanır...'; }
+      if (statusEl) { statusEl.style.color = '#93c5fd'; statusEl.innerText = 'PDF hazırlanır və göndərilir...'; }
       try {
+        let pdfBase64 = '';
+        const pdfFilename = `${(d.festCode || 'Evrika_Event').replace(/[^a-zA-Z0-9_-]/g, '_')}_detallar.pdf`;
+        try {
+          const doc = await window.buildEventPdfDoc();
+          pdfBase64 = doc.output('datauristring').split(',')[1] || '';
+        } catch (pdfErr) {
+          console.warn('PDF generation fallback:', pdfErr);
+        }
+
         const res = await fetch('/api/send-event-share', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ toEmail, ...d })
+          body: JSON.stringify({ toEmail, ...d, pdfBase64, pdfFilename })
         });
         const json = await res.json().catch(() => ({}));
         if (res.ok && json.success) {
-          if (statusEl) { statusEl.style.color = '#34d399'; statusEl.innerText = `✓ ${toEmail} ünvanına göndərildi!`; }
+          if (statusEl) { statusEl.style.color = '#34d399'; statusEl.innerText = `✓ PDF və detallar ${toEmail} ünvanına göndərildi!`; }
         } else {
           if (statusEl) { statusEl.style.color = '#f87171'; statusEl.innerText = json.message || 'E-mail göndərilmədi.'; }
         }
@@ -5167,8 +5257,18 @@ fbq('track', 'PageView');
       }
     };
 
-    window.shareEventPdf = () => {
+    window.shareEventPdf = async () => {
       const d = window._currentEventShareData || {};
+      const statusEl = document.getElementById('ev-share-status');
+      const filename = `${(d.festCode || 'Evrika_Event').replace(/[^a-zA-Z0-9_-]/g, '_')}_detallar.pdf`;
+      try {
+        const doc = await window.buildEventPdfDoc();
+        doc.save(filename);
+        if (statusEl) { statusEl.style.color = '#34d399'; statusEl.innerText = `✓ ${filename} yükləndi!`; }
+        return;
+      } catch (e) {
+        console.warn('Direct PDF save failed, falling back to print:', e);
+      }
       const win = window.open('', '_blank', 'width=800,height=900');
       if (!win) { alert('Pop-up bloklanıb. Zəhmət olmasa icazə verin.'); return; }
       win.document.write(`<!DOCTYPE html><html lang="az"><head><meta charset="utf-8"><title>${d.festCode} — ${d.evName}</title>
@@ -5179,7 +5279,6 @@ fbq('track', 'PageView');
           .hdr h1{margin:6px 0 0;font-size:20px}
           .sec{padding:22px 26px}
           .top{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin-bottom:16px}
-          .qr{display:flex;justify-content:space-between;align-items:center;border:1px dashed #94a3b8;border-radius:10px;padding:14px;margin-bottom:16px}
           table{width:100%;border-collapse:collapse;font-size:14px}
           td{padding:8px 0;border-bottom:1px solid #f1f5f9}
           td:first-child{color:#64748b;width:42%}
@@ -5190,7 +5289,6 @@ fbq('track', 'PageView');
           <div class="hdr"><div style="font-size:11px;opacity:.85">EVRİKA TƏHSİL EKOSİSTEMİ</div><h1>${d.evName} — Qeydiyyat Detalları</h1></div>
           <div class="sec">
             <div class="top"><div><div style="font-size:11px;color:#64748b">KATEQORİYA</div><div style="font-size:17px;font-weight:bold">${d.cat} • 55 AZN</div></div><div style="text-align:right"><b>${d.payStatus}</b><div style="font-size:12px;color:#64748b">${d.dt}</div></div></div>
-            <div class="qr"><div><div style="font-size:11px;color:#64748b">GİRİŞ KUPONU</div><div style="font-size:20px;font-weight:bold;color:#0369a1">${d.festCode}</div><div style="font-size:12px;color:#475569;margin-top:4px">${d.verifyUrl}</div></div><img src="${d.qrImgUrl}" width="100" height="100"></div>
             <table>
               <tr><td>Komandanın adı</td><td>${d.team}</td></tr>
               <tr><td>Məktəbin adı</td><td>${d.school}</td></tr>
@@ -5207,77 +5305,15 @@ fbq('track', 'PageView');
       win.document.close();
     };
 
-    window.shareEventImage = async () => {
+    window.shareEventImage = () => {
       const d = window._currentEventShareData || {};
       const statusEl = document.getElementById('ev-share-status');
-      const canvas = document.createElement('canvas');
-      canvas.width = 820;
-      canvas.height = 640;
-      const ctx = canvas.getContext('2d');
-
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = '#8B1A2B';
-      ctx.fillRect(0, 0, canvas.width, 105);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 14px Arial';
-      ctx.fillText('EVRİKA TƏHSİL EKOSİSTEMİ · EVRİKA CRM', 36, 36);
-      ctx.font = 'bold 26px Arial';
-      ctx.fillText(`${d.evName || 'EVRİKA FEST 2027'} — Qeydiyyat Detalları`, 36, 74);
-
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(36, 128, 748, 74);
-      ctx.strokeStyle = '#e2e8f0';
-      ctx.strokeRect(36, 128, 748, 74);
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 20px Arial';
-      ctx.fillText(`${d.cat || '-'} • 55 AZN`, 54, 162);
-      ctx.fillStyle = '#64748b';
-      ctx.font = '14px Arial';
-      ctx.fillText(`Kupon: ${d.festCode || '-'}   |   Status: ${d.payStatus || '-'}   |   Tarix: ${d.dt || '-'}`, 54, 186);
-
-      const rows = [
-        ['Komandanın adı:', d.team],
-        ['Məktəbin adı:', d.school],
-        ['İştirakçı sayı:', `${d.pCount || '-'} nəfər`],
-        ['İştirakçılar:', String(d.participants || '-').slice(0, 68)],
-        ['Mentor:', `${d.mentor || '-'} (${d.mentorPhone || '-'})`],
-        ['Valideyn / Əlaqə:', `${d.guardian || '-'} • ${d.phone || '-'}`],
-        ['E-mail:', d.email || '-']
-      ];
-      let y = 248;
-      rows.forEach(([lbl, val]) => {
-        ctx.fillStyle = '#64748b';
-        ctx.font = 'bold 15px Arial';
-        ctx.fillText(lbl, 36, y);
-        ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 15px Arial';
-        ctx.fillText(String(val || '-'), 220, y);
-        ctx.strokeStyle = '#f1f5f9';
-        ctx.beginPath(); ctx.moveTo(36, y + 14); ctx.lineTo(610, y + 14); ctx.stroke();
-        y += 46;
-      });
-
-      const downloadCanvas = () => {
-        const a = document.createElement('a');
-        a.download = `${(d.festCode || 'Evrika_Event').replace(/[^a-zA-Z0-9_-]/g, '_')}_detallar.png`;
-        a.href = canvas.toDataURL('image/png');
-        a.click();
-        if (statusEl) { statusEl.style.color = '#34d399'; statusEl.innerText = '✓ Şəkil (PNG) yükləndi!'; }
-      };
-
-      const qrImg = new Image();
-      qrImg.crossOrigin = 'anonymous';
-      qrImg.onload = () => {
-        ctx.drawImage(qrImg, 635, 235, 145, 145);
-        ctx.fillStyle = '#0369a1';
-        ctx.font = 'bold 16px Arial';
-        ctx.fillText(d.festCode || '', 660, 404);
-        downloadCanvas();
-      };
-      qrImg.onerror = () => downloadCanvas();
-      qrImg.src = d.qrImgUrl;
+      const canvas = window.buildEventCardCanvas();
+      const a = document.createElement('a');
+      a.download = `${(d.festCode || 'Evrika_Event').replace(/[^a-zA-Z0-9_-]/g, '_')}_detallar.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      if (statusEl) { statusEl.style.color = '#34d399'; statusEl.innerText = '✓ Şəkil (PNG) yükləndi!'; }
     };
 
     window.renderEventsTable = () => {
