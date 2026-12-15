@@ -1364,43 +1364,43 @@ fbq('track', 'PageView');
     <!-- Dedicated Valideyn Səsi (Feedback & Survey) View -->
     <div id="view-parent-voice" class="content" style="display: none;">
       <!-- 8 Key Metrics Cards -->
-      <div class="stats-grid" style="grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 15px; margin-bottom: 25px;">
-        <div class="ems-stat-card" style="--accent: var(--royal-blue); padding: 18px 20px;">
+      <div class="stats-grid" id="pv-kpi-cards" style="grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 15px; margin-bottom: 25px;">
+        <div class="ems-stat-card" data-pv-card="all" onclick="filterPvByCard('all')" style="--accent: var(--royal-blue); padding: 18px 20px; cursor: pointer; transition: 0.2s;">
           <div class="ems-stat-icon" style="width:40px; height:40px; font-size:1.1rem;"><i class="fas fa-comments"></i></div>
           <div class="stat-lab" style="font-size:0.75rem;">Ümumi Müraciət</div>
           <div class="stat-val" id="pv-total" style="font-size:1.6rem;">0</div>
         </div>
-        <div class="ems-stat-card" style="--accent: var(--success); padding: 18px 20px;">
+        <div class="ems-stat-card" data-pv-card="positive" onclick="filterPvByCard('positive')" style="--accent: var(--success); padding: 18px 20px; cursor: pointer; transition: 0.2s;">
           <div class="ems-stat-icon" style="width:40px; height:40px; font-size:1.1rem;"><i class="fas fa-smile-beam"></i></div>
           <div class="stat-lab" style="font-size:0.75rem;">Müsbət Rəylər</div>
           <div class="stat-val" id="pv-positive" style="color: var(--success); font-size:1.6rem;">0</div>
         </div>
-        <div class="ems-stat-card" style="--accent: #38bdf8; padding: 18px 20px;">
+        <div class="ems-stat-card" data-pv-card="suggestions" onclick="filterPvByCard('suggestions')" style="--accent: #38bdf8; padding: 18px 20px; cursor: pointer; transition: 0.2s;">
           <div class="ems-stat-icon" style="width:40px; height:40px; font-size:1.1rem;"><i class="fas fa-lightbulb"></i></div>
           <div class="stat-lab" style="font-size:0.75rem;">Təkliflər</div>
           <div class="stat-val" id="pv-suggestions" style="color: #38bdf8; font-size:1.6rem;">0</div>
         </div>
-        <div class="ems-stat-card" style="--accent: #f59e0b; padding: 18px 20px;">
+        <div class="ems-stat-card" data-pv-card="inquiries" onclick="filterPvByCard('inquiries')" style="--accent: #f59e0b; padding: 18px 20px; cursor: pointer; transition: 0.2s;">
           <div class="ems-stat-icon" style="width:40px; height:40px; font-size:1.1rem;"><i class="fas fa-question-circle"></i></div>
           <div class="stat-lab" style="font-size:0.75rem;">Müraciətlər</div>
           <div class="stat-val" id="pv-inquiries" style="color: #f59e0b; font-size:1.6rem;">0</div>
         </div>
-        <div class="ems-stat-card" style="--accent: var(--error); padding: 18px 20px;">
+        <div class="ems-stat-card" data-pv-card="complaints" onclick="filterPvByCard('complaints')" style="--accent: var(--error); padding: 18px 20px; cursor: pointer; transition: 0.2s;">
           <div class="ems-stat-icon" style="width:40px; height:40px; font-size:1.1rem;"><i class="fas fa-exclamation-triangle"></i></div>
           <div class="stat-lab" style="font-size:0.75rem;">Narazılıqlar</div>
           <div class="stat-val" id="pv-complaints" style="color: var(--error); font-size:1.6rem;">0</div>
         </div>
-        <div class="ems-stat-card" style="--accent: #10b981; padding: 18px 20px;">
+        <div class="ems-stat-card" data-pv-card="responded" onclick="filterPvByCard('responded')" style="--accent: #10b981; padding: 18px 20px; cursor: pointer; transition: 0.2s;">
           <div class="ems-stat-icon" style="width:40px; height:40px; font-size:1.1rem;"><i class="fas fa-check-double"></i></div>
           <div class="stat-lab" style="font-size:0.75rem;">Cavablandırılmış</div>
           <div class="stat-val" id="pv-responded" style="color: #10b981; font-size:1.6rem;">0</div>
         </div>
-        <div class="ems-stat-card" style="--accent: #f97316; padding: 18px 20px;">
+        <div class="ems-stat-card" data-pv-card="open" onclick="filterPvByCard('open')" style="--accent: #f97316; padding: 18px 20px; cursor: pointer; transition: 0.2s;">
           <div class="ems-stat-icon" style="width:40px; height:40px; font-size:1.1rem;"><i class="fas fa-clock"></i></div>
           <div class="stat-lab" style="font-size:0.75rem;">Açıq Müraciətlər</div>
           <div class="stat-val" id="pv-open" style="color: #f97316; font-size:1.6rem;">0</div>
         </div>
-        <div class="ems-stat-card" style="--accent: #a855f7; padding: 18px 20px;">
+        <div class="ems-stat-card" data-pv-card="avg" onclick="filterPvByCard('responded')" style="--accent: #a855f7; padding: 18px 20px; cursor: pointer; transition: 0.2s;">
           <div class="ems-stat-icon" style="width:40px; height:40px; font-size:1.1rem;"><i class="fas fa-stopwatch"></i></div>
           <div class="stat-lab" style="font-size:0.75rem;">Orta Müddət</div>
           <div class="stat-val" id="pv-avg-time" style="color: #a855f7; font-size:1.6rem;">1.2 saat</div>
@@ -1442,7 +1442,7 @@ fbq('track', 'PageView');
           <i class="fas fa-search" style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
           <input type="text" id="search-pv-input" placeholder="Valideyn, şagird, məsul əməkdaş və ya telefon axtar..." class="admin-input" style="padding-left: 55px;" oninput="renderParentVoice()">
         </div>
-        <select id="filter-pv-type" class="admin-input" style="width: 220px; cursor: pointer;" onchange="renderParentVoice()">
+        <select id="filter-pv-type" class="admin-input" style="width: 220px; cursor: pointer;" onchange="window._pvCardFilterMode=null; renderParentVoice()">
           <option value="all">Bütün Rəy Növləri</option>
           <option value="Təklifim var">Təkliflər</option>
           <option value="Müraciətim var">Müraciətlər</option>
@@ -1450,7 +1450,7 @@ fbq('track', 'PageView');
           <option value="Narazılığımı bildirmək istəyirəm">Narazılıqlar</option>
           <option value="Hazırda yoxdur">Rəy Qeyd Edilməyənlər</option>
         </select>
-        <select id="filter-pv-status" class="admin-input" style="width: 200px; cursor: pointer;" onchange="renderParentVoice()">
+        <select id="filter-pv-status" class="admin-input" style="width: 200px; cursor: pointer;" onchange="window._pvCardFilterMode=null; renderParentVoice()">
           <option value="all">Bütün Statuslar</option>
           <option value="Yeni">Yeni</option>
           <option value="Təyin Edildi">Təyin Edildi</option>
@@ -2997,6 +2997,43 @@ fbq('track', 'PageView');
       };
     }
 
+    window.filterPvByCard = (mode) => {
+        const typeEl = document.getElementById('filter-pv-type');
+        const statusEl = document.getElementById('filter-pv-status');
+        window._pvCardFilterMode = null;
+
+        if (mode === 'all') {
+            if (typeEl) typeEl.value = 'all';
+            if (statusEl) statusEl.value = 'all';
+        } else if (mode === 'positive') {
+            if (typeEl) typeEl.value = 'Müsbət rəy bildirmək istəyirəm';
+            if (statusEl) statusEl.value = 'all';
+        } else if (mode === 'suggestions') {
+            if (typeEl) typeEl.value = 'Təklifim var';
+            if (statusEl) statusEl.value = 'all';
+        } else if (mode === 'inquiries') {
+            if (typeEl) typeEl.value = 'Müraciətim var';
+            if (statusEl) statusEl.value = 'all';
+        } else if (mode === 'complaints') {
+            if (typeEl) typeEl.value = 'Narazılığımı bildirmək istəyirəm';
+            if (statusEl) statusEl.value = 'all';
+        } else if (mode === 'responded' || mode === 'open') {
+            if (typeEl) typeEl.value = 'all';
+            if (statusEl) statusEl.value = 'all';
+            window._pvCardFilterMode = mode;
+        }
+
+        document.querySelectorAll('#pv-kpi-cards .ems-stat-card').forEach(card => {
+            const isAct = card.getAttribute('data-pv-card') === mode;
+            card.style.outline = isAct ? '2px solid var(--accent)' : 'none';
+            card.style.transform = isAct ? 'translateY(-3px)' : '';
+        });
+
+        renderParentVoice();
+        const tb = document.getElementById('pv-tbody');
+        if (tb) tb.closest('.table-wrapper')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
     window.renderParentVoice = () => {
         if (!document.getElementById('pv-tbody')) return;
         
@@ -3165,12 +3202,22 @@ fbq('track', 'PageView');
 
           let matchesType = true;
           if (typeFilter !== 'all') {
-            matchesType = (f.parent_feedback_type || '') === typeFilter;
+            const ft = f.parent_feedback_type || '';
+            if (typeFilter.includes('Müsbət')) matchesType = ft.includes('Müsbət');
+            else if (typeFilter.includes('Təklif')) matchesType = ft.includes('Təklif');
+            else if (typeFilter.includes('Narazı')) matchesType = ft.includes('Narazı');
+            else if (typeFilter.includes('Müraciət')) matchesType = ft.includes('Müraciət');
+            else matchesType = ft === typeFilter;
           }
 
           let matchesStatus = true;
-          if (statusFilter !== 'all') {
-            matchesStatus = (f.status || 'Yeni') === statusFilter;
+          const st = f.status || 'Yeni';
+          if (window._pvCardFilterMode === 'responded') {
+            matchesStatus = (st === 'Cavablandırıldı' || st === 'Bağlandı' || st === 'Responded' || st === 'Closed');
+          } else if (window._pvCardFilterMode === 'open') {
+            matchesStatus = !(st === 'Cavablandırıldı' || st === 'Bağlandı' || st === 'Responded' || st === 'Closed');
+          } else if (statusFilter !== 'all') {
+            matchesStatus = st === statusFilter;
           }
 
           return matchesQ && matchesType && matchesStatus;
