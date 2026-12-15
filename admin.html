@@ -5682,17 +5682,30 @@ fbq('track', 'PageView');
           'lisey1':'Nərimanov filialı', 'lisey2':'Gənclik filialı', 'montessori':'Montessori',
           'victory':'Victory', 'zumrud':'Zümrüd'
         };
-        const fullName = p.fullName || p['Ad Soyad'] || p.name || (p['[2.Şagird] Adı'] ? p['[2.Şagird] Adı'] + ' ' + (p['[2.Şagird] Soyadı']||'') : 'Adsız');
+        const fullName = p.fullName || p.fullname || p['Ad Soyad'] || p.name || (p['[2.Şagird] Adı'] ? p['[2.Şagird] Adı'] + ' ' + (p['[2.Şagird] Soyadı']||'') : 'Adsız');
         const amount = parseFloat(String(p.epoint_amount || p.amount || 0).replace(/[^0-9.]/g,'')) || 0;
         const phone = p.phone || p.tel || p['[1.Əlaqə] Əlaqə Nömrəsi'] || '-';
         const email = p.email || p.parent_email || p['[1.Əlaqə] E-mail'] || '';
         const date = formatDateStr(p.paid_at || p.epoint_date || p.submissionDate || p.created_at);
         const orderNum = p.order_id ? (String(p.order_id).startsWith('EV-') ? p.order_id : `EV-${String(p.order_id).padStart(4, '0')}`) : (p._db_id_ ? `EV-${String(p._db_id_).padStart(4, '0')}` : '---');
         const s = getGranularSource(p);
-        const branchLabel = MAP[s] || String(s).replace('Qeydiyyat - ', '') || 'Evrika';
+        const branchLabel = p.branch_name || MAP[s] || String(s).replace('Qeydiyyat - ', '') || 'Evrika';
         const kind = window.getKuponKind(p);
         const kindLabel = kind === 'event' ? 'Event Kuponu (55 AZN)' : `Qeydiyyat Kuponu (${amount || 30} AZN)`;
-        return { id: p._db_id_ || p.id || orderNum, fullName, amount, phone, email, date, orderNum, branchLabel, kind, kindLabel };
+        const eventName = p.event_name || p['Event Name'] || '';
+        const school = p.school || p['Məktəb'] || p['[2.Şagird] Məktəb'] || '';
+        const teamName = p.team_name || p['Komanda'] || '';
+        const category = p.category || p['Kateqoriya'] || '';
+        const participants = p.participants || p['İştirakçılar'] || '';
+        const participantCount = p.participant_count || p['İştirakçı sayı'] || '';
+        const mentorName = p.mentor_name || p['Mentor'] || '';
+        const mentorPhone = p.mentor_phone || '';
+        const couponCode = p.coupon_code || '';
+        return {
+            id: p._db_id_ || p.id || orderNum,
+            fullName, amount, phone, email, date, orderNum, branchLabel, kind, kindLabel,
+            eventName, school, teamName, category, participants, participantCount, mentorName, mentorPhone, couponCode
+        };
     };
 
     window.renderKupon = () => {
@@ -5917,9 +5930,10 @@ fbq('track', 'PageView');
         const records = targets.map(t => window.getKuponMeta(t));
         const totalAmount = records.reduce((s, r) => s + (parseFloat(r.amount) || 0), 0);
 
-        const lines = records.slice(0, 25).map((r, i) =>
-            `${i + 1}) ${r.fullName} — ${r.kindLabel} (${r.amount} AZN) | № ${r.orderNum} | ${r.phone} | ${r.date}`
-        );
+        const lines = records.slice(0, 25).map((r, i) => {
+            const extra = [r.category, r.teamName ? `Komanda: ${r.teamName}` : '', r.school, r.couponCode].filter(Boolean).join(' · ');
+            return `${i + 1}) ${r.fullName} — ${r.kindLabel} (${r.amount} AZN) | № ${r.orderNum}${extra ? ` | ${extra}` : ''} | ${r.phone} | ${r.date}`;
+        });
         if (records.length > 25) lines.push(`... və daha ${records.length - 25} müraciət`);
 
         const text = [
@@ -5940,18 +5954,26 @@ fbq('track', 'PageView');
         const groupLabel = getKuponBulkGroupLabel();
         const records = targets.map(t => window.getKuponMeta(t));
         const totalAmount = records.reduce((s, r) => s + (parseFloat(r.amount) || 0), 0);
-        const rows = records.map((r, i) => `
+        const rows = records.map((r, i) => {
+            const extra = [r.eventName, r.category, r.teamName ? `Komanda: ${r.teamName}` : '', r.school].filter(Boolean).join(' · ');
+            return `
             <tr>
-              <td>${i + 1}</td><td><strong>${r.fullName}</strong></td><td>${r.kindLabel}</td>
-              <td>${r.amount} AZN</td><td>${r.orderNum}</td><td>${r.branchLabel}</td>
-              <td>${r.phone}</td><td>${r.date}</td>
-            </tr>`).join('');
+              <td>${i + 1}</td>
+              <td><strong>${r.fullName}</strong>${extra ? `<div style="font-size:10.5px;color:#475569;margin-top:2px;">${extra}</div>` : ''}</td>
+              <td>${r.kindLabel}</td>
+              <td>${r.amount} AZN</td>
+              <td>${r.orderNum}${r.couponCode ? `<div style="font-size:10.5px;color:#8B1A2B;font-weight:700;">${r.couponCode}</div>` : ''}</td>
+              <td>${r.branchLabel}</td>
+              <td>${r.phone}</td>
+              <td>${r.date}</td>
+            </tr>`;
+        }).join('');
         const win = window.open('', '_blank');
         if (!win) return alert('Pop-up bloklanıb, icazə verin.');
         win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${groupLabel}</title>
           <style>body{font-family:Arial,sans-serif;padding:24px;color:#0f172a}h2{color:#8B1A2B;margin:0 0 6px}p{color:#475569;margin:0 0 16px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #cbd5e1;padding:7px 9px;text-align:left}th{background:#f1f5f9}</style>
           </head><body><h2>Evrika CRM — ${groupLabel}</h2><p>Cəmi: ${records.length} müraciət · ${totalAmount} AZN</p>
-          <table><thead><tr><th>#</th><th>Ad Soyad</th><th>Növ</th><th>Məbləğ</th><th>Sifariş №</th><th>Filial</th><th>Əlaqə</th><th>Tarix</th></tr></thead><tbody>${rows}</tbody></table>
+          <table><thead><tr><th>#</th><th>Ad Soyad / Tədbir</th><th>Növ</th><th>Məbləğ</th><th>Sifariş / Kupon</th><th>Filial</th><th>Əlaqə</th><th>Tarix</th></tr></thead><tbody>${rows}</tbody></table>
           <script>window.onload=function(){window.print();}<\/script></body></html>`);
         win.document.close();
     };
@@ -5969,7 +5991,41 @@ fbq('track', 'PageView');
         const body = document.getElementById('kupon-share-body');
         document.getElementById('kupon-share-title').innerHTML = `<span class="kupon-icon-badge" style="width:32px;height:32px;border-radius:9px;font-size:0.85rem;"><i class="fas fa-share-alt"></i></span> <span>${meta.fullName} — Həmkarla Paylaş</span>`;
 
-        const defaultMsg = `Evrika CRM — Kupon Müraciəti:\nAd Soyad: ${meta.fullName}\nNöv: ${meta.kindLabel} (${meta.amount} AZN)\nSifariş №: ${meta.orderNum}\nFilial: ${meta.branchLabel}\nƏlaqə: ${meta.phone}${meta.email ? ' | ' + meta.email : ''}\nTarix: ${meta.date}`;
+        const personalLines = [
+            `Ad Soyad: ${meta.fullName}`,
+            `Telefon: ${meta.phone}`,
+            meta.email ? `E-mail: ${meta.email}` : ''
+        ].filter(Boolean);
+
+        const eventLines = [
+            meta.eventName ? `Tədbir: ${meta.eventName}` : '',
+            `Filial: ${meta.branchLabel}`,
+            meta.school ? `Məktəb: ${meta.school}` : '',
+            meta.teamName ? `Komanda: ${meta.teamName}` : '',
+            meta.category ? `Kateqoriya: ${meta.category}` : '',
+            meta.participantCount ? `İştirakçı sayı: ${meta.participantCount}` : '',
+            meta.participants ? `İştirakçılar: ${meta.participants}` : '',
+            meta.mentorName ? `Mentor: ${meta.mentorName}${meta.mentorPhone ? ' (' + meta.mentorPhone + ')' : ''}` : ''
+        ].filter(Boolean);
+
+        const paymentLines = [
+            `Kupon növü: ${meta.kindLabel}`,
+            meta.couponCode ? `Kupon kodu: ${meta.couponCode}` : '',
+            `Ödəniş məbləği: ${meta.amount} AZN`,
+            `Sifariş №: ${meta.orderNum}`,
+            `Tarix: ${meta.date}`
+        ].filter(Boolean);
+
+        const defaultMsg = [
+            'Evrika CRM — Kupon Müraciəti',
+            '',
+            'Şəxsi və Əlaqə:',
+            ...personalLines,
+            ...(eventLines.length ? ['', 'Təhsil və Tədbir:', ...eventLines] : []),
+            '',
+            'Ödəniş və Kupon:',
+            ...paymentLines
+        ].join('\n');
 
         body.innerHTML = `
           <div class="kupon-summary-chip">
