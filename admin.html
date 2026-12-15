@@ -132,6 +132,87 @@
       .modal-header { padding: 40px 50px; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
       .modal-header h3 { font-size: 1.8rem; font-weight: 900; letter-spacing: -1px; }
       .modal-body { padding: 50px; max-height: 70vh; overflow-y: auto; }
+
+      /* --- Modern Kupon Share & Bulk Panel UI --- */
+      .kupon-toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+      .kupon-select, .kupon-search {
+        padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,0.04);
+        color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); font-size: 0.84rem; font-weight: 600;
+        outline: none; transition: all 0.2s ease;
+      }
+      .kupon-select {
+        appearance: none; -webkit-appearance: none; padding-right: 34px; cursor: pointer;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat; background-position: right 12px center;
+      }
+      .kupon-select option { background: #0f172a; color: #f8fafc; }
+      .kupon-select:focus, .kupon-search:focus { border-color: #8B1A2B; background-color: rgba(255,255,255,0.07); box-shadow: 0 0 0 3px rgba(139,26,43,0.18); }
+
+      .kupon-bulk-card {
+        margin-bottom: 24px; padding: 22px 24px; border-radius: 22px;
+        background: linear-gradient(145deg, rgba(139,26,43,0.11), rgba(15,23,42,0.55));
+        border: 1px solid rgba(139,26,43,0.34);
+        box-shadow: 0 18px 42px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.06);
+        backdrop-filter: blur(14px);
+      }
+      .kupon-bulk-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+      .kupon-bulk-title-wrap { display: flex; align-items: center; gap: 13px; }
+      .kupon-icon-badge {
+        width: 42px; height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(135deg, #8B1A2B, #c81e3a); color: #fff; font-size: 1.05rem;
+        box-shadow: 0 8px 20px rgba(139,26,43,0.35); flex-shrink: 0;
+      }
+      .kupon-count-pill {
+        padding: 7px 14px; border-radius: 999px; background: rgba(59,130,246,0.14);
+        border: 1px solid rgba(59,130,246,0.28); color: #60a5fa; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.2px;
+      }
+      .kupon-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
+      .kupon-label { display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; letter-spacing: 0.3px; }
+      .kupon-control {
+        width: 100%; padding: 11px 14px; border-radius: 12px;
+        background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.12);
+        color: #f8fafc; font-size: 0.88rem; font-weight: 500; outline: none; transition: all 0.2s ease;
+      }
+      .kupon-control::placeholder { color: rgba(148,163,184,0.65); }
+      .kupon-control:focus { border-color: #8B1A2B; background: rgba(255,255,255,0.08); box-shadow: 0 0 0 3px rgba(139,26,43,0.22); }
+      select.kupon-control {
+        appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat; background-position: right 12px center;
+      }
+      select.kupon-control option { background: #0f172a; color: #f8fafc; }
+
+      .kupon-actions-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); }
+      .kupon-btn {
+        display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px;
+        font-size: 0.84rem; font-weight: 700; border: 1px solid transparent; cursor: pointer;
+        transition: all 0.2s ease; letter-spacing: 0.1px;
+      }
+      .kupon-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+      .kupon-btn:active { transform: translateY(0); }
+      .kupon-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+      .kupon-btn-primary { background: linear-gradient(135deg, #8B1A2B, #b91c3b); color: #fff; box-shadow: 0 8px 20px rgba(139,26,43,0.3); }
+      .kupon-btn-email { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 8px 18px rgba(37,99,235,0.28); }
+      .kupon-btn-wa { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; box-shadow: 0 8px 18px rgba(22,163,74,0.28); }
+      .kupon-btn-pdf { background: rgba(139,26,43,0.16); color: #fda4af; border-color: rgba(139,26,43,0.38); }
+      .kupon-btn-ghost { background: rgba(255,255,255,0.05); color: #e2e8f0; border-color: rgba(255,255,255,0.12); padding: 8px 14px; font-size: 0.8rem; }
+      .kupon-btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+      .modal.kupon-modal { max-width: 580px; width: 94%; border-radius: 26px; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 32px 90px rgba(0,0,0,0.55); }
+      .kupon-modal .modal-header { padding: 22px 26px; background: linear-gradient(135deg, rgba(139,26,43,0.14), rgba(255,255,255,0.02)); }
+      .kupon-modal .modal-header h3 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.3px; display: flex; align-items: center; gap: 10px; }
+      .kupon-modal .modal-close { width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1; font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+      .kupon-modal .modal-close:hover { background: rgba(239,68,68,0.2); color: #fff; border-color: rgba(239,68,68,0.4); }
+      .kupon-modal .modal-body { padding: 22px 26px 26px; display: grid; gap: 16px; max-height: 78vh; }
+      .kupon-summary-chip {
+        padding: 12px 15px; border-radius: 14px;
+        background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+        font-size: 0.84rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      }
+      .kupon-summary-chip code { padding: 3px 8px; border-radius: 6px; background: rgba(139,26,43,0.22); color: #fda4af; font-weight: 700; }
+      .kupon-input-group { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+      .kupon-input-group .kupon-control { flex: 1; min-width: 210px; }
+      .kupon-modal-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); }
       
       .detail-section { margin-bottom: 40px; }
       .detail-section h4 { font-size: 0.8rem; color: var(--burgundy); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 25px; font-weight: 800; display: flex; align-items: center; gap: 15px; }
@@ -1744,19 +1825,19 @@ fbq('track', 'PageView');
              <h3 style="font-weight: 800; font-size: 1.2rem; margin:0;"><i class="fas fa-ticket-alt" style="color:var(--burgundy); margin-right: 10px;"></i> Kupon Alanlar (Ödənişlər & Müraciətlər)</h3>
              <p style="color:var(--text-muted); font-size:0.85rem; margin-top:5px;">İmtahana giriş kuponu alan və ödəniş edən müraciətçilərin tam siyahısı</p>
            </div>
-           <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-             <input type="text" id="filter-kupon-search" oninput="renderKupon()" placeholder="Axtar (Ad, nömrə, sifariş)..." class="admin-input" style="width:210px; padding:8px 12px;">
-             <select id="filter-kupon-kind" onchange="renderKupon(); updateKuponBulkCount();" style="padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--glass-border); width: 210px;">
+           <div class="kupon-toolbar">
+             <input type="text" id="filter-kupon-search" oninput="renderKupon()" placeholder="Axtar (Ad, nömrə, sifariş)..." class="kupon-search" style="width:215px;">
+             <select id="filter-kupon-kind" onchange="renderKupon(); updateKuponBulkCount();" class="kupon-select" style="width:210px;">
                <option value="all">Bütün Kuponlar</option>
                <option value="event">Event Kuponları (55 AZN)</option>
                <option value="registration">Qeydiyyat Kuponları (30–35 AZN)</option>
              </select>
-             <select id="filter-kupon-status" onchange="renderKupon()" style="padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--glass-border); width: 165px;">
+             <select id="filter-kupon-status" onchange="renderKupon()" class="kupon-select" style="width:165px;">
                <option value="all">Bütün Statuslar</option>
                <option value="paid" selected>Yalnız Ödənilib</option>
                <option value="pending">Ödəniş Gözləyən</option>
              </select>
-             <select id="filter-kupon-branch" onchange="renderKupon()" style="padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--glass-border); width: 170px;">
+             <select id="filter-kupon-branch" onchange="renderKupon()" class="kupon-select" style="width:170px;">
                <option value="all">Bütün Filiallar</option>
                <option value="lisey1">Nərimanov filialı</option>
                <option value="lisey2">Gənclik filialı</option>
@@ -1764,27 +1845,30 @@ fbq('track', 'PageView');
                <option value="victory">Victory</option>
                <option value="zumrud">Zümrüd</option>
              </select>
-             <button type="button" onclick="toggleKuponBulkPanel()" class="btn-view" style="background:linear-gradient(135deg,#8B1A2B,#b91c3b); color:#fff; border:none; padding:9px 15px; font-size:0.82rem;">
+             <button type="button" onclick="toggleKuponBulkPanel()" class="kupon-btn kupon-btn-primary">
                <i class="fas fa-paper-plane"></i> Toplu Göndər
              </button>
-             <span id="kupon-locked-branch-badge" style="display:none; padding: 8px 14px; border-radius: 8px; background: rgba(16,185,129,0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.3); font-size: 0.8rem; font-weight: 700;"></span>
+             <span id="kupon-locked-branch-badge" style="display:none; padding: 8px 14px; border-radius: 10px; background: rgba(16,185,129,0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.3); font-size: 0.8rem; font-weight: 700;"></span>
            </div>
          </div>
 
          <!-- Bulk Share With Colleagues Panel -->
-         <div id="kupon-bulk-panel" style="display:none; margin-bottom:22px; padding:18px 20px; border-radius:16px; background:rgba(139,26,43,0.06); border:1px solid rgba(139,26,43,0.28);">
-           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-             <div>
-               <h4 style="margin:0; font-size:1rem; font-weight:800;"><i class="fas fa-share-alt" style="color:#8B1A2B; margin-right:7px;"></i> Həmkarlarla Toplu Paylaşım (E-mail & WhatsApp)</h4>
-               <p style="margin:3px 0 0; font-size:0.8rem; color:var(--text-muted);">Paylaşılacaq kupon qrupunu seçin, həmkarınızın e-mail və ya WhatsApp nömrəsini daxil edin — siyahı avtomatik göndəriləcək.</p>
+         <div id="kupon-bulk-panel" class="kupon-bulk-card" style="display:none;">
+           <div class="kupon-bulk-head">
+             <div class="kupon-bulk-title-wrap">
+               <div class="kupon-icon-badge"><i class="fas fa-share-alt"></i></div>
+               <div>
+                 <h4 style="margin:0; font-size:1.05rem; font-weight:800; letter-spacing:-0.2px;">Həmkarlarla Toplu Paylaşım (E-mail & WhatsApp)</h4>
+                 <p style="margin:3px 0 0; font-size:0.81rem; color:var(--text-muted);">Paylaşılacaq kupon qrupunu seçin, həmkarınızın e-mail və ya WhatsApp nömrəsini daxil edin — siyahı avtomatik göndəriləcək.</p>
+               </div>
              </div>
-             <span id="kupon-bulk-summary" style="padding:6px 12px; border-radius:999px; background:rgba(59,130,246,0.14); color:#3b82f6; font-size:0.8rem; font-weight:800;">0 müraciət</span>
+             <span id="kupon-bulk-summary" class="kupon-count-pill">0 müraciət · 0 AZN</span>
            </div>
 
-           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin-bottom:12px;">
+           <div class="kupon-form-grid">
              <div>
-               <label style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">1. Kupon Qrupunu Seçin *</label>
-               <select id="kupon-bulk-group" class="admin-input" onchange="updateKuponBulkCount()" style="padding:9px 12px;">
+               <label class="kupon-label">1. Kupon Qrupunu Seçin *</label>
+               <select id="kupon-bulk-group" class="kupon-control" onchange="updateKuponBulkCount()">
                  <option value="event">Event Kuponları (55 AZN)</option>
                  <option value="registration">Qeydiyyat Kuponları (30–35 AZN)</option>
                  <option value="selected">Cədvəldə Seçilmişlər</option>
@@ -1792,37 +1876,37 @@ fbq('track', 'PageView');
                </select>
              </div>
              <div>
-               <label style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">2. Alıcının (Həmkarın) E-maili</label>
-               <input type="text" id="kupon-bulk-to-email" class="admin-input" placeholder="məs: hemkar@evrikaliseyi.edu.az (vergüllə bir neçə)" style="padding:9px 12px;">
+               <label class="kupon-label">2. Alıcının (Həmkarın) E-maili</label>
+               <input type="text" id="kupon-bulk-to-email" class="kupon-control" placeholder="məs: hemkar@evrikaliseyi.edu.az (vergüllə bir neçə)">
              </div>
              <div>
-               <label style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">3. Alıcının (Həmkarın) WhatsApp Nömrəsi</label>
-               <input type="tel" id="kupon-bulk-to-wa" class="admin-input" placeholder="+994501234567" style="padding:9px 12px;">
+               <label class="kupon-label">3. Alıcının (Həmkarın) WhatsApp Nömrəsi</label>
+               <input type="tel" id="kupon-bulk-to-wa" class="kupon-control" placeholder="+994501234567">
              </div>
            </div>
 
-           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:12px; margin-bottom:12px;">
+           <div class="kupon-form-grid">
              <div>
-               <label style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">E-mail Mövzusu (istəyə bağlı)</label>
-               <input type="text" id="kupon-bulk-subject" class="admin-input" placeholder="Avtomatik başlıq (boş qala bilər)" style="padding:9px 12px;">
+               <label class="kupon-label">E-mail Mövzusu (istəyə bağlı)</label>
+               <input type="text" id="kupon-bulk-subject" class="kupon-control" placeholder="Avtomatik başlıq (boş qala bilər)">
              </div>
              <div>
-               <label style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">Əlavə Qeyd (istəyə bağlı)</label>
-               <input type="text" id="kupon-bulk-message" class="admin-input" placeholder="Həmkarınıza qısa qeyd..." style="padding:9px 12px;">
+               <label class="kupon-label">Əlavə Qeyd (istəyə bağlı)</label>
+               <input type="text" id="kupon-bulk-message" class="kupon-control" placeholder="Həmkarınıza qısa qeyd...">
              </div>
            </div>
 
-           <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-             <button type="button" id="kupon-bulk-email-btn" onclick="sendKuponBulkEmail()" class="btn-view" style="background:#2563eb; color:#fff; border:none; padding:10px 18px; font-size:0.84rem;">
+           <div class="kupon-actions-bar">
+             <button type="button" id="kupon-bulk-email-btn" onclick="sendKuponBulkEmail()" class="kupon-btn kupon-btn-email">
                <i class="fas fa-envelope"></i> Həmkara E-mail Göndər
              </button>
-             <button type="button" onclick="sendKuponBulkWhatsApp()" class="btn-view" style="background:#16a34a; color:#fff; border:none; padding:10px 18px; font-size:0.84rem;">
+             <button type="button" onclick="sendKuponBulkWhatsApp()" class="kupon-btn kupon-btn-wa">
                <i class="fab fa-whatsapp"></i> Həmkara WhatsApp-da Göndər
              </button>
-             <button type="button" onclick="downloadKuponBulkPDF()" class="btn-view" style="background:rgba(139,26,43,0.16); color:#fda4af; border:1px solid rgba(139,26,43,0.4); padding:10px 16px; font-size:0.84rem;">
+             <button type="button" onclick="downloadKuponBulkPDF()" class="kupon-btn kupon-btn-pdf">
                <i class="fas fa-file-pdf"></i> PDF / Çap
              </button>
-             <span id="kupon-bulk-status" style="font-size:0.84rem; font-weight:700;"></span>
+             <span id="kupon-bulk-status" style="font-size:0.84rem; font-weight:700; margin-left:auto;"></span>
            </div>
          </div>
 
@@ -1847,9 +1931,9 @@ fbq('track', 'PageView');
 
     <!-- Single Kupon Share Modal -->
     <div id="kupon-share-modal" class="modal-overlay" onclick="if(event.target===this) closeKuponShareModal()">
-      <div class="modal" style="max-width:620px; width:94%;">
+      <div class="modal kupon-modal">
         <div class="modal-header">
-          <h3 id="kupon-share-title"><i class="fas fa-share-alt" style="color:#8B1A2B; margin-right:8px;"></i> Kuponu Paylaş</h3>
+          <h3 id="kupon-share-title"><i class="fas fa-share-alt" style="color:#8B1A2B;"></i> Kuponu Paylaş</h3>
           <button class="modal-close" onclick="closeKuponShareModal()">&times;</button>
         </div>
         <div class="modal-body" id="kupon-share-body" style="display:grid; gap:14px;"></div>
@@ -5882,30 +5966,37 @@ fbq('track', 'PageView');
         window._activeKuponShareMeta = meta;
         const modal = document.getElementById('kupon-share-modal');
         const body = document.getElementById('kupon-share-body');
-        document.getElementById('kupon-share-title').innerHTML = `<i class="fas fa-share-alt" style="color:#8B1A2B; margin-right:8px;"></i> ${meta.fullName} — Həmkarla Paylaş`;
+        document.getElementById('kupon-share-title').innerHTML = `<span class="kupon-icon-badge" style="width:32px;height:32px;border-radius:9px;font-size:0.85rem;"><i class="fas fa-share-alt"></i></span> <span>${meta.fullName} — Həmkarla Paylaş</span>`;
 
         const defaultMsg = `Evrika CRM — Kupon Müraciəti:\nAd Soyad: ${meta.fullName}\nNöv: ${meta.kindLabel} (${meta.amount} AZN)\nSifariş №: ${meta.orderNum}\nFilial: ${meta.branchLabel}\nƏlaqə: ${meta.phone}${meta.email ? ' | ' + meta.email : ''}\nTarix: ${meta.date}`;
 
         body.innerHTML = `
-          <div style="background:rgba(255,255,255,0.03); padding:12px 14px; border-radius:10px; border:1px solid var(--glass-border); font-size:0.85rem;">
-            <strong>${meta.kindLabel}</strong> · ${meta.amount} AZN · Sifariş №: <code>${meta.orderNum}</code> · ${meta.branchLabel}
+          <div class="kupon-summary-chip">
+            <div><strong>${meta.kindLabel}</strong> · <span style="color:#4ade80;font-weight:800;">${meta.amount} AZN</span> · ${meta.branchLabel}</div>
+            <code>${meta.orderNum}</code>
           </div>
           <div>
-            <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">Paylaşılacaq Mətn / Qeyd</label>
-            <textarea id="ks-msg" class="admin-input" rows="4" style="width:100%; padding:10px;">${defaultMsg}</textarea>
+            <label class="kupon-label">Paylaşılacaq Mətn / Qeyd</label>
+            <textarea id="ks-msg" class="kupon-control" rows="4" style="resize:vertical; line-height:1.5;">${defaultMsg}</textarea>
           </div>
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <input type="text" id="ks-email" class="admin-input" value="" placeholder="Həmkarın e-mail ünvanı (vergüllə bir neçə)..." style="flex:1; min-width:190px; padding:9px 12px;">
-            <button type="button" id="ks-email-btn" onclick="sendSingleKuponEmail()" class="btn-view" style="background:#2563eb; color:#fff; border:none; padding:9px 16px;"><i class="fas fa-envelope"></i> E-mailə Göndər</button>
+          <div>
+            <label class="kupon-label">Həmkarın E-mail Ünvanı</label>
+            <div class="kupon-input-group">
+              <input type="text" id="ks-email" class="kupon-control" value="" placeholder="məs: hemkar@evrikaliseyi.edu.az (vergüllə bir neçə)">
+              <button type="button" id="ks-email-btn" onclick="sendSingleKuponEmail()" class="kupon-btn kupon-btn-email"><i class="fas fa-envelope"></i> E-mailə Göndər</button>
+            </div>
           </div>
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <input type="tel" id="ks-wa" class="admin-input" value="" placeholder="Həmkarın WhatsApp nömrəsi (+994...)" style="flex:1; min-width:190px; padding:9px 12px;">
-            <button type="button" onclick="sendSingleKuponWhatsApp()" class="btn-view" style="background:#16a34a; color:#fff; border:none; padding:9px 16px;"><i class="fab fa-whatsapp"></i> WhatsApp-da Göndər</button>
+          <div>
+            <label class="kupon-label">Həmkarın WhatsApp Nömrəsi</label>
+            <div class="kupon-input-group">
+              <input type="tel" id="ks-wa" class="kupon-control" value="" placeholder="+994501234567">
+              <button type="button" onclick="sendSingleKuponWhatsApp()" class="kupon-btn kupon-btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp-da Göndər</button>
+            </div>
           </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div class="kupon-modal-footer">
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('ks-msg').value); document.getElementById('ks-status').innerText='✓ Kopyalandı!';" class="btn-view" style="padding:8px 14px; font-size:0.8rem;"><i class="fas fa-copy"></i> Mətni Kopyala</button>
-              <button type="button" onclick="if(window._activeKuponShareMeta){ document.getElementById('ks-email').value=window._activeKuponShareMeta.email||''; document.getElementById('ks-wa').value=(window._activeKuponShareMeta.phone&&window._activeKuponShareMeta.phone!=='-')?window._activeKuponShareMeta.phone:''; }" class="btn-view" style="padding:8px 12px; font-size:0.78rem; opacity:0.85;">Müraciətçinin özünü yaz</button>
+              <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('ks-msg').value); document.getElementById('ks-status').innerText='✓ Kopyalandı!';" class="kupon-btn kupon-btn-ghost"><i class="fas fa-copy"></i> Mətni Kopyala</button>
+              <button type="button" onclick="if(window._activeKuponShareMeta){ document.getElementById('ks-email').value=window._activeKuponShareMeta.email||''; document.getElementById('ks-wa').value=(window._activeKuponShareMeta.phone&&window._activeKuponShareMeta.phone!=='-')?window._activeKuponShareMeta.phone:''; }" class="kupon-btn kupon-btn-ghost"><i class="fas fa-user-check"></i> Müraciətçinin özünü yaz</button>
             </div>
             <span id="ks-status" style="font-size:0.84rem; font-weight:700; color:#10b981;"></span>
           </div>
