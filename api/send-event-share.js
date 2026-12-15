@@ -38,10 +38,11 @@ export default async function handler(req, res) {
     return res.status(400).json({ message: 'Düzgün e-mail ünvanı daxil edin.' });
   }
 
+  const senderEmail = process.env.EMAIL_USER || 'yusifliqezenfer90@gmail.com';
   const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {
-      user: process.env.EMAIL_USER || 'yusifliqezenfer90@gmail.com',
+      user: senderEmail,
       pass: process.env.EMAIL_PASS || 'rpgxzocjbyrefdlj'
     }
   });
@@ -59,17 +60,40 @@ export default async function handler(req, res) {
     .map((pItem, idx) => `<li style="margin:4px 0;color:#1e293b;"><b>${idx + 1}.</b> ${esc(pItem)}</li>`)
     .join('');
 
+  const plainText = [
+    `Hörmətli ${guardian || mentor || 'istifadəçi'},`,
+    '',
+    `${evName || 'Evrika Fest 2027'} tədbiri üzrə qeydiyyat məlumatlarınız:`,
+    `- Kateqoriya: ${cat || '-'} (55 AZN)`,
+    `- Qeydiyyat kodu: ${festCode || '-'}`,
+    `- Ödəniş statusu: ${payStatus || '-'} (${dt || '-'})`,
+    `- Komanda: ${team || '-'}`,
+    `- Məktəb: ${school || '-'}`,
+    `- İştirakçı sayı: ${pCount || '-'} nəfər`,
+    `- İştirakçılar: ${participants || '-'}`,
+    `- Mentor: ${mentor || '-'} (${mentorPhone || '-'})`,
+    `- Əlaqə: ${guardian || '-'} | ${phone || '-'} | ${email || '-'}`,
+    '',
+    'Qeydiyyat sənədi PDF formatında əlavə olunmuşdur.',
+    '',
+    'Hörmətlə,',
+    'Evrika Liseyi'
+  ].join('\n');
+
   const mailOptions = {
-    from: '"Evrika CRM" <' + (process.env.EMAIL_USER || 'yusifliqezenfer90@gmail.com') + '>',
+    from: `"Evrika Liseyi" <${senderEmail}>`,
+    replyTo: senderEmail,
     to: targetEmail,
-    subject: `${evName || 'EVRİKA FEST 2027'} — Qeydiyyat Detalları (${festCode || ''})`,
+    subject: `${evName || 'Evrika Fest 2027'} — Qeydiyyat sənədi (${festCode || ''})`,
+    text: plainText,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; background: #ffffff;">
         <div style="background: #8B1A2B; padding: 24px 28px; color: #ffffff;">
-          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85;">EVRİKA TƏHSİL EKOSİSTEMİ</div>
-          <h1 style="margin: 6px 0 0; font-size: 22px;">${esc(evName || 'EVRİKA FEST 2027')} — Qeydiyyat Detalları</h1>
+          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85;">Evrika Təhsil Ekosistemi</div>
+          <h1 style="margin: 6px 0 0; font-size: 22px;">${esc(evName || 'Evrika Fest 2027')} — Qeydiyyat Detalları</h1>
         </div>
         <div style="padding: 24px 28px; color: #1e293b;">
+          <p style="margin: 0 0 16px; font-size: 14px; color: #334155;">Hörmətli <b>${esc(guardian || mentor || 'istifadəçi')}</b>, tədbir üzrə qeydiyyat məlumatlarınız və PDF sənədiniz aşağıda təqdim olunur:</p>
           <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 18px;">
             <div>
               <div style="font-size: 11px; color: #64748b; font-weight: bold; text-transform: uppercase;">Kateqoriya</div>
@@ -93,7 +117,7 @@ export default async function handler(req, res) {
           ${participantRows ? `<div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #e2e8f0;"><div style="font-size: 12px; color: #64748b; font-weight: bold; text-transform: uppercase; margin-bottom: 6px;">İştirakçılar</div><ul style="margin: 0; padding-left: 18px;">${participantRows}</ul></div>` : ''}
         </div>
         <div style="background: #f1f5f9; padding: 14px; text-align: center; font-size: 12px; color: #64748b;">
-          © 2026 Evrika Təhsil Ekosistemi · EVRIKA CRM
+          © 2026 Evrika Liseyi · Bakı, Azərbaycan
         </div>
       </div>
     `
