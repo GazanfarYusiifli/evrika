@@ -244,13 +244,14 @@
       ::-webkit-scrollbar-thumb:hover { background: var(--burgundy); }
       
       /* Modern Detail Modal Styling */
-      .detail-group { margin-bottom: 35px; background: rgba(255,255,255,0.02); border-radius: 24px; padding: 25px; border: 1px solid var(--glass-border); }
-      .detail-group-header { font-size: 0.75rem; font-weight: 800; color: var(--burgundy); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 20px; display: flex; align-items: center; gap: 15px; }
-      .detail-group-header::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, rgba(139,26,43,0.3), transparent); }
-      .detail-grid-v2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
-      .detail-box { padding: 15px; background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px solid rgba(255,255,255,0.03); }
-      .detail-box-label { font-size: 0.65rem; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; font-weight: 700; }
-      .detail-box-value { font-size: 0.95rem; font-weight: 600; color: white; word-break: break-word; }
+      .detail-group { margin-bottom: 24px; background: rgba(255,255,255,0.02); border-radius: 20px; padding: 20px 22px; border: 1px solid var(--glass-border); }
+      .detail-group-header { font-size: 0.75rem; font-weight: 800; color: var(--burgundy); text-transform: uppercase; letter-spacing: 2.5px; margin-bottom: 14px; display: flex; align-items: center; gap: 15px; }
+      .detail-group-header::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, rgba(139,26,43,0.35), transparent); }
+      .detail-grid-v2 { display: flex; flex-direction: column; gap: 8px; }
+      .detail-grid-v2.detail-files-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+      .detail-box { padding: 11px 15px; background: rgba(0,0,0,0.2); border-radius: 11px; border: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+      .detail-box-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; flex-shrink: 0; }
+      .detail-box-value { font-size: 0.92rem; font-weight: 600; color: white; word-break: break-word; text-align: right; flex: 1; min-width: 160px; }
       .detail-image-card { border-radius: 12px; overflow: hidden; background: #000; border: 1px solid var(--glass-border); position: relative; aspect-ratio: 16/10; cursor: pointer; transition: 0.3s; }
       .detail-image-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: 0.4s; }
       .detail-image-card:hover img { opacity: 1; transform: scale(1.05); }
@@ -6720,18 +6721,29 @@ fbq('track', 'PageView');
         'FAYLLAR': []
       };
 
+      const seenCanonical = new Set();
       for(let key in item) {
         if(key.startsWith('_')) continue;
         const val = item[key];
         const upperKey = key.toLocaleUpperCase('az-AZ');
-        if(upperKey === 'PAYMENT_STATUS' || upperKey === 'DAXILI ÖDƏNIŞ STATUSU') continue;
+        if(upperKey === 'PAYLOAD' || upperKey === 'PAYMENT_STATUS' || upperKey === 'DAXILI ÖDƏNIŞ STATUSU') continue;
         if(key === 'interest_areas_list' || key === 'is_parent_voice') continue;
-        
+        if(val !== null && typeof val === 'object' && !Array.isArray(val)) continue;
+        if(upperKey === 'FULLNAME' && (item['Ad Soyad'] || item['ad_soyad'])) continue;
+        if(upperKey === 'SCHOOL' && (item['Məktəb'] || item['mekteb'] || item['məktəb'])) continue;
+        if(upperKey === 'PARTICIPANTS' && (item['İştirakçılar'] || item['istirakcilar'] || item['iştirakçılar'])) continue;
+        if(upperKey === 'PARTICIPANT_COUNT' && (item['İştirakçı sayı'] || item['istirakci_sayi'] || item['iştirakçı sayı'])) continue;
+        if(upperKey === 'BRANCH' && (item.branch_name || item['Filial'])) continue;
+        if(upperKey === 'CATEGORY' && (item['Kateqoriya'] || item['kateqoriya'])) continue;
+        if(upperKey === 'TEAM_NAME' && (item['Komanda'] || item['komanda'])) continue;
+        if(upperKey === 'MENTOR_NAME' && (item['Mentor'] || item['mentor'])) continue;
+        if(upperKey === 'ƏLAQƏDAR ŞƏXS' && (item['Ad Soyad'] || item.fullname) === val) continue;
+
         let cleanKey = key.replace(/\[.*?\]\s*/g, '').replace(/_/g, ' ');
         
         let displayVal = val;
         if (upperKey === 'ƏVVƏLKİ MÜƏSSİSƏ' || upperKey.includes('ƏVVƏL OXUDUĞU') || upperKey.includes('GƏLDİYİNİZ TƏHSİL')) cleanKey = 'Hazırda Təhsil Aldığı Müəssisə';
-        if ((upperKey === 'DATE' || upperKey === 'TARIX' || upperKey === 'CREATED_AT') && typeof val === 'string') {
+        if ((upperKey === 'DATE' || upperKey === 'TARIX' || upperKey === 'CREATED_AT' || upperKey === 'SUBMISSIONDATE' || upperKey === 'PAYMENT_ATTEMPT_AT' || upperKey === 'PAID_AT') && typeof val === 'string' && val !== '-') {
             try {
                 let d = new Date(val);
                 if (!isNaN(d.getTime())) {
@@ -6740,43 +6752,67 @@ fbq('track', 'PageView');
             } catch(e){}
         }
 
-        
-        // Translate some common English keys
+        // Translate English / system keys to clean Azerbaijani
         if (upperKey === 'PHONE') cleanKey = 'Telefon';
-        if (upperKey === 'AD SOYAD') cleanKey = 'Ad Soyad';
+        if (upperKey === 'AD SOYAD' || upperKey === 'FULLNAME') cleanKey = 'Ad Soyad';
         if (upperKey === 'PARENT_NAME') cleanKey = 'Valideynin Adı və Soyadı';
         if (upperKey === 'STUDENT_NAME') cleanKey = 'Şagirdin Adı və Soyadı';
         if (upperKey === 'STUDENT_GRADE') cleanKey = 'Şagirdin Sinfi';
         if (upperKey === 'FIRST_TOUCH_SOURCE') cleanKey = 'İlk Tanışlıq Mənbəyi';
         if (upperKey === 'INTEREST_AREA') cleanKey = 'Maraq Sahələri';
-        if (upperKey === 'PARENT_FEEDBACK_TYPE') cleanKey = 'Müraciət Növü (Təklif / Rəy / Narazılıq)';
+        if (upperKey === 'PARENT_FEEDBACK_TYPE') cleanKey = 'Müraciət Növü';
         if (upperKey === 'PARENT_FEEDBACK_MESSAGE') cleanKey = 'Valideynin Mesajı / Qeydi';
         if (upperKey === 'EMAIL' || upperKey === 'E-MAIL') cleanKey = 'E-mail';
         if (upperKey === 'SOURCE') cleanKey = 'Mənbə';
         if (upperKey === 'STATUS') cleanKey = 'Status';
         if (upperKey === 'DATE') cleanKey = 'Tarix';
+        if (upperKey === 'CREATED_AT') cleanKey = 'Yaradılma Tarixi';
+        if (upperKey === 'SUBMISSIONDATE') cleanKey = 'Müraciət Tarixi';
         if (upperKey === 'NOTE') cleanKey = 'Qeyd';
+        if (upperKey === 'ID') cleanKey = 'Qeyd ID';
+        if (upperKey === 'EVENT_NAME') cleanKey = 'Tədbir';
+        if (upperKey === 'FORM_TYPE') cleanKey = 'Forma Növü';
+        if (upperKey === 'BRANCH_NAME' || upperKey === 'BRANCH') cleanKey = 'Filial';
+        if (upperKey === 'SCHOOL') cleanKey = 'Məktəb';
+        if (upperKey === 'TEAM_NAME') cleanKey = 'Komanda';
+        if (upperKey === 'CATEGORY') cleanKey = 'Kateqoriya';
+        if (upperKey === 'PARTICIPANT_COUNT') cleanKey = 'İştirakçı Sayı';
+        if (upperKey === 'PARTICIPANTS') cleanKey = 'İştirakçılar';
+        if (upperKey === 'MENTOR_NAME') cleanKey = 'Mentor';
+        if (upperKey === 'MENTOR_PHONE') cleanKey = 'Mentor Telefonu';
+        if (upperKey === 'COUPON_CODE') cleanKey = 'Kupon Kodu';
+        if (upperKey === 'LAST_ORDER_ID' || upperKey === 'ORDER_ID') cleanKey = 'Sifariş №';
+        if (upperKey === 'PAYMENT_ATTEMPT_AT') cleanKey = 'Ödəniş Cəhdi Tarixi';
+        if (upperKey === 'PAID_AT') cleanKey = 'Ödəniş Təsdiq Tarixi';
+        if (upperKey === 'PAYMENT_FAIL_REASON') cleanKey = 'Uğursuzluq Səbəbi';
         if (upperKey === 'AGENT') cleanKey = 'Operator / Xidmət Edən';
         if (upperKey === 'CALL_STATUS' || upperKey === 'CALL_STATE_AZ') cleanKey = 'Zəng Statusu';
-        if (upperKey === 'CALL_TYPE') cleanKey = 'Zəng İstiqaməti (Inbound/Outbound)';
+        if (upperKey === 'CALL_TYPE') cleanKey = 'Zəng İstiqaməti';
         if (upperKey === 'DURATION') cleanKey = 'Danışıq Müddəti';
         if (upperKey === 'CHID') cleanKey = 'Zəng İdentifikatoru (CHID)';
-        if (upperKey === 'EPOINT_AMOUNT' || upperKey === 'AMOUNT') cleanKey = 'Ödəniş Məbləği';
+        if (upperKey === 'EPOINT_AMOUNT' || upperKey === 'AMOUNT' || upperKey === 'ÖDƏNİŞ MƏBLƏĞİ') { cleanKey = 'Ödəniş Məbləği'; if (displayVal !== '-' && displayVal !== '' && !String(displayVal).includes('AZN')) displayVal = `${displayVal} AZN`; }
         if (upperKey === 'EPOINT_DATE') cleanKey = 'Ödəniş Tarixi';
-        if (upperKey === 'EPOINT_CARD_NUMBER') cleanKey = 'Ödəyici Kartı (Maska)';
+        if (upperKey === 'EPOINT_CODE') cleanKey = 'Epoint Kodu';
+        if (upperKey === 'EPOINT_MESSAGE') cleanKey = 'Epoint Mesajı';
+        if (upperKey === 'EPOINT_OPERATION_CODE') cleanKey = 'Əməliyyat Kodu';
+        if (upperKey === 'EPOINT_TRACE_ID') cleanKey = 'İz ID (Trace ID)';
+        if (upperKey === 'EPOINT_CARD_NUMBER' || upperKey === 'EPOINT_CARD_MASK' || upperKey === 'CARD_NUMBER') cleanKey = 'Kart Nömrəsi (Maska)';
         if (upperKey === 'EPOINT_CARD_TYPE') cleanKey = 'Kartın Növü';
         if (upperKey === 'EPOINT_BANK') cleanKey = 'Bank Adı';
         if (upperKey === 'EPOINT_CURRENCY') cleanKey = 'Valyuta';
         if (upperKey === 'EPOINT_TRANSACTION') cleanKey = 'Tranzaksiya ID';
+        if (upperKey === 'EPOINT_BANK_TRANSACTION') cleanKey = 'Bank Tranzaksiya ID';
         if (upperKey === 'EPOINT_RRN' || upperKey === 'RRN') cleanKey = 'RRN Kodu';
         if (upperKey === 'APPROVAL_CODE' || upperKey === 'EPOINT_APPROVAL_CODE') cleanKey = 'Təsdiq Kodu';
-        if (upperKey === 'CARD_NUMBER' || upperKey === 'EPOINT_CARD_NUMBER') cleanKey = 'Kart Nömrəsi (Maska)';
         if (upperKey === 'CARDNAME' || upperKey === 'EPOINT_CARD_NAME') cleanKey = 'Kart Sahibi';
         if (upperKey === 'RESULT_CODE' || upperKey === 'EPOINT_RESULT_CODE') cleanKey = 'Nəticə Kodu';
         if (upperKey === '3DSECURE' || upperKey === 'EPOINT_3DSECURE') cleanKey = '3D Təhlükəsizlik';
         if (upperKey === 'RESULT_PS') cleanKey = 'Ödəniş Statusu (Epoint)';
         if (upperKey === 'RESULT' || upperKey === 'EPOINT_BANK_RESPONSE') cleanKey = 'Bankın Cavabı';
-        if (upperKey === 'PAYMENT_STATUS') cleanKey = 'Daxili Ödəniş Statusu';
+
+        const canonicalTag = cleanKey.toLocaleUpperCase('az-AZ') + '::' + String(displayVal ?? '');
+        if (seenCanonical.has(canonicalTag)) continue;
+        seenCanonical.add(canonicalTag);
         
         const dataPair = { rawKey: key, label: cleanKey.toUpperCase(), value: displayVal };
 
@@ -6788,15 +6824,15 @@ fbq('track', 'PageView');
           groups['VALİDEYN SƏSİ (RƏY & SORĞU)'].push(dataPair);
         } else if (upperKey.includes('CHID') || upperKey.includes('CALL_') || upperKey.includes('RECORDING') || upperKey === 'AGENT' || upperKey === 'DURATION') {
           groups['TELEFONİYA & SƏS YAZISI'].push(dataPair);
-        } else if (upperKey.includes('EPOINT') || upperKey.includes('EPOİNT') || upperKey === 'AMOUNT' || upperKey.includes('PAYMENT') || ['RRN', 'APPROVAL_CODE', 'CARD_NUMBER', 'CARDNAME', 'RESULT_CODE', '3DSECURE', 'RESULT_PS', 'RESULT'].includes(upperKey) || upperKey === 'DATE' || upperKey === 'TARIX' || upperKey === 'CREATED_AT' || upperKey === 'MƏNBƏ' || upperKey === 'STATUS' || upperKey === 'ORDER_ID') {
+        } else if (upperKey.includes('EPOINT') || upperKey.includes('EPOİNT') || upperKey === 'AMOUNT' || upperKey.includes('PAYMENT') || upperKey.includes('ÖDƏNİŞ') || upperKey === 'COUPON_CODE' || upperKey === 'LAST_ORDER_ID' || upperKey === 'ORDER_ID' || upperKey === 'PAID_AT' || ['RRN', 'APPROVAL_CODE', 'CARD_NUMBER', 'CARDNAME', 'RESULT_CODE', '3DSECURE', 'RESULT_PS', 'RESULT'].includes(upperKey) || upperKey === 'DATE' || upperKey === 'TARIX' || upperKey === 'CREATED_AT' || upperKey === 'SUBMISSIONDATE' || upperKey === 'MƏNBƏ' || upperKey === 'SOURCE' || upperKey === 'FORM_TYPE' || upperKey === 'STATUS' || upperKey === 'ID') {
           groups['ÖDƏNİŞ DETALLARI'].push(dataPair);
         } else if (upperKey.includes('PHONE') || upperKey.includes('TEL') || upperKey.includes('MAIL') || upperKey.includes('MAİL') || upperKey.includes('ƏLAQƏ') || upperKey.includes('ÜNVAN')) {
           groups['ƏLAQƏ VƏ TƏMAS'].push(dataPair);
-        } else if (upperKey.includes('AD ') || upperKey.includes('ADINIZ') || upperKey.includes('SOYAD') || upperKey.includes('NAME') || upperKey.includes('CANDIDATE') || upperKey.includes('STUDENT') || upperKey.includes('DOĞUM') || upperKey === 'AD' || upperKey === 'ATA ADI') {
+        } else if (upperKey.includes('AD ') || upperKey.includes('ADINIZ') || upperKey.includes('SOYAD') || upperKey === 'FULLNAME' || upperKey.includes('CANDIDATE') || upperKey.includes('STUDENT') || upperKey.includes('DOĞUM') || upperKey === 'AD' || upperKey === 'ATA ADI') {
           groups['ŞƏXSİ MƏLUMATLAR'].push(dataPair);
-        } else if (upperKey.includes('FİLİAL') || upperKey.includes('BÖLMƏ') || upperKey.includes('SİNİF') || upperKey.includes('SEKTOR') || upperKey.includes('TƏHSİL') || upperKey.includes('MÜƏSSİSƏ') || upperKey.includes('MƏKTƏB') || upperKey.includes('BAĞÇA') || upperKey.includes('HAZIRDA OXUDUĞU') || upperKey.includes('MƏRKƏZ') || upperKey.includes('İXTİSAS')) {
+        } else if (upperKey.includes('EVENT') || upperKey.includes('BRANCH') || upperKey.includes('TEAM') || upperKey.includes('KOMANDA') || upperKey.includes('CATEGORY') || upperKey.includes('KATEQORİYA') || upperKey.includes('MENTOR') || upperKey.includes('PARTICIPANT') || upperKey.includes('İŞTİRAK') || upperKey.includes('FİLİAL') || upperKey.includes('BÖLMƏ') || upperKey.includes('SİNİF') || upperKey.includes('SEKTOR') || upperKey.includes('TƏHSİL') || upperKey.includes('MÜƏSSİSƏ') || upperKey.includes('MƏKTƏB') || upperKey === 'SCHOOL' || upperKey.includes('BAĞÇA') || upperKey.includes('HAZIRDA OXUDUĞU') || upperKey.includes('MƏRKƏZ') || upperKey.includes('İXTİSAS')) {
           groups['TƏHSİL VƏ İSTİQAMƏT'].push(dataPair);
-        } else if (upperKey.includes('İŞ') || upperKey.includes('TƏCRÜBƏ') || upperKey.includes('VƏZİFƏ')) {
+        } else if ((upperKey.includes('İŞ') && !upperKey.includes('İŞTİRAK')) || upperKey.includes('TƏCRÜBƏ') || upperKey.includes('VƏZİFƏ')) {
           groups['İŞ TƏCRÜBƏSİ'].push(dataPair);
         } else if (upperKey.includes('DİL') || upperKey.includes('KOMPÜTER') || upperKey.includes('OFFİCE') || upperKey.includes('WORKSPACE') || upperKey.includes('PROQRAM')) {
           groups['BİLİKLƏR (DİL VƏ İT)'].push(dataPair);
@@ -6805,7 +6841,7 @@ fbq('track', 'PageView');
         } else if (upperKey.startsWith('UTM_')) {
           groups['MARKETİNQ (UTM)'].push(dataPair);
         } else {
-          groups['ÖDƏNİŞ DETALLARI'].push(dataPair);
+          groups['ƏLAVƏ MƏLUMAT'].push(dataPair);
         }
       }
 
@@ -6816,7 +6852,7 @@ fbq('track', 'PageView');
         html += `
           <div class="detail-group">
             <div class="detail-group-header">${title}</div>
-            <div class="detail-grid-v2">
+            <div class="detail-grid-v2${title === 'FAYLLAR' ? ' detail-files-grid' : ''}">
               ${items.map(pair => {
                 if (title === 'FAYLLAR') {
                   if (pair.isBase64) {
